@@ -1,0 +1,2470 @@
+<!DOCTYPE html>
+<html lang="az" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Permutasiya, Aranjiman və Kombinezon: Tam Akademik və İnteraktiv Dərs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #07090f;
+      --bg-surface: rgba(13, 18, 30, 0.78);
+      --bg-card: rgba(18, 25, 42, 0.85);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-bright: rgba(56, 189, 248, 0.35);
+      --cyan: #38bdf8;
+      --indigo: #818cf8;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Animated Mathematical Canvas Background */
+    #math-bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .ambient-glow {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(130px);
+      opacity: 0.22;
+      pointer-events: none;
+      z-index: 0;
+      transition: background-color 1.2s ease, transform 1.2s ease;
+    }
+
+    /* Glass Panels */
+    .glass-panel {
+      background: var(--bg-surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .glass-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1.25rem;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card-hover:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-bright);
+      box-shadow: 0 12px 30px rgba(56, 189, 248, 0.12);
+    }
+
+    /* Top Header & Progress Bar */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(180deg, rgba(7, 9, 15, 0.92) 0%, rgba(7, 9, 15, 0) 100%);
+    }
+
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.06);
+      z-index: 50;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--indigo), var(--emerald));
+      width: 6.66%;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Slide Viewport */
+    .slides-viewport {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      z-index: 10;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 4.5rem 2.5rem 5rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(20px) scale(0.985);
+      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.48s;
+      overflow-y: auto;
+      user-select: text;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    .slide-inner {
+      max-width: 1240px;
+      width: 100%;
+      margin: auto;
+    }
+
+    @media (max-width: 900px) {
+      .slide {
+        padding: 4.2rem 1rem 5.2rem 1rem;
+        justify-content: flex-start;
+      }
+      .top-bar {
+        padding: 0.6rem 0.9rem;
+      }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.4);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.28);
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(56, 189, 248, 0.55);
+    }
+
+    /* Layout Helpers (Self-Contained Utility Classes) */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+    .grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.5rem; }
+    .col-5 { grid-column: span 5; }
+    .col-6 { grid-column: span 6; }
+    .col-7 { grid-column: span 7; }
+
+    @media (max-width: 960px) {
+      .grid-2, .grid-3, .grid-4, .grid-12 {
+        grid-template-columns: 1fr;
+      }
+      .col-5, .col-6, .col-7 {
+        grid-column: span 1;
+      }
+    }
+
+    .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+    .flex-center { display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+    .flex-wrap { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+    /* Typography & Gradients */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.32rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .badge-cyan { background: rgba(56, 189, 248, 0.14); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.32); }
+    .badge-indigo { background: rgba(129, 140, 248, 0.14); color: var(--indigo); border: 1px solid rgba(129, 140, 248, 0.32); }
+    .badge-emerald { background: rgba(52, 211, 153, 0.14); color: var(--emerald); border: 1px solid rgba(52, 211, 153, 0.32); }
+    .badge-amber { background: rgba(251, 191, 36, 0.14); color: var(--amber); border: 1px solid rgba(251, 191, 36, 0.32); }
+    .badge-rose { background: rgba(251, 113, 133, 0.14); color: var(--rose); border: 1px solid rgba(251, 113, 133, 0.32); }
+
+    .grad-cyan {
+      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .grad-amber {
+      background: linear-gradient(135deg, #fbbf24 0%, #f97316 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .grad-emerald {
+      background: linear-gradient(135deg, #34d399 0%, #22d3ee 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    h1.hero-title {
+      font-size: clamp(2.1rem, 4.4vw, 3.85rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+    }
+
+    h2.slide-title {
+      font-size: clamp(1.6rem, 3vw, 2.45rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-top: 0.4rem;
+    }
+
+    /* Math Fraction */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.25rem;
+      line-height: 1.15;
+    }
+    .frac > span:first-child {
+      border-bottom: 2px solid currentColor;
+      padding: 0 0.4rem 0.15rem 0.4rem;
+    }
+    .frac > span:last-child {
+      padding: 0.15rem 0.4rem 0 0.4rem;
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1rem;
+      border-radius: 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1px solid var(--border-subtle);
+      background: rgba(30, 41, 59, 0.75);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn:hover {
+      background: rgba(51, 65, 85, 0.9);
+      border-color: rgba(148, 163, 184, 0.4);
+    }
+    .btn-cyan {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      border-color: rgba(56, 189, 248, 0.5);
+      color: #fff;
+    }
+    .btn-cyan:hover {
+      filter: brightness(1.12);
+      transform: translateY(-1px);
+    }
+    .btn-amber-active {
+      background: rgba(251, 191, 36, 0.22);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+    .btn-emerald-active {
+      background: rgba(52, 211, 153, 0.22);
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+    .btn-cyan-active {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--cyan);
+      cursor: pointer;
+    }
+
+    input[type="text"] {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #fff;
+      padding: 0.55rem 0.85rem;
+      border-radius: 0.75rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.95rem;
+      font-weight: 700;
+      outline: none;
+    }
+    input[type="text"]:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    }
+
+    /* Slide Drawer Menu */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 12, 0.72);
+      backdrop-filter: blur(6px);
+      z-index: 60;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .drawer-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(400px, 90vw);
+      background: #0b101d;
+      border-left: 1px solid var(--border-subtle);
+      z-index: 70;
+      padding: 1.5rem;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer-backdrop.open .drawer-panel {
+      transform: translateX(0);
+    }
+
+    /* Bottom Dock */
+    .bottom-dock {
+      position: fixed;
+      bottom: 0.9rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .dot-btn {
+      height: 8px;
+      width: 8px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(148, 163, 184, 0.35);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .dot-btn.active {
+      width: 24px;
+      background: var(--cyan);
+    }
+
+    /* Pascal Triangle Cells */
+    .pascal-cell {
+      min-width: 44px;
+      height: 38px;
+      padding: 0 8px;
+      border-radius: 10px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      color: #f8fafc;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .pascal-cell:hover {
+      border-color: var(--emerald);
+      transform: scale(1.08);
+    }
+    .pascal-cell.selected {
+      background: rgba(52, 211, 153, 0.28);
+      border-color: var(--emerald);
+      color: #6ee7b7;
+      box-shadow: 0 0 15px rgba(52, 211, 153, 0.35);
+    }
+    .pascal-cell.parent-highlight {
+      background: rgba(56, 189, 248, 0.25);
+      border-color: var(--cyan);
+      color: #7dd3fc;
+    }
+    .pascal-cell.twin-highlight {
+      background: rgba(251, 191, 36, 0.25);
+      border-color: var(--amber);
+      color: #fde68a;
+    }
+
+    /* Table */
+    table.acad-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    table.acad-table th {
+      text-align: left;
+      padding: 0.75rem 1rem;
+      background: rgba(15, 23, 42, 0.95);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    table.acad-table td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Progress Line -->
+  <div class="progress-track">
+    <div id="top-progress-fill" class="progress-fill"></div>
+  </div>
+
+  <!-- Animated Particle Canvas & Ambient Glows -->
+  <canvas id="math-bg-canvas"></canvas>
+  <div id="glow-a" class="ambient-glow" style="width: 500px; height: 500px; background: #38bdf8; top: -140px; left: -120px;"></div>
+  <div id="glow-b" class="ambient-glow" style="width: 480px; height: 480px; background: #818cf8; bottom: -120px; right: -100px;"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="top-bar">
+    <div class="glass-panel" style="padding: 0.4rem 1rem; border-radius: 999px; display: flex; align-items: center; gap: 0.65rem;">
+      <span style="width: 9px; height: 9px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald);"></span>
+      <span style="font-size: 0.78rem; font-weight: 600; color: var(--text-muted);">Müəllif:</span>
+      <span contenteditable="true" title="Adı redaktə etmək üçün klikləyin" style="font-size: 0.82rem; font-weight: 800; color: var(--cyan); outline: none;">Salman Bağırzadə</span>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 0.6rem;">
+      <div class="glass-panel mono" id="top-slide-counter" style="padding: 0.4rem 0.85rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; color: var(--text-main);">
+        01 / 15
+      </div>
+      <button onclick="toggleDrawer(true)" class="btn" title="Bütün Slaydlar Siyahısı">
+        <span>☰ Mündəricat</span>
+      </button>
+      <button onclick="toggleFullscreen()" class="btn" title="Tam Ekran (F11)">
+        <span>⛶ Tam Ekran</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Slide Jump Drawer -->
+  <div id="slide-drawer-backdrop" class="drawer-backdrop" onclick="if(event.target===this) toggleDrawer(false)">
+    <div class="drawer-panel">
+      <div class="flex-between" style="padding-bottom: 1rem; border-bottom: 1px solid var(--border-subtle);">
+        <div>
+          <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cyan); font-weight: 700;">Dərs Planı</div>
+          <div style="font-size: 1.1rem; font-weight: 800;">15 Slaydlıq Mündəricat</div>
+        </div>
+        <button onclick="toggleDrawer(false)" class="btn" style="padding: 0.4rem 0.7rem;">✕</button>
+      </div>
+      <div id="drawer-list" style="overflow-y: auto; flex: 1; margin-top: 0.9rem; display: flex; flex-direction: column; gap: 0.45rem; padding-right: 0.25rem;">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Slides Viewport -->
+  <main class="slides-viewport">
+
+    <!-- ==================== SLIDE 1: TITUL VƏ YOL XƏRİTƏSİ ==================== -->
+    <section class="slide active" data-title="01. Titul və Dərsin Yol Xəritəsi">
+      <div class="slide-inner">
+        <div class="grid-12" style="align-items: center;">
+          <div class="col-7" style="display: flex; flex-direction: column; gap: 1.15rem;">
+            <div>
+              <span class="badge badge-cyan">Akademik Riyaziyyat • Birləşmələr Nəzəriyyəsi</span>
+            </div>
+            <h1 class="hero-title">
+              Kombinatorika:<br />
+              <span class="grad-cyan">Permutasiya</span>,
+              <span class="grad-amber">Aranjiman</span> və
+              <span class="grad-emerald">Kombinezon</span>
+            </h1>
+            <p style="font-size: 1.05rem; line-height: 1.65; color: var(--text-muted); max-width: 620px;">
+              Sayma prinsiplərindən <strong>Nyuton binomuna</strong> və <strong>Ehtimal nəzəriyyəsinə</strong> qədər tam əyani, addım-addım interaktiv dərs vəsaiti. Heç bir əzbərçilik olmadan hər düsturun məntiqi isbatı.
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.85rem; padding-top: 0.5rem;">
+              <button onclick="nextSlide()" class="btn btn-cyan" style="padding: 0.85rem 1.6rem; font-size: 0.95rem; border-radius: 1rem;">
+                <span>Dərsə Başla (Slayd 02) →</span>
+              </button>
+              <button onclick="toggleDrawer(true)" class="btn" style="padding: 0.85rem 1.35rem; font-size: 0.9rem; border-radius: 1rem;">
+                <span>15 Slaydı Göstər</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="col-5 glass-panel" style="padding: 1.5rem; border-radius: 1.5rem; display: flex; flex-direction: column; gap: 0.85rem;">
+            <div style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted);">
+              4 Əsas Tədris Modulu (Klikləyərək Keçin)
+            </div>
+
+            <div onclick="goToSlide(2)" class="glass-card glass-card-hover" style="padding: 0.95rem 1.1rem; cursor: pointer; display: flex; gap: 0.9rem; align-items: center;">
+              <div class="mono" style="width: 38px; height: 38px; border-radius: 10px; background: rgba(129, 140, 248, 0.18); color: var(--indigo); font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">01</div>
+              <div>
+                <div style="font-weight: 700; font-size: 0.95rem;">Əsas Sayma Prinsipləri və Faktorial</div>
+                <div style="font-size: 0.78rem; color: var(--text-muted);">Slayd 2–4: Tarix, Toplama/Vurma, n! və 0! = 1 isbatı</div>
+              </div>
+            </div>
+
+            <div onclick="goToSlide(4)" class="glass-card glass-card-hover" style="padding: 0.95rem 1.1rem; cursor: pointer; display: flex; gap: 0.9rem; align-items: center;">
+              <div class="mono" style="width: 38px; height: 38px; border-radius: 10px; background: rgba(56, 189, 248, 0.18); color: var(--cyan); font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">02</div>
+              <div>
+                <div style="font-weight: 700; font-size: 0.95rem;">Permutasiyanın Bütün Növləri</div>
+                <div style="font-size: 0.78rem; color: var(--text-muted);">Slayd 5–7: Sadə (n!), Təkrarlı (Anaqram) və Dairəvi ((n−1)!)</div>
+              </div>
+            </div>
+
+            <div onclick="goToSlide(7)" class="glass-card glass-card-hover" style="padding: 0.95rem 1.1rem; cursor: pointer; display: flex; gap: 0.9rem; align-items: center;">
+              <div class="mono" style="width: 38px; height: 38px; border-radius: 10px; background: rgba(251, 191, 36, 0.18); color: var(--amber); font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">03</div>
+              <div>
+                <div style="font-weight: 700; font-size: 0.95rem;">Aranjiman — Sıralı Seçimlər</div>
+                <div style="font-size: 0.78rem; color: var(--text-muted);">Slayd 8–9: Sadə Aₙᵏ və Təkrarlı Āₙᵏ = nᵏ (Şifrə entropiyası)</div>
+              </div>
+            </div>
+
+            <div onclick="goToSlide(9)" class="glass-card glass-card-hover" style="padding: 0.95rem 1.1rem; cursor: pointer; display: flex; gap: 0.9rem; align-items: center;">
+              <div class="mono" style="width: 38px; height: 38px; border-radius: 10px; background: rgba(52, 211, 153, 0.18); color: var(--emerald); font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">04</div>
+              <div>
+                <div style="font-weight: 700; font-size: 0.95rem;">Kombinezon, Paskal, Nyuton və Ehtimal</div>
+                <div style="font-size: 0.78rem; color: var(--text-muted);">Slayd 10–15: Cₙᵏ, Paskal üçbucağı, (a+b)ⁿ, 6 Məsələ və Lab</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: TARİXİ KÖKLƏR VƏ REAL HƏYAT TƏTBİQLƏRİ ==================== -->
+    <section class="slide" data-title="02. Tarixi Köklər və Real Həyat Tətbiqləri">
+      <div class="slide-inner" style="display: flex; flex-direction: column; gap: 1.25rem;">
+        <div>
+          <span class="badge badge-indigo">Elmin İnkişafı və Müasir Tətbiqlər</span>
+          <h2 class="slide-title">Kombinatorikanın Tarixi Kökləri və Real Həyatda Rolu</h2>
+        </div>
+
+        <!-- Historical Timeline Strip -->
+        <div class="glass-panel" style="padding: 1.1rem 1.35rem; border-radius: 1.25rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
+          <div style="border-left: 3px solid var(--cyan); padding-left: 0.85rem;">
+            <div class="mono" style="font-size: 0.78rem; font-weight: 800; color: var(--cyan);">1654 • Paskal və Ferma</div>
+            <div style="font-weight: 700; font-size: 0.9rem; margin-top: 0.15rem;">Blez Paskal &amp; Pyer Ferma</div>
+            <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.25rem;">Şevalye de Merenin şans oyunları məsələsi üzərində məktublaşma ilə müasir kombinatorika və ehtimal nəzəriyyəsinin əsasını qoydular.</p>
+          </div>
+          <div style="border-left: 3px solid var(--indigo); padding-left: 0.85rem;">
+            <div class="mono" style="font-size: 0.78rem; font-weight: 800; color: var(--indigo);">1666 • Qotfrid Leybnits</div>
+            <div style="font-weight: 700; font-size: 0.9rem; margin-top: 0.15rem;">"Dissertatio de Arte Combinatoria"</div>
+            <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.25rem;">"Kombinatorika" terminini elmə ilk dəfə daxil etdi və simvolik məntiqin əsaslarını işlədi.</p>
+          </div>
+          <div style="border-left: 3px solid var(--emerald); padding-left: 0.85rem;">
+            <div class="mono" style="font-size: 0.78rem; font-weight: 800; color: var(--emerald);">1713 • Yakob Bernulli</div>
+            <div style="font-weight: 700; font-size: 0.9rem; margin-top: 0.15rem;">"Ars Conjectandi" (Təxmin Sənəti)</div>
+            <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.25rem;">Permutasiya və kombinezonların sistematik nəzəriyyəsini və binom əmsallarını ümumiləşdirdi.</p>
+          </div>
+        </div>
+
+        <!-- 4 Interactive Domain Cards -->
+        <div class="grid-4">
+          <div onclick="selectDomainCard(0)" id="dom-card-0" class="glass-card glass-card-hover" style="padding: 1.1rem; cursor: pointer; border-color: var(--cyan);">
+            <div style="font-size: 1.65rem; margin-bottom: 0.4rem;">🔐</div>
+            <div style="font-weight: 800; font-size: 0.95rem; color: var(--cyan);">1. Kibertəhlükəsizlik</div>
+            <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.3rem;">Şifrələrin "Brute-force" hücumlarına davamlılığı</p>
+          </div>
+
+          <div onclick="selectDomainCard(1)" id="dom-card-1" class="glass-card glass-card-hover" style="padding: 1.1rem; cursor: pointer;">
+            <div style="font-size: 1.65rem; margin-bottom: 0.4rem;">🌐</div>
+            <div style="font-weight: 800; font-size: 0.95rem; color: var(--indigo);">2. Kompüter Şəbəkələri</div>
+            <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.3rem;">IPv4 və IPv6 ünvanlarının bit ardıcıllıqları</p>
+          </div>
+
+          <div onclick="selectDomainCard(2)" id="dom-card-2" class="glass-card glass-card-hover" style="padding: 1.1rem; cursor: pointer;">
+            <div style="font-size: 1.65rem; margin-bottom: 0.4rem;">🧬</div>
+            <div style="font-weight: 800; font-size: 0.95rem; color: var(--emerald);">3. Genetika və DNT</div>
+            <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.3rem;">4 nukleotiddən 3-lü genetik kodonların yaranması</p>
+          </div>
+
+          <div onclick="selectDomainCard(3)" id="dom-card-3" class="glass-card glass-card-hover" style="padding: 1.1rem; cursor: pointer;">
+            <div style="font-size: 1.65rem; margin-bottom: 0.4rem;">🚚</div>
+            <div style="font-weight: 800; font-size: 0.95rem; color: var(--amber);">4. Logistika və Marşrut</div>
+            <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.3rem;">Səyyar satıcı problemi (TSP) və optimal yollar</p>
+          </div>
+        </div>
+
+        <!-- Expanded Detail Box -->
+        <div id="domain-detail-box" class="glass-panel" style="padding: 1.25rem 1.5rem; border-radius: 1.25rem; border-left: 4px solid var(--cyan);">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: 2 QIZIL QAYDA (TOPLAMA VƏ VURMA) ==================== -->
+    <section class="slide" data-title="03. Kombinatorikanın 2 Qızıl Qaydası">
+      <div class="slide-inner" style="display: flex; flex-direction: column; gap: 1.25rem;">
+        <div>
+          <span class="badge badge-indigo">Modul 01 • Təməl Sayma Prinsipləri</span>
+          <h2 class="slide-title">Kombinatorikanın 2 Qızıl Qaydası: Toplama və Vurma</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="glass-panel" style="padding: 1.35rem; border-radius: 1.25rem; border-top: 3px solid var(--cyan);">
+            <div class="flex-between">
+              <span class="badge badge-cyan">1. Toplama Qaydası ("VƏ YA")</span>
+              <span class="mono" style="font-size: 1.35rem; font-weight: 800; color: var(--cyan);">m + n</span>
+            </div>
+            <p style="font-size: 0.9rem; color: #e2e8f0; line-height: 1.6; margin-top: 0.75rem;">
+              Bir-birini istisna edən <strong>A</strong> hadisəsi <strong>m</strong> üsulla, <strong>B</strong> hadisəsi <strong>n</strong> üsulla baş verə bilərsə, onlardan <strong>yalnız birini</strong> seçmək <span style="color: var(--cyan); font-weight: 800;">m + n</span> üsulla mümkündür.
+            </p>
+            <div style="margin-top: 0.75rem; padding: 0.7rem 0.9rem; border-radius: 0.85rem; background: rgba(15, 23, 42, 0.85); font-size: 0.82rem; color: var(--text-muted);">
+              🚆 <strong>Misal:</strong> Bakıdan Gəncəyə <strong>3 qatar</strong> və ya <strong>4 avtobus</strong> reysi var. 1 nəqliyyat seçimi: <span class="mono" style="color: var(--cyan); font-weight: 700;">3 + 4 = 7 üsul</span>.
+            </div>
+          </div>
+
+          <div class="glass-panel" style="padding: 1.35rem; border-radius: 1.25rem; border-top: 3px solid var(--amber);">
+            <div class="flex-between">
+              <span class="badge badge-amber">2. Vurma Qaydası ("VƏ")</span>
+              <span class="mono" style="font-size: 1.35rem; font-weight: 800; color: var(--amber);">m × n</span>
+            </div>
+            <p style="font-size: 0.9rem; color: #e2e8f0; line-height: 1.6; margin-top: 0.75rem;">
+              1-ci addım <strong>m</strong> üsulla, ondan sonra 2-ci addım <strong>n</strong> üsulla yerinə yetirilirsə, hər iki addımı <strong>ardıcıl</strong> yerinə yetirmək <span style="color: var(--amber); font-weight: 800;">m × n</span> üsulla mümkündür.
+            </p>
+            <div style="margin-top: 0.75rem; padding: 0.7rem 0.9rem; border-radius: 0.85rem; background: rgba(15, 23, 42, 0.85); font-size: 0.82rem; color: var(--text-muted);">
+              🛣️ <strong>Misal:</strong> Bakı→Gəncə <strong>3 yol</strong> və Gəncə→Qazax <strong>2 yol</strong> varsa, ümumi marşrut: <span class="mono" style="color: var(--amber); font-weight: 700;">3 × 2 = 6 üsul</span>.
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Route Branching Visualizer -->
+        <div class="glass-panel" style="padding: 1.35rem; border-radius: 1.35rem;">
+          <div class="flex-between" style="margin-bottom: 1rem;">
+            <div>
+              <div style="font-weight: 800; font-size: 1rem;">🗺️ İnteraktiv Marşrut Ağacı: Bakı → Gəncə → Qazax</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">Yolların sayını dəyişərək şaxələnməni və vurma prinsipini canlı izləyin</div>
+            </div>
+            <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
+              <div style="min-width: 150px;">
+                <div class="flex-between" style="font-size: 0.75rem; margin-bottom: 0.25rem;">
+                  <span style="color: var(--cyan); font-weight: 700;">Bakı → Gəncə (m):</span>
+                  <span id="route-m-label" class="mono" style="font-weight: 800;">3 yol</span>
+                </div>
+                <input id="route-m-slider" type="range" min="1" max="4" value="3" oninput="renderRouteTree()" />
+              </div>
+              <div style="min-width: 150px;">
+                <div class="flex-between" style="font-size: 0.75rem; margin-bottom: 0.25rem;">
+                  <span style="color: var(--amber); font-weight: 700;">Gəncə → Qazax (n):</span>
+                  <span id="route-n-label" class="mono" style="font-weight: 800;">2 yol</span>
+                </div>
+                <input id="route-n-slider" type="range" min="1" max="4" value="2" oninput="renderRouteTree()" />
+              </div>
+            </div>
+          </div>
+
+          <div id="route-svg-container" style="background: rgba(9, 13, 24, 0.85); border-radius: 1rem; padding: 0.75rem; border: 1px solid var(--border-subtle); overflow-x: auto;">
+            <!-- SVG generated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: FAKTORİAL VƏ 0! = 1 İSBATI ==================== -->
+    <section class="slide" data-title="04. Faktorial (n!) və 0! = 1 İsbatı">
+      <div class="slide-inner" style="display: flex; flex-direction: column; gap: 1.35rem;">
+        <div>
+          <span class="badge badge-indigo">Modul 01 • Riyazi Alət</span>
+          <h2 class="slide-title">Faktorial (<span class="mono" style="color: var(--cyan);">n!</span>) Anlayışı və Niyə <span class="mono" style="color: var(--emerald);">0! = 1</span>?</h2>
+        </div>
+
+        <div class="grid-12" style="align-items: stretch;">
+          <!-- Left: Interactive Unroller -->
+          <div class="col-7 glass-panel" style="padding: 1.4rem; border-radius: 1.35rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;">
+            <div>
+              <div style="font-weight: 800; font-size: 1.05rem;">Addım-Addım Faktorial Açılışı</div>
+              <p style="font-size: 0.84rem; color: var(--text-muted); margin-top: 0.25rem;">
+                1-dən <span class="mono">n</span>-ə qədər bütün natural ədədlərin hasilinə <strong>n faktorial</strong> deyilir: <span class="mono" style="color: #fff;">n! = 1 × 2 × 3 × ... × n</span>
+              </p>
+            </div>
+
+            <div>
+              <div style="font-size: 0.76rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.5rem;">n dəyərini seçin (0-dan 8-ə qədər):</div>
+              <div id="fact-selector-btns" class="flex-wrap">
+                <!-- Buttons 0..8 by JS -->
+              </div>
+            </div>
+
+            <div id="fact-unroll-display" style="padding: 1.25rem; border-radius: 1rem; background: rgba(9, 13, 24, 0.9); border: 1px solid var(--border-subtle); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem; min-height: 92px;">
+              <!-- Populated by JS -->
+            </div>
+
+            <div id="fact-growth-note" style="font-size: 0.82rem; color: var(--text-muted); background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.22); padding: 0.75rem 1rem; border-radius: 0.85rem;">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Right: Algebraic Proof of 0! = 1 -->
+          <div class="col-5 glass-panel" style="padding: 1.4rem; border-radius: 1.35rem; border-top: 3px solid var(--emerald); display: flex; flex-direction: column; justify-content: space-between; gap: 0.85rem;">
+            <div>
+              <span class="badge badge-emerald">Məntiqi və Cəbri İsbat</span>
+              <h3 style="font-size: 1.15rem; font-weight: 800; margin-top: 0.5rem;">Niyə 0! = 1 qəbul olunub?</h3>
+              <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.3rem; line-height: 1.55;">
+                Geriyə doğru bölmə qanunauyğunluğuna baxaq: hər əvvəlki faktorialı tapmaq üçün <span class="mono" style="color: #fff;">(n−1)! = n! / n</span> düsturunu tətbiq edirik:
+              </p>
+            </div>
+
+            <div class="mono" style="display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.86rem;">
+              <div style="padding: 0.55rem 0.85rem; border-radius: 0.7rem; background: rgba(15, 23, 42, 0.85); display: flex; justify-content: space-between;">
+                <span>4! = 24</span>
+                <span style="color: var(--text-muted);">→ 3! = 24 ÷ 4 = 6</span>
+              </div>
+              <div style="padding: 0.55rem 0.85rem; border-radius: 0.7rem; background: rgba(15, 23, 42, 0.85); display: flex; justify-content: space-between;">
+                <span>3! = 6</span>
+                <span style="color: var(--text-muted);">→ 2! = 6 ÷ 3 = 2</span>
+              </div>
+              <div style="padding: 0.55rem 0.85rem; border-radius: 0.7rem; background: rgba(15, 23, 42, 0.85); display: flex; justify-content: space-between;">
+                <span>2! = 2</span>
+                <span style="color: var(--text-muted);">→ 1! = 2 ÷ 2 = 1</span>
+              </div>
+              <div style="padding: 0.65rem 0.85rem; border-radius: 0.7rem; background: rgba(52, 211, 153, 0.16); border: 1px solid rgba(52, 211, 153, 0.45); display: flex; justify-content: space-between; color: var(--emerald); font-weight: 800;">
+                <span>1! = 1</span>
+                <span>→ 0! = 1 ÷ 1 = 1 ✓</span>
+              </div>
+            </div>
+
+            <p style="font-size: 0.78rem; color: var(--text-muted); line-height: 1.5;">
+              <strong>Kombinator məna:</strong> Boş çoxluğun (<span class="mono">∅</span>) elementlərini düzəltməyin yeganə <strong>1 üsulu</strong> var — heç nə etməmək!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: SADƏ PERMUTASİYA ==================== -->
+    <section class="slide" data-title="05. Sadə Permutasiya (Pₙ = n!)">
+      <div class="slide-inner">
+        <div class="grid-12" style="align-items: center;">
+          <div class="col-5" style="display: flex; flex-direction: column; gap: 1rem;">
+            <div>
+              <span class="badge badge-cyan">Modul 02 • Permutasiya Növləri</span>
+              <h2 class="slide-title">Sadə Permutasiya:<br /><span class="grad-cyan">Tam Yerdəyişmə</span></h2>
+            </div>
+            <p style="font-size: 0.92rem; color: var(--text-muted); line-height: 1.65;">
+              Verilmiş <strong>n</strong> müxtəlif elementin <strong>hamısını</strong> istifadə etməklə, yalnız onların düzülüş sırasını dəyişərək yaratdığımız hər bir nizamlı ardıcıllığa <strong>permutasiya</strong> deyilir.
+            </p>
+
+            <div class="glass-panel" style="padding: 1.15rem 1.35rem; border-radius: 1.2rem; border-left: 4px solid var(--cyan);">
+              <div style="font-size: 0.75rem; text-transform: uppercase; font-weight: 800; color: var(--text-muted);">Sadə Permutasiya Düsturu</div>
+              <div class="mono" style="font-size: 2.1rem; font-weight: 800; color: var(--cyan); margin: 0.25rem 0;">P<sub>n</sub> = n!</div>
+              <p style="font-size: 0.8rem; color: #cbd5e1; line-height: 1.55;">
+                <strong>İsbat:</strong> 1-ci yerə <strong>n</strong>, 2-ci yerə <strong>(n−1)</strong>, ..., sonuncu yerə <strong>1</strong> element qoyula bilər. Vurma qaydasına görə: <span class="mono">n·(n−1)···1 = n!</span>
+              </p>
+            </div>
+
+            <div style="padding: 0.85rem 1rem; border-radius: 1rem; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.25); font-size: 0.84rem;">
+              📚 <strong>Misal:</strong> Rəfdə 5 fərqli dərsliyi neçə üsulla düzmək olar? <span class="mono" style="color: var(--cyan); font-weight: 800;">P₅ = 5! = 120 üsul</span>.
+            </div>
+          </div>
+
+          <!-- Right: Interactive Block Animator -->
+          <div class="col-7 glass-panel" style="padding: 1.35rem; border-radius: 1.35rem; display: flex; flex-direction: column; gap: 1rem;">
+            <div class="flex-between">
+              <div>
+                <div style="font-weight: 800; font-size: 1rem;">Canlı Yerdəyişmə Simulyatoru</div>
+                <div style="font-size: 0.78rem; color: var(--text-muted);">Bütün mümkün ardıcıllıqları addım-addım izləyin</div>
+              </div>
+              <div class="flex-wrap">
+                <button id="perm-mode-3" onclick="initPermSim(3)" class="btn btn-cyan-active">3 Element (3! = 6)</button>
+                <button id="perm-mode-4" onclick="initPermSim(4)" class="btn">4 Element (4! = 24)</button>
+              </div>
+            </div>
+
+            <div style="background: rgba(9, 13, 24, 0.9); border: 1px solid var(--border-subtle); border-radius: 1.1rem; padding: 1.25rem; display: flex; flex-direction: column; align-items: center; gap: 1rem;">
+              <div id="perm-stage-cards" style="display: flex; gap: 0.85rem; justify-content: center; flex-wrap: wrap;">
+                <!-- Cards rendered by JS -->
+              </div>
+              <div class="flex-center">
+                <button onclick="stepPermSim(-1)" class="btn">← Əvvəlki</button>
+                <button id="perm-autoplay-btn" onclick="togglePermPlay()" class="btn btn-cyan">▶ Avtomatik Oynat</button>
+                <button onclick="stepPermSim(1)" class="btn">Növbəti →</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex-between" style="font-size: 0.76rem; color: var(--text-muted); margin-bottom: 0.45rem;">
+                <span>Bütün mümkün düzülüşlər (üzərinə klikləyin):</span>
+                <span id="perm-count-badge" class="mono" style="color: var(--cyan); font-weight: 800;">1 / 6</span>
+              </div>
+              <div id="perm-grid-chips" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 0.45rem; max-height: 135px; overflow-y: auto; padding-right: 0.25rem;">
+                <!-- Chips rendered by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: TƏKRARLI PERMUTASİYA (ANAQRAM ANALİZATORU) ==================== -->
+    <section class="slide" data-title="06. Təkrarlı Permutasiya və Anaqram Analizatoru">
+      <div class="slide-inner" style="display: flex; flex-direction: column; gap: 1.25rem;">
+        <div>
+          <span class="badge badge-cyan">Modul 02 • Təkrarlanan Elementlər</span>
+          <h2 class="slide-title">Təkrarlı Permutasiya: Eyni Elementlər Olduqda</h2>
+        </div>
+
+        <div class="grid-12" style="align-items: stretch;">
+          <div class="col-5 glass-panel" style="padding: 1.35rem; border-radius: 1.35rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;">
+            <div>
+              <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+                Əgər <strong>n</strong> elementin içində eyni elementlər təkrarlanırsa (1-ci element <span class="mono">k₁</span> dəfə, 2-ci <span class="mono">k₂</span> dəfə və s.), onların öz aralarında yer dəyişməsi <strong>yeni düzülüş yaratmır</strong>.
+              </p>
+
+              <div style="margin-top: 1rem; padding: 1.1rem; border-radius: 1.1rem; background: rgba(9, 13, 24, 0.9); border: 1px solid rgba(56, 189, 248, 0.35);">
+                <div style="font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700;">Təkrarlı Permutasiya Düsturu</div>
+                <div class="mono" style="font-size: 1.35rem; font-weight: 800; color: var(--cyan); margin-top: 0.4rem; display: flex; align-items: center; flex-wrap: wrap;">
+                  <span>P<sub>n</sub>(k₁, k₂, ...) =&nbsp;</span>
+                  <span class="frac">
+                    <span>n!</span>
+                    <span>k₁! · k₂! ··· k<sub>m</sub>!</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div style="padding: 0.9rem; border-radius: 1rem; background: rgba(129, 140, 248, 0.1); border: 1px solid rgba(129, 140, 248, 0.25); font-size: 0.82rem; color: #e2e8f0; line-height: 1.55;">
+              💡 <strong>Niyə bölürük?</strong> Məsələn, <strong>"ANA"</strong> sözündə iki <strong>A</strong> hərfi yerini dəyişsə də söz yenə "ANA" qalır. Ona görə <span class="mono">3!</span>-ı təkrarlanan <strong>A</strong>-ların sayının faktorialına (<span class="mono">2!</span>) bölürük: <span class="mono" style="color: var(--cyan); font-weight: 800;">3! / 2! = 3 söz</span> (ANA, AAN, NAA).
+            </div>
+          </div>
+
+          <!-- Right: Interactive Word Anagram Analyzer -->
+          <div class="col-7 glass-panel" style="padding: 1.35rem; border-radius: 1.35rem; display: flex; flex-direction: column; gap: 1rem;">
+            <div class="flex-between">
+              <div>
+                <div style="font-weight: 800; font-size: 1.05rem;">🔤 Canlı Söz Anaqram Analizatoru</div>
+                <div style="font-size: 0.78rem; color: var(--text-muted);">Hazır söz seçin və ya istənilən sözü daxil edin</div>
+              </div>
+              <div class="flex-wrap">
+                <button onclick="analyzeWord('ANANAS')" class="btn">ANANAS</button>
+                <button onclick="analyzeWord('MATEMATİKA')" class="btn">MATEMATİKA</button>
+                <button onclick="analyzeWord('BAKILILAR')" class="btn">BAKILILAR</button>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 0.6rem;">
+              <input id="anagram-input" type="text" value="ANANAS" maxlength="14" placeholder="Söz yazın..." style="flex: 1; text-transform: uppercase;" oninput="analyzeWord(this.value)" />
+              <button onclick="analyzeWord(document.getElementById('anagram-input').value)" class="btn btn-cyan">Hesabla</button>
+            </div>
+
+            <!-- Letter Frequency Pills -->
+            <div>
+              <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.45rem;">Hərflərin tezlik analizi:</div>
+              <div id="anagram-freq-badges" class="flex-wrap">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <!-- Dynamic Formula & Result Box -->
+            <div id="anagram-result-box" style="padding: 1.15rem; border-radius: 1.1rem; background: rgba(9, 13, 24, 0.92); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 0.6rem;">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: DAİRƏVİ (HALQAVARİ) PERMUTASİYA ==================== -->
+    <section class="slide" data-title="07. Dairəvi (Halqavari) Permutasiya">
+      <div class="slide-inner">
+        <div class="grid-12" style="align-items: center;">
+          <div class="col-5" style="display: flex; flex-direction: column; gap: 1rem;">
+            <div>
+              <span class="badge badge-cyan">Modul 02 • Xüsusi Hal</span>
+              <h2 class="slide-title">Dairəvi Permutasiya:<br /><span class="grad-cyan">Dəyirmi Masa Qaydası</span></h2>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.65;">
+              Dəyirmi masa ətrafında oturan insanların hamısı eyni istiqamətdə 1 yer sürüşsə, onların <strong>bir-birinə nəzərən qonşuluq sırası dəyişmir</strong>. Dairədə "başlanğıc" və "son" yoxdur!
+            </p>
+
+            <div class="glass-panel" style="padding: 1.15rem 1.35rem; border-radius: 1.2rem; border-left: 4px solid var(--indigo);">
+              <div style="font-size: 0.74rem; text-transform: uppercase; font-weight: 800; color: var(--text-muted);">Dairəvi Permutasiya Düsturu</div>
+              <div class="mono" style="font-size: 1.75rem; font-weight: 800; color: var(--indigo); margin: 0.3rem 0; display: flex; align-items: center;">
+                <span>P<sub>dairəvi</sub> =&nbsp;</span>
+                <span class="frac">
+                  <span>n!</span>
+                  <span>n</span>
+                </span>
+                <span>&nbsp;= (n − 1)!</span>
+              </div>
+              <p style="font-size: 0.8rem; color: #cbd5e1; line-height: 1.55;">
+                <strong>İsbat:</strong> Hər bir dairəvi düzülüş xətti sırada <strong>n</strong> dəfə fırlanaraq təkrarlanır. Buna görə <span class="mono">n!</span>-ı <strong>n</strong>-ə bölürük — və ya <strong>1 nəfəri sabitləyib</strong> qalan <span class="mono">(n−1)</span> nəfəri düzürük!
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Round Table Simulator -->
+          <div class="col-7 glass-panel" style="padding: 1.35rem; border-radius: 1.35rem; display: flex; flex-direction: column; gap: 0.9rem;">
+            <div class="flex-between">
+              <div>
+                <div style="font-weight: 800; font-size: 1rem;">⭕ İnteraktiv Dəyirmi Masa Simulyatoru</div>
+                <div style="font-size: 0.78rem; color: var(--text-muted);">Masanı fırladın və qonşuluq əlaqəsinin dəyişmədiyini görün</div>
+              </div>
+              <div class="flex-wrap">
+                <button onclick="setCircleN(4)" id="circ-n-4" class="btn btn-cyan-active">4 Nəfər (3! = 6)</button>
+                <button onclick="setCircleN(5)" id="circ-n-5" class="btn">5 Nəfər (4! = 24)</button>
+                <button onclick="setCircleN(6)" id="circ-n-6" class="btn">6 Nəfər (5! = 120)</button>
+              </div>
+            </div>
+
+            <div style="background: rgba(9, 13, 24, 0.9); border-radius: 1.1rem; padding: 1rem; border: 1px solid var(--border-subtle); display: flex; flex-direction: column; align-items: center; gap: 0.75rem;">
+              <svg id="circle-table-svg" viewBox="0 0 360 250" style="width: 100%; max-width: 380px; height: auto;">
+                <!-- Rendered by JS -->
+              </svg>
+
+              <div class="flex-center">
+                <button onclick="rotateCircleTable()" class="btn btn-cyan">↻ Saat Əqrəbi İstiqamətində Fırlat</button>
+                <button onclick="shuffleCircleSeats()" class="btn">🔀 Yeni Oturma Sırası</button>
+              </div>
+            </div>
+
+            <div id="circle-status-note" style="font-size: 0.82rem; color: #e2e8f0; padding: 0.75rem 1rem; border-radius: 0.9rem; background: rgba(129, 140, 248, 0.12); border: 1px solid rgba(129, 140, 248, 0.3);">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8: SADƏ ARANJİMAN ==================== -->
+    <section class="slide" data-title="08. Sadə Aranjiman (Sıralı Seçim)">
+      <div class="slide-inner">
+        <div class="grid-12" style="align-items: center;">
+          <div class="col-5" style="display: flex; flex-direction: column; gap: 1rem;">
+            <div>
+              <span class="badge badge-amber">Modul 03 • Sıra Vacibdir!</span>
+              <h2 class="slide-title">Sadə Aranjiman:<br /><span class="grad-amber">Seç və Sırala</span></h2>
+            </div>
+            <p style="font-size: 0.92rem; color: var(--text-muted); line-height: 1.65;">
+              Verilmiş <strong>n</strong> müxtəlif elementdən <strong>k</strong> sayda elementi (<span class="mono">k ≤ n</span>) seçib <strong>müəyyən sıra ilə</strong> düzməyə aranjiman deyilir. Elementlərin yeri dəyişəndə <strong>yeni nəticə</strong> alınır.
+            </p>
+
+            <div class="glass-panel" style="padding: 1.15rem 1.35rem; border-radius: 1.2rem; border-left: 4px solid var(--amber);">
+              <div style="font-size: 0.74rem; text-transform: uppercase; font-weight: 800; color: var(--text-muted);">Aranjiman Düsturu</div>
+              <div class="mono" style="font-size: 1.85rem; font-weight: 800; color: var(--amber); margin: 0.25rem 0; display: flex; align-items: center;">
+                <span>A<sub>n</sub><sup>k</sup> =&nbsp;</span>
+                <span class="frac">
+                  <span>n!</span>
+                  <span>(n − k)!</span>
+                </span>
+              </div>
+              <p style="font-size: 0.8rem; color: #cbd5e1; line-height: 1.55;">
+                <strong>Sürətli hesablama:</strong> <strong>n</strong>-dən başlayaraq geriyə doğru <strong>k</strong> sayda ardıcıl vuruq yazın. Məsələn: <span class="mono" style="color: var(--amber);">A₆³ = 6 × 5 × 4 = 120</span>.
+              </p>
+            </div>
+
+            <div style="padding: 0.85rem 1rem; border-radius: 1rem; background: rgba(251, 191, 36, 0.1); border: 1px solid rgba(251, 191, 36, 0.25); font-size: 0.82rem;">
+              🔒 <strong>3-Rəqəmli Kilid (Rəqəmlər təkrarlanmır):</strong> 10 rəqəmdən 3-ü seçilir → <span class="mono" style="color: var(--amber); font-weight: 800;">A₁₀³ = 10 × 9 × 8 = 720 kod</span>.
+            </div>
+          </div>
+
+          <!-- Right: Interactive Podium & Safe Lock -->
+          <div class="col-7 glass-panel" style="padding: 1.35rem; border-radius: 1.35rem; display: flex; flex-direction: column; gap: 1rem;">
+            <div class="flex-between">
+              <div>
+                <div style="font-weight: 800; font-size: 1rem;">🏆 Olimpiada Podiumu (5 İdmançıdan İlk 3 Yer)</div>
+                <div style="font-size: 0.78rem; color: var(--text-muted);">Mümkün podium variantları: <span class="mono" style="color: var(--amber); font-weight: 700;">A₅³ = 5 × 4 × 3 = 60</span></div>
+              </div>
+              <button onclick="randomizePodium5()" class="btn btn-amber-active">🎲 Yeni Qaliblər</button>
+            </div>
+
+            <div style="background: rgba(9, 13, 24, 0.9); border: 1px solid var(--border-subtle); border-radius: 1.1rem; padding: 1.25rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; align-items: end;">
+              <!-- 2nd Place -->
+              <div style="display: flex; flex-direction: column; align-items: center;">
+                <div id="pod5-2" class="mono" style="padding: 0.4rem 0.85rem; border-radius: 0.75rem; background: rgba(148, 163, 184, 0.18); border: 1px solid rgba(148, 163, 184, 0.4); font-weight: 800; font-size: 0.9rem; margin-bottom: 0.5rem;">Lalə</div>
+                <div style="width: 100%; height: 92px; border-radius: 1rem 1rem 0 0; background: linear-gradient(180deg, #94a3b8, #475569); color: #090d16; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800;">
+                  <span style="font-size: 1.15rem;">🥈 2-ci</span>
+                  <span style="font-size: 0.72rem;">Gümüş Medal</span>
+                </div>
+              </div>
+
+              <!-- 1st Place -->
+              <div style="display: flex; flex-direction: column; align-items: center;">
+                <div id="pod5-1" class="mono" style="padding: 0.4rem 0.85rem; border-radius: 0.75rem; background: rgba(251, 191, 36, 0.22); border: 1px solid var(--amber); color: var(--amber); font-weight: 800; font-size: 0.95rem; margin-bottom: 0.5rem;">Əli</div>
+                <div style="width: 100%; height: 126px; border-radius: 1rem 1rem 0 0; background: linear-gradient(180deg, #fbbf24, #d97706); color: #090d16; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800;">
+                  <span style="font-size: 1.25rem;">🥇 1-ci</span>
+                  <span style="font-size: 0.72rem;">Qızıl Medal</span>
+                </div>
+              </div>
+
+              <!-- 3rd Place -->
+              <div style="display: flex; flex-direction: column; align-items: center;">
+                <div id="pod5-3" class="mono" style="padding: 0.4rem 0.85rem; border-radius: 0.75rem; background: rgba(249, 115, 22, 0.2); border: 1px solid rgba(249, 115, 22, 0.45); color: #fdba74; font-weight: 800; font-size: 0.9rem; margin-bottom: 0.5rem;">Murad</div>
+                <div style="width: 100%; height: 68px; border-radius: 1rem 1rem 0 0; background: linear-gradient(180deg, #ea580c, #9a3412); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800;">
+                  <span style="font-size: 1.05rem;">🥉 3-cü</span>
+                  <span style="font-size: 0.72rem;">Bürünc Medal</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex-between" style="padding: 0.85rem 1rem; border-radius: 1rem; background: rgba(15, 23, 42, 0.88); border: 1px solid var(--border-subtle);">
+              <p id="pod5-explain" style="font-size: 0.82rem; color: #cbd5e1; max-width: 430px;">
+                1-ci və 2-ci yerləri dəyişdikdə qızıl və gümüş medal sahibləri dəyişir. Yəni <strong>(Əli, Lalə, Murad) ≠ (Lalə, Əli, Murad)</strong>.
+              </p>
+              <button onclick="swapPodium12()" class="btn btn-amber-active">⇄ 1-ci və 2-cini Dəyiş</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 9: TƏKRARLI ARANJİMAN (ŞİFRƏ ENTROPİYASI) ==================== -->
+    <section class="slide" data-title="09. Təkrarlı Aranjiman və Şifrə Entropiyası">
+      <div class="slide-inner" style="display: flex; flex-direction: column; gap: 1.25rem;">
+        <div>
+          <span class="badge badge-amber">Modul 03 • Təkrarlı Seçim</span>
+          <h2 class="slide-title">Təkrarlı Aranjiman (<span class="mono" style="color: var(--amber);">Ā<sub>n</sub><sup>k</sup> = n<sup>k</sup></span>) və Şifrə Gücü</h2>
+        </div>
+
+        <div class="grid-12" style="align-items: stretch;">
+          <div class="col-5 glass-panel" style="padding: 1.35rem; border-radius: 1.35rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;">
+            <div>
+              <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.65;">
+                Əgər <strong>n</strong> elementdən <strong>k</strong> dəfə seçim edərkən <strong>eyni elementi təkrar seçməyə icazə verilirsə</strong> və sıra vacibdirsə, buna <strong>təkrarlı aranjiman</strong> deyilir.
+              </p>
+
+              <div style="margin-top: 1rem; padding: 1.1rem; border-radius: 1.1rem; background: rgba(9, 13, 24, 0.9); border: 1px solid rgba(251, 191, 36, 0.35);">
+                <div style="font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700;">Təkrarlı Aranjiman Düsturu</div>
+                <div class="mono" style="font-size: 1.75rem; font-weight: 800; color: var(--amber); margin-top: 0.3rem;">
+                  Ā<sub>n</sub><sup>k</sup> = n × n × ··· × n = n<sup>k</sup>
+                </div>
+                <div style="font-size: 0.78rem; color: #cbd5e1; margin-top: 0.35rem;">
+                  Hər <strong>k</strong> mövqenin hər biri üçün <strong>n</strong> seçim imkanı mövcuddur.
+                </div>
+              </div>
+            </div>
+
+            <div style="padding: 0.9rem; border-radius: 1rem; background: rgba(251, 191, 36, 0.1); border: 1px solid rgba(251, 191, 36, 0.25); font-size: 0.82rem; line-height: 1.55;">
+              💳 <strong>Bank Kartı PİN-Kodu:</strong> 0–9 arası 10 rəqəmdən ibarət 4-rəqəmli PİN-kodda rəqəmlər təkrarlana bilər (məs: 2026, 7777). Sayı: <span class="mono" style="color: var(--amber); font-weight: 800;">10⁴ = 10,000 kod</span>.
+            </div>
+          </div>
+
+          <!-- Right: Interactive PIN & Password Entropy Explorer -->
+          <div class="col-7 glass-panel" style="padding: 1.35rem; border-radius: 1.35rem; display: flex; flex-direction: column; gap: 1rem;">
+            <div style="font-weight: 800; font-size: 1.05rem;">🛡️ Şifrə Kombinasiyaları və Qırılma Müddəti Simulyatoru</div>
+
+            <div class="grid-2">
+              <div style="padding: 0.9rem; border-radius: 1rem; background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border-subtle);">
+                <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700; margin-bottom: 0.45rem;">1. Simvol Əlifbası (n):</div>
+                <div style="display: flex; flex-direction: column; gap: 0.35rem;">
+                  <button onclick="setPassAlpha(10)" id="alpha-btn-10" class="btn btn-amber-active" style="justify-content: flex-start;">n = 10 (Yalnız rəqəmlər: 0–9)</button>
+                  <button onclick="setPassAlpha(26)" id="alpha-btn-26" class="btn" style="justify-content: flex-start;">n = 26 (Kiçik hərflər: a–z)</button>
+                  <button onclick="setPassAlpha(62)" id="alpha-btn-62" class="btn" style="justify-content: flex-start;">n = 62 (Rəqəm + Böyük/Kiçik hərf)</button>
+                </div>
+              </div>
+
+              <div style="padding: 0.9rem; border-radius: 1rem; background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                  <div class="flex-between" style="font-size: 0.78rem; margin-bottom: 0.4rem;">
+                    <span style="color: var(--text-muted); font-weight: 700;">2. Şifrə Uzunluğu (k):</span>
+                    <span id="pass-k-label" class="mono" style="font-size: 1.15rem; font-weight: 800; color: var(--amber);">4 simvol</span>
+                  </div>
+                  <input id="pass-k-slider" type="range" min="1" max="8" value="4" oninput="updatePasswordLab()" />
+                </div>
+
+                <div style="margin-top: 0.8rem; padding: 0.65rem; border-radius: 0.75rem; background: rgba(9, 13, 24, 0.9); font-size: 0.76rem; color: var(--text-muted);">
+                  Nümunə şifrə: <span id="pass-sample-code" class="mono" style="color: #fff; font-weight: 800;">4829</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Calculation Output -->
+            <div style="padding: 1.1rem 1.25rem; border-radius: 1.1rem; background: rgba(9, 13, 24, 0.92); border: 1px solid rgba(251, 191, 36, 0.35); display: flex; flex-direction: column; gap: 0.65rem;">
+              <div class="flex-between">
+                <span style="font-size: 0.82rem; color: var(--text-muted); font-weight: 700;">Mümkün Şifrələrin Ümumi Sayı (n<sup>k</sup>):</span>
+                <span id="pass-total-combos" class="mono" style="font-size: 1.35rem; font-weight: 800; color: var(--amber);">10⁴ = 10,000</span>
+              </div>
+
+              <div style="width: 100%; height: 10px; border-radius: 99px; background: rgba(30, 41, 59, 0.9); overflow: hidden;">
+                <div id="pass-strength-bar" style="height: 100%; width: 25%; background: linear-gradient(90deg, #fb7185, #fbbf24, #34d399); transition: width 0.4s ease;"></div>
+              </div>
+
+              <div class="flex-between" style="font-size: 0.82rem;">
+                <span style="color: var(--text-muted);">Saniyədə 1 milyard yoxlama ilə qırılma müddəti:</span>
+                <span id="pass-crack-time" class="mono" style="font-weight: 800; color: var(--rose);">0.00001 saniyə (Ani!)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 10: SADƏ KOMBİNEZON ==================== -->
+    <section class="slide" data-title="10. Sadə Kombinezon (Sırasız Seçim)">
+      <div class="slide-inner">
+        <div class="grid-12" style="align-items: center;">
+          <div class="col-5" style="display: flex; flex-direction: column; gap: 1rem;">
+            <div>
+              <span class="badge badge-emerald">Modul 04 • Sıra Önəmsizdir!</span>
+              <h2 class="slide-title">Sadə Kombinezon:<br /><span class="grad-emerald">Tərkib Əsasdır</span></h2>
+            </div>
+            <p style="font-size: 0.92rem; color: var(--text-muted); line-height: 1.65;">
+              Verilmiş <strong>n</strong> elementdən <strong>k</strong> sayda elementi <strong>sırasına baxmadan</strong> seçməyə kombinezon deyilir. Eyni elementlərdən ibarət bütün düzülüşlər <strong>tək 1 qrup</strong> sayılır.
+            </p>
+
+            <div class="glass-panel" style="padding: 1.15rem 1.35rem; border-radius: 1.2rem; border-left: 4px solid var(--emerald);">
+              <div style="font-size: 0.74rem; text-transform: uppercase; font-weight: 800; color: var(--text-muted);">Körpü Düsturu və Kombinezon</div>
+              <div class="mono" style="font-size: 1.55rem; font-weight: 800; color: var(--emerald); margin: 0.3rem 0; display: flex; align-items: center; flex-wrap: wrap;">
+                <span>C<sub>n</sub><sup>k</sup> =&nbsp;</span>
+                <span class="frac">
+                  <span>A<sub>n</sub><sup>k</sup></span>
+                  <span>P<sub>k</sub></span>
+                </span>
+                <span>&nbsp;=&nbsp;</span>
+                <span class="frac">
+                  <span>n!</span>
+                  <span>k! · (n − k)!</span>
+                </span>
+              </div>
+              <p style="font-size: 0.8rem; color: #cbd5e1; line-height: 1.55;">
+                <strong>Niyə k!-a bölürük?</strong> Seçilmiş <strong>k</strong> element öz aralarında <strong>k!</strong> sayda yerdəyişmə yaradır. Sıra önəmsiz olduğu üçün bu təkrarları ləğv etmək məqsədilə <strong>k!</strong>-a bölürük.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Team Merger Visualization -->
+          <div class="col-7 glass-panel" style="padding: 1.35rem; border-radius: 1.35rem; display: flex; flex-direction: column; gap: 1rem;">
+            <div class="flex-between">
+              <div>
+                <div style="font-weight: 800; font-size: 1rem;">🔬 Aranjimandan Kombinezona Keçid (n=4, k=2)</div>
+                <div style="font-size: 0.78rem; color: var(--text-muted);">4 nəfərdən {A, B, C, D} 2 nəfərlik komanda seçimi</div>
+              </div>
+              <div style="display: flex; gap: 0.4rem;">
+                <button id="comb-btn-aranj" onclick="setCombVisualizer('aranj')" class="btn btn-amber-active">1. Sıralı (A₄² = 12)</button>
+                <button id="comb-btn-komb" onclick="setCombVisualizer('komb')" class="btn">2. Birləşdir (C₄² = 6)</button>
+              </div>
+            </div>
+
+            <div id="comb-cards-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem;">
+              <!-- Rendered by JS -->
+            </div>
+
+            <div id="comb-status-text" style="padding: 0.85rem 1rem; border-radius: 1rem; background: rgba(9, 13, 24, 0.9); border: 1px solid var(--border-subtle); font-size: 0.82rem; color: #e2e8f0; line-height: 1.55;">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 11: KOMBİNEZONUN XASSƏLƏRİ VƏ PASKAL ÜÇBUCAĞI ==================== -->
+    <section class="slide" data-title="11. Kombinezon Xassələri və Paskal Üçbucağı">
+      <div class="slide-inner" style="display: flex; flex-direction: column; gap: 1.2rem;">
+        <div>
+          <span class="badge badge-emerald">Modul 04 • Dərin Xassələr</span>
+          <h2 class="slide-title">Kombinezonun 3 Fundamental Xassəsi və Paskal Üçbucağı</h2>
+        </div>
+
+        <div class="grid-12" style="align-items: stretch;">
+          <!-- Left: 3 Key Properties -->
+          <div class="col-5" style="display: flex; flex-direction: column; gap: 0.85rem;">
+            <div class="glass-panel" style="padding: 1rem 1.2rem; border-radius: 1.15rem; border-left: 3px solid var(--amber);">
+              <div class="flex-between">
+                <span style="font-weight: 800; font-size: 0.92rem; color: var(--amber);">1. Simmetriya Xassəsi</span>
+                <span class="mono" style="font-weight: 800; color: #fff;">C<sub>n</sub><sup>k</sup> = C<sub>n</sub><sup>n−k</sup></span>
+              </div>
+              <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.35rem; line-height: 1.5;">
+                10 nəfərdən yarışa gedəcək <strong>8 nəfəri</strong> seçmək, geridə qalacaq <strong>2 nəfəri</strong> seçməklə eynidir: <span class="mono" style="color: var(--amber);">C₁₀⁸ = C₁₀² = 45</span>.
+              </p>
+            </div>
+
+            <div class="glass-panel" style="padding: 1rem 1.2rem; border-radius: 1.15rem; border-left: 3px solid var(--cyan);">
+              <div class="flex-between">
+                <span style="font-weight: 800; font-size: 0.92rem; color: var(--cyan);">2. Paskal Eyniliyi</span>
+                <span class="mono" style="font-weight: 800; color: #fff;">C<sub>n</sub><sup>k</sup> + C<sub>n</sub><sup>k+1</sup> = C<sub>n+1</sub><sup>k+1</sup></span>
+              </div>
+              <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.35rem; line-height: 1.5;">
+                Paskal üçbucağında istənilən ədəd düz özünün üstündə duran iki qonşu ədədin cəminə bərabərdir.
+              </p>
+            </div>
+
+            <div class="glass-panel" style="padding: 1rem 1.2rem; border-radius: 1.15rem; border-left: 3px solid var(--emerald);">
+              <div class="flex-between">
+                <span style="font-weight: 800; font-size: 0.92rem; color: var(--emerald);">3. Alt Çoxluqların Cəmi</span>
+                <span class="mono" style="font-weight: 800; color: #fff;">C<sub>n</sub><sup>0</sup> + C<sub>n</sub><sup>1</sup> + ··· + C<sub>n</sub><sup>n</sup> = 2<sup>n</sup></span>
+              </div>
+              <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.35rem; line-height: 1.5;">
+                <strong>n</strong> elementli çoxluğun bütün mümkün alt çoxluqlarının sayı <span class="mono" style="color: var(--emerald);">2ⁿ</span>-dir.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Pascal Triangle -->
+          <div class="col-7 glass-panel" style="padding: 1.25rem; border-radius: 1.35rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem;">
+            <div class="flex-between">
+              <div style="font-weight: 800; font-size: 0.98rem;">🔺 İnteraktiv Paskal Üçbucağı (Xanaya Klikləyin)</div>
+              <div style="font-size: 0.72rem; display: flex; gap: 0.65rem;">
+                <span style="color: var(--emerald);">■ Seçilən</span>
+                <span style="color: var(--cyan);">■ Üst Cəm</span>
+                <span style="color: var(--amber);">■ Simmetrik Ekiz</span>
+              </div>
+            </div>
+
+            <div id="pascal-triangle-container" style="display: flex; flex-direction: column; align-items: center; gap: 0.38rem; padding: 0.65rem; border-radius: 1rem; background: rgba(9, 13, 24, 0.9); border: 1px solid var(--border-subtle); overflow-x: auto;">
+              <!-- Rows 0..7 rendered by JS -->
+            </div>
+
+            <div id="pascal-info-bar" style="padding: 0.75rem 1rem; border-radius: 0.9rem; background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.35); font-size: 0.82rem; color: #f8fafc;">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 12: NYUTON BİNOMU VƏ TƏKRARLI KOMBİNEZON ==================== -->
+    <section class="slide" data-title="12. Nyuton Binomu və Təkrarlı Kombinezon">
+      <div class="slide-inner" style="display: flex; flex-direction: column; gap: 1.2rem;">
+        <div>
+          <span class="badge badge-emerald">Modul 04 • Cəbri və Kombinator Genişlənmə</span>
+          <h2 class="slide-title">Nyuton Binomu və Təkrarlı Kombinezon (<span class="mono" style="color: var(--emerald);">C̄<sub>n</sub><sup>k</sup></span>)</h2>
+        </div>
+
+        <div class="grid-2" style="align-items: stretch;">
+          <!-- Part A: Newton's Binomial Theorem -->
+          <div class="glass-panel" style="padding: 1.35rem; border-radius: 1.35rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem;">
+            <div>
+              <div class="flex-between">
+                <span class="badge badge-cyan">A. Nyuton Binomu</span>
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                  <span style="font-size: 0.76rem; color: var(--text-muted);">Dərəcə (n):</span>
+                  <span id="binom-n-val" class="mono" style="font-weight: 800; color: var(--cyan); font-size: 1.05rem;">4</span>
+                </div>
+              </div>
+              <h3 style="font-size: 1.1rem; font-weight: 800; margin-top: 0.45rem;">(a + b)<sup>n</sup> İfadəsinin Açılışı</h3>
+              <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem; line-height: 1.5;">
+                Binom açılışındakı hər bir həddin əmsalı bilavasitə <strong>kombinezon</strong> (<span class="mono">C<sub>n</sub><sup>k</sup></span>) düsturu ilə hesablanır:
+              </p>
+              <input id="binom-n-slider" type="range" min="1" max="6" value="4" oninput="renderBinomial()" style="margin-top: 0.6rem;" />
+            </div>
+
+            <div id="binom-expansion-box" class="mono" style="padding: 1rem; border-radius: 1rem; background: rgba(9, 13, 24, 0.92); border: 1px solid rgba(56, 189, 248, 0.35); font-size: 0.88rem; line-height: 1.75; color: #f8fafc;">
+              <!-- Populated by JS -->
+            </div>
+
+            <div style="font-size: 0.78rem; color: var(--text-muted);">
+              📌 <strong>Ümumi hədd düsturu:</strong> <span class="mono" style="color: var(--cyan);">T<sub>k+1</sub> = C<sub>n</sub><sup>k</sup> · a<sup>n−k</sup> · b<sup>k</sup></span>
+            </div>
+          </div>
+
+          <!-- Part B: Combinations with Repetition (Stars & Bars) -->
+          <div class="glass-panel" style="padding: 1.35rem; border-radius: 1.35rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem;">
+            <div>
+              <span class="badge badge-emerald">B. Təkrarlı Kombinezon ("Ulduzlar və Çubuqlar")</span>
+              <h3 style="font-size: 1.1rem; font-weight: 800; margin-top: 0.45rem;">Eyni Növdən Bir Neçə Dəfə Seçmək</h3>
+              <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem; line-height: 1.55;">
+                <strong>n</strong> müxtəlif növdən təkrarlanma şərti ilə <strong>k</strong> sayda element seçmək (məsələn, mağazadakı 3 növ şirniyyatdan 4 ədəd almaq):
+              </p>
+            </div>
+
+            <div style="padding: 1rem; border-radius: 1rem; background: rgba(9, 13, 24, 0.92); border: 1px solid rgba(52, 211, 153, 0.35); text-align: center;">
+              <div class="mono" style="font-size: 1.45rem; font-weight: 800; color: var(--emerald);">
+                C̄<sub>n</sub><sup>k</sup> = C<sub>n + k − 1</sub><sup>k</sup>
+              </div>
+              <div style="font-size: 0.78rem; color: #cbd5e1; margin-top: 0.4rem;">
+                Misal (n = 3 növ meyvə, k = 4 seçim): <span class="mono" style="color: var(--emerald); font-weight: 800;">C<sub>3+4−1</sub><sup>4</sup> = C<sub>6</sub><sup>4</sup> = 15 üsul</span>
+              </div>
+            </div>
+
+            <!-- Visual Stars and Bars Example -->
+            <div style="padding: 0.9rem 1rem; border-radius: 1rem; background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border-subtle); font-size: 0.8rem;">
+              <div style="font-weight: 700; color: #fff; margin-bottom: 0.35rem;">⭐ | ⭐ ⭐ | ⭐  →  Ulduzlar və Çubuqlar Metodu:</div>
+              <p style="color: var(--text-muted); line-height: 1.5;">
+                4 seçimi (<strong>4 ulduz ★</strong>) 3 növə bölmək üçün <strong>2 arakəsmə (|)</strong> lazımdır. Cəmi <span class="mono">4 + 2 = 6</span> yerdən 4 ulduzun yerini seçmək kifayətdir (<span class="mono">C₆⁴ = 15</span>).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 13: EHTİMAL NƏZƏRİYYƏSİNDƏ KOMBİNATORİKA ==================== -->
+    <section class="slide" data-title="13. Ehtimal Nəzəriyyəsində Kombinatorika">
+      <div class="slide-inner" style="display: flex; flex-direction: column; gap: 1.25rem;">
+        <div>
+          <span class="badge badge-indigo">Tətbiqi Riyaziyyat • Klassik Ehtimal</span>
+          <h2 class="slide-title">Ehtimal Nəzəriyyəsində Kombinatorikanın Gücü</h2>
+        </div>
+
+        <div class="grid-12" style="align-items: center;">
+          <div class="col-5 glass-panel" style="padding: 1.35rem; border-radius: 1.35rem; display: flex; flex-direction: column; gap: 1rem;">
+            <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.65;">
+              Klassik ehtimal tərifinə görə hadisənin baş vermə ehtimalı əlverişli hallar sayının (<strong>m</strong>) bütün mümkün hallar sayına (<strong>n</strong>) nisbətidir:
+            </p>
+
+            <div style="padding: 1.15rem; border-radius: 1.1rem; background: rgba(9, 13, 24, 0.92); border: 1px solid rgba(129, 140, 248, 0.4); text-align: center;">
+              <div class="mono" style="font-size: 1.65rem; font-weight: 800; color: var(--indigo); display: flex; align-items: center; justify-content: center;">
+                <span>P(A) =&nbsp;</span>
+                <span class="frac">
+                  <span>m (Əlverişli hallar)</span>
+                  <span>n (Ümumi hallar)</span>
+                </span>
+              </div>
+            </div>
+
+            <div style="padding: 0.9rem 1rem; border-radius: 1rem; background: rgba(129, 140, 248, 0.12); border: 1px solid rgba(129, 140, 248, 0.3); font-size: 0.82rem; line-height: 1.6;">
+              <strong>Məsələ Şərti:</strong> Qutuda <strong>5 qırmızı</strong> və <strong>4 göy</strong> kürə (cəmi 9 kürə) var. Təsadüfən çıxarılan <strong>3 kürədən</strong> neçəsinin qırmızı olması ehtimalını addım-addım hesablayaq!
+            </div>
+          </div>
+
+          <!-- Right: Interactive Urn Probability Calculator -->
+          <div class="col-7 glass-panel" style="padding: 1.35rem; border-radius: 1.35rem; display: flex; flex-direction: column; gap: 1rem;">
+            <div class="flex-between">
+              <div style="font-weight: 800; font-size: 1.05rem;">🎱 Qutudan 3 Kürə Çıxarılması (5 🔴 + 4 🔵)</div>
+              <div class="flex-wrap">
+                <button onclick="calcUrnProb(3)" id="urn-btn-3" class="btn btn-cyan-active">3-ü də Qırmızı</button>
+                <button onclick="calcUrnProb(2)" id="urn-btn-2" class="btn">2 Qırmızı, 1 Göy</button>
+                <button onclick="calcUrnProb(1)" id="urn-btn-1" class="btn">1 Qırmızı, 2 Göy</button>
+              </div>
+            </div>
+
+            <!-- Visual Balls Representation -->
+            <div style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.85rem; border-radius: 1rem; background: rgba(9, 13, 24, 0.85); border: 1px solid var(--border-subtle); flex-wrap: wrap;">
+              <span style="width: 28px; height: 28px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fda4af, #e11d48); display: inline-block;"></span>
+              <span style="width: 28px; height: 28px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fda4af, #e11d48); display: inline-block;"></span>
+              <span style="width: 28px; height: 28px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fda4af, #e11d48); display: inline-block;"></span>
+              <span style="width: 28px; height: 28px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fda4af, #e11d48); display: inline-block;"></span>
+              <span style="width: 28px; height: 28px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fda4af, #e11d48); display: inline-block;"></span>
+              <span style="width: 2px; height: 26px; background: var(--border-subtle); margin: 0 0.4rem;"></span>
+              <span style="width: 28px; height: 28px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #7dd3fc, #0284c7); display: inline-block;"></span>
+              <span style="width: 28px; height: 28px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #7dd3fc, #0284c7); display: inline-block;"></span>
+              <span style="width: 28px; height: 28px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #7dd3fc, #0284c7); display: inline-block;"></span>
+              <span style="width: 28px; height: 28px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #7dd3fc, #0284c7); display: inline-block;"></span>
+            </div>
+
+            <div id="urn-prob-steps" style="display: flex; flex-direction: column; gap: 0.65rem;">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 14: 6 KLASSİK MƏSƏLƏ HƏLLİ LABORATORİYASI ==================== -->
+    <section class="slide" data-title="14. Addım-Addım Məsələ Həlli Laboratoriyası (6 Məsələ)">
+      <div class="slide-inner" style="display: flex; flex-direction: column; gap: 1rem;">
+        <div class="flex-between">
+          <div>
+            <span class="badge badge-rose">Praktik Tətbiq • 6 Klassik Tip</span>
+            <h2 class="slide-title">Addım-Addım Məsələ Həlli Laboratoriyası</h2>
+          </div>
+          <p style="font-size: 0.8rem; color: var(--text-muted);">Hər məsələdə düyməyə basaraq <strong>Məntiq → Düstur → Yekun Həll</strong> addımlarını açın.</p>
+        </div>
+
+        <div class="grid-3" id="six-problems-grid">
+          <!-- 6 Problem Cards rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 15: YEKUN QƏRAR AĞACI VƏ CANLI MÜQAYİSƏ LAB ==================== -->
+    <section class="slide" data-title="15. Yekun Qərar Ağacı və Canlı Müqayisə Lab">
+      <div class="slide-inner" style="display: flex; flex-direction: column; gap: 1rem;">
+        <div>
+          <span class="badge badge-emerald">Yekun Xülasə və Bütün Düsturlar</span>
+          <h2 class="slide-title">Qərar Ağacı və Canlı Çox-Düsturlu Müqayisə Laboratoriyası</h2>
+        </div>
+
+        <!-- Top: Interactive 2-Question Decision Tree -->
+        <div class="glass-panel" style="padding: 1rem 1.25rem; border-radius: 1.25rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; align-items: center;">
+          <div style="display: flex; flex-direction: column; gap: 0.55rem;">
+            <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+              <span style="font-size: 0.76rem; font-weight: 700; color: var(--text-muted); min-width: 175px;">1. Hamısı istifadə olunur?</span>
+              <button id="dt-q1-yes" onclick="updateDecisionTree(true, dtState.order)" class="btn btn-cyan-active">Bəli (k = n)</button>
+              <button id="dt-q1-no" onclick="updateDecisionTree(false, dtState.order)" class="btn">Xeyr (k &lt; n)</button>
+            </div>
+            <div id="dt-q2-row" style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; opacity: 0.4; pointer-events: none;">
+              <span style="font-size: 0.76rem; font-weight: 700; color: var(--text-muted); min-width: 175px;">2. Sıra vacibdirmi?</span>
+              <button id="dt-q2-yes" onclick="updateDecisionTree(false, true)" class="btn btn-amber-active">Bəli (AB ≠ BA)</button>
+              <button id="dt-q2-no" onclick="updateDecisionTree(false, false)" class="btn">Xeyr (AB = BA)</button>
+            </div>
+          </div>
+
+          <div id="dt-output-card" style="padding: 0.9rem 1.15rem; border-radius: 1rem; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.45); display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <div id="dt-out-title" style="font-weight: 800; font-size: 1.05rem; color: var(--cyan);">Sadə Permutasiya</div>
+              <div id="dt-out-desc" style="font-size: 0.78rem; color: #cbd5e1;">Bütün n elementin tam yerdəyişməsi</div>
+            </div>
+            <div id="dt-out-formula" class="mono" style="font-size: 1.35rem; font-weight: 800; color: #fff;">Pₙ = n!</div>
+          </div>
+        </div>
+
+        <!-- Middle: Live Multi-Formula Comparison Calculator -->
+        <div class="glass-panel" style="padding: 1.1rem 1.25rem; border-radius: 1.25rem;">
+          <div class="flex-between" style="margin-bottom: 0.85rem;">
+            <div style="font-weight: 800; font-size: 0.98rem;">📊 Canlı 5-Düsturlu Müqayisə Kalkulyatoru</div>
+            <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
+              <div style="min-width: 165px;">
+                <div class="flex-between" style="font-size: 0.75rem;">
+                  <span style="color: var(--cyan); font-weight: 700;">Ümumi element (n):</span>
+                  <span id="final-n-val" class="mono" style="font-weight: 800;">5</span>
+                </div>
+                <input id="final-n-slider" type="range" min="1" max="10" value="5" oninput="updateFinalCalculator()" />
+              </div>
+              <div style="min-width: 165px;">
+                <div class="flex-between" style="font-size: 0.75rem;">
+                  <span style="color: var(--indigo); font-weight: 700;">Seçilən say (k):</span>
+                  <span id="final-k-val" class="mono" style="font-weight: 800;">3</span>
+                </div>
+                <input id="final-k-slider" type="range" min="1" max="5" value="3" oninput="updateFinalCalculator()" />
+              </div>
+            </div>
+          </div>
+
+          <div id="final-bars-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 0.75rem;">
+            <!-- 5 live formula cards populated by JS -->
+          </div>
+        </div>
+
+        <!-- Bottom: Reference Summary Table -->
+        <div class="glass-panel" style="border-radius: 1.25rem; overflow: hidden;">
+          <div style="overflow-x: auto;">
+            <table class="acad-table">
+              <thead>
+                <tr>
+                  <th>Növ</th>
+                  <th>Təkrar</th>
+                  <th>Sıra Önəmi</th>
+                  <th>Düstur</th>
+                  <th>Tipik Nümunə</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-weight: 800; color: var(--cyan);">Sadə Permutasiya</td>
+                  <td>Yoxdur</td>
+                  <td>Vacibdir (hamısı)</td>
+                  <td class="mono" style="font-weight: 700;">Pₙ = n!</td>
+                  <td style="color: var(--text-muted);">Rəfdə kitabların düzülüşü</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 800; color: var(--indigo);">Təkrarlı / Dairəvi Perm.</td>
+                  <td>Var / Dairəvi</td>
+                  <td>Vacibdir</td>
+                  <td class="mono" style="font-weight: 700;">n!/(k₁!·k₂!...) &amp; (n−1)!</td>
+                  <td style="color: var(--text-muted);">Anaqramlar &amp; Dəyirmi masa</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 800; color: var(--amber);">Sadə / Təkrarlı Aranjiman</td>
+                  <td>Yoxdur / Var</td>
+                  <td>Vacibdir (k ≤ n)</td>
+                  <td class="mono" style="font-weight: 700;">n!/(n−k)! &amp; nᵏ</td>
+                  <td style="color: var(--text-muted);">Podium yerləri &amp; Bank PİN-kodu</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 800; color: var(--emerald);">Sadə / Təkrarlı Kombinezon</td>
+                  <td>Yoxdur / Var</td>
+                  <td>Önəmsizdir</td>
+                  <td class="mono" style="font-weight: 700;">n!/(k!(n−k)!) &amp; Cₙ₊ₖ₋₁ᵏ</td>
+                  <td style="color: var(--text-muted);">Komanda seçimi &amp; Meyvə səbəti</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Bottom Dock -->
+  <nav class="bottom-dock glass-panel">
+    <button onclick="prevSlide()" id="nav-prev" class="btn" style="padding: 0.4rem 0.75rem; border-radius: 999px;" title="Əvvəlki Slayd (←)">←</button>
+    <div id="bottom-dots" style="display: flex; align-items: center; gap: 0.35rem;"></div>
+    <button onclick="nextSlide()" id="nav-next" class="btn" style="padding: 0.4rem 0.75rem; border-radius: 999px;" title="Növbəti Slayd (→)">→</button>
+    <span class="mono" style="font-size: 0.7rem; color: var(--text-muted); border-left: 1px solid var(--border-subtle); padding-left: 0.65rem;">← → Space</span>
+  </nav>
+
+  <script>
+    /* =========================================================================
+       1. NAVIGATION, KEYBOARD SHORTCUTS, DRAWER & FULLSCREEN
+       ========================================================================= */
+    const slideElements = Array.from(document.querySelectorAll('.slide'));
+    const totalSlides = slideElements.length;
+    let activeSlideIndex = 0;
+
+    const glowPalettes = [
+      ['#38bdf8', '#818cf8'], // 1
+      ['#818cf8', '#34d399'], // 2
+      ['#38bdf8', '#fbbf24'], // 3
+      ['#818cf8', '#34d399'], // 4
+      ['#38bdf8', '#0284c7'], // 5
+      ['#38bdf8', '#818cf8'], // 6
+      ['#818cf8', '#38bdf8'], // 7
+      ['#fbbf24', '#ea580c'], // 8
+      ['#fbbf24', '#fb7185'], // 9
+      ['#34d399', '#06b6d4'], // 10
+      ['#34d399', '#818cf8'], // 11
+      ['#38bdf8', '#34d399'], // 12
+      ['#818cf8', '#fb7185'], // 13
+      ['#fb7185', '#fbbf24'], // 14
+      ['#38bdf8', '#34d399']  // 15
+    ];
+
+    function buildNavigationUI() {
+      const dotsWrap = document.getElementById('bottom-dots');
+      const drawerList = document.getElementById('drawer-list');
+      dotsWrap.innerHTML = '';
+      drawerList.innerHTML = '';
+
+      slideElements.forEach((sl, idx) => {
+        // Bottom Dot
+        const dot = document.createElement('button');
+        dot.className = 'dot-btn' + (idx === 0 ? ' active' : '');
+        dot.title = sl.dataset.title || `Slayd ${idx + 1}`;
+        dot.onclick = () => goToSlide(idx);
+        dotsWrap.appendChild(dot);
+
+        // Drawer Item
+        const item = document.createElement('button');
+        item.className = 'btn';
+        item.style.justifyContent = 'flex-start';
+        item.style.textAlign = 'left';
+        item.style.padding = '0.65rem 0.85rem';
+        item.innerHTML = `<span style="font-size:0.82rem;">${sl.dataset.title}</span>`;
+        item.onclick = () => {
+          goToSlide(idx);
+          toggleDrawer(false);
+        };
+        drawerList.appendChild(item);
+      });
+    }
+
+    function goToSlide(idx) {
+      if (idx < 0 || idx >= totalSlides) return;
+      slideElements[activeSlideIndex].classList.remove('active');
+      activeSlideIndex = idx;
+      slideElements[activeSlideIndex].classList.add('active');
+      slideElements[activeSlideIndex].scrollTop = 0;
+
+      // Update counter & progress bar
+      const padded = String(activeSlideIndex + 1).padStart(2, '0');
+      document.getElementById('top-slide-counter').textContent = `${padded} / ${totalSlides}`;
+      document.getElementById('top-progress-fill').style.width = `${((activeSlideIndex + 1) / totalSlides) * 100}%`;
+
+      // Update dots & drawer highlights
+      const dots = document.getElementById('bottom-dots').children;
+      const drawerItems = document.getElementById('drawer-list').children;
+      for (let i = 0; i < totalSlides; i++) {
+        dots[i].classList.toggle('active', i === activeSlideIndex);
+        drawerItems[i].classList.toggle('btn-cyan-active', i === activeSlideIndex);
+      }
+
+      document.getElementById('nav-prev').disabled = activeSlideIndex === 0;
+      document.getElementById('nav-next').disabled = activeSlideIndex === totalSlides - 1;
+
+      const [c1, c2] = glowPalettes[activeSlideIndex] || ['#38bdf8', '#818cf8'];
+      document.getElementById('glow-a').style.backgroundColor = c1;
+      document.getElementById('glow-b').style.backgroundColor = c2;
+    }
+
+    function nextSlide() {
+      if (activeSlideIndex < totalSlides - 1) goToSlide(activeSlideIndex + 1);
+    }
+
+    function prevSlide() {
+      if (activeSlideIndex > 0) goToSlide(activeSlideIndex - 1);
+    }
+
+    function toggleDrawer(open) {
+      document.getElementById('slide-drawer-backdrop').classList.toggle('open', open);
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target.isContentEditable || e.target.tagName === 'INPUT') return;
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === 'Escape') {
+        toggleDrawer(false);
+      }
+    });
+
+    /* =========================================================================
+       MATH HELPER FUNCTIONS (Exact BigInt & Number Factorials)
+       ========================================================================= */
+    function factNum(n) {
+      let r = 1;
+      for (let i = 2; i <= n; i++) r *= i;
+      return r;
+    }
+
+    function factBig(n) {
+      let r = 1n;
+      for (let i = 2n; i <= BigInt(n); i++) r *= i;
+      return r;
+    }
+
+    function formatBig(val) {
+      return val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+
+    /* =========================================================================
+       2. SLIDE 2: DOMAIN CARDS EXPANDER
+       ========================================================================= */
+    const domainDetails = [
+      {
+        color: 'var(--cyan)',
+        title: '🔐 Kibertəhlükəsizlik və Kriptoqrafiya',
+        formula: 'Ā₆₂⁸ = 62⁸ ≈ 218,340,105,584,896 (218 Trilyon kombinasiya)',
+        desc: 'Hər bir simvol üçün 62 müxtəlif seçim (26 kiçik hərf + 26 böyük hərf + 10 rəqəm) olduqda, 8 simvollu şifrə təkrarlı aranjiman qaydası ilə 218 trilyondan çox variant yaradır.'
+      },
+      {
+        color: 'var(--indigo)',
+        title: '🌐 Kompüter Şəbəkələri və IPv4 / IPv6 Ünvanlama',
+        formula: 'IPv4 = 2³² ≈ 4.29 Milyard | IPv6 = 2¹²⁸ ≈ 3.4 × 10³⁸ ünvan',
+        desc: 'Hər bit yalnız 2 qiymət (0 və ya 1) ala bilir. 32 bitlik IPv4 aranjimanı dünya əhalisinə çatmadığı üçün 128 bitlik IPv6 standartına keçilmişdir.'
+      },
+      {
+        color: 'var(--emerald)',
+        title: '🧬 Genetika və DNT Kodonları',
+        formula: 'Ā₄³ = 4³ = 64 Kodon (20 Amin Turşusunu Kodlaşdırır)',
+        desc: 'DNT molekulundakı 4 azotlu əsasdan (A, T, G, C) ardıcıl 3-lü qruplar (kodonlar) düzəldildikdə təkrarlı aranjiman düsturuna əsasən 4 × 4 × 4 = 64 fərqli genetik kod yaranır.'
+      },
+      {
+        color: 'var(--amber)',
+        title: '🚚 Logistika və Səyyar Satıcı Problemi (TSP)',
+        formula: 'P_marşrut = (n − 1)! / 2 (10 şəhər üçün 181,440 marşrut)',
+        desc: 'Kuryerin n şəhəri gəzib başlanğıc nöqtəyə qayıtması dairəvi permutasiyadır. Saat əqrəbi və əks istiqamət eyni məsafə verdiyi üçün nəticə 2-yə bölünür.'
+      }
+    ];
+
+    function selectDomainCard(idx) {
+      for (let i = 0; i < 4; i++) {
+        const card = document.getElementById(`dom-card-${i}`);
+        card.style.borderColor = i === idx ? domainDetails[i].color : 'var(--border-subtle)';
+      }
+      const d = domainDetails[idx];
+      const box = document.getElementById('domain-detail-box');
+      box.style.borderLeftColor = d.color;
+      box.innerHTML = `
+        <div class="flex-between" style="margin-bottom: 0.4rem;">
+          <span style="font-weight: 800; font-size: 1rem; color: ${d.color};">${d.title}</span>
+          <span class="mono" style="font-size: 0.85rem; font-weight: 800; color: #fff;">${d.formula}</span>
+        </div>
+        <p style="font-size: 0.86rem; color: #cbd5e1; line-height: 1.6;">${d.desc}</p>
+      `;
+    }
+
+    /* =========================================================================
+       3. SLIDE 3: ROUTE TREE SVG VISUALIZER
+       ========================================================================= */
+    function renderRouteTree() {
+      const m = parseInt(document.getElementById('route-m-slider').value, 10);
+      const n = parseInt(document.getElementById('route-n-slider').value, 10);
+      document.getElementById('route-m-label').textContent = `${m} yol`;
+      document.getElementById('route-n-label').textContent = `${n} yol`;
+
+      const total = m * n;
+      const w = 760;
+      const h = Math.max(150, total * 24 + 36);
+      const startX = 75, midX = 330, endX = 630;
+      const startY = h / 2;
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto; max-height:215px;">`;
+
+      // Compute Gence node Y positions
+      const genceYs = [];
+      for (let i = 0; i < m; i++) {
+        genceYs.push(((i + 0.5) / m) * (h - 24) + 12);
+      }
+
+      // Draw edges Baku -> Gence -> Qazax
+      let leafIdx = 0;
+      genceYs.forEach((gy, i) => {
+        svg += `<line x1="${startX}" y1="${startY}" x2="${midX}" y2="${gy}" stroke="#38bdf8" stroke-width="2.2" opacity="0.75" />`;
+        for (let j = 0; j < n; j++) {
+          const qy = ((leafIdx + 0.5) / total) * (h - 20) + 10;
+          svg += `<line x1="${midX}" y1="${gy}" x2="${endX}" y2="${qy}" stroke="#fbbf24" stroke-width="1.6" opacity="0.7" />`;
+          svg += `<circle cx="${endX}" cy="${qy}" r="5" fill="#34d399" />`;
+          svg += `<text x="${endX + 12}" y="${qy + 4}" fill="#cbd5e1" font-size="11" font-family="JetBrains Mono">Yol #${leafIdx + 1} (B${i + 1}→Q${j + 1})</text>`;
+          leafIdx++;
+        }
+        svg += `<circle cx="${midX}" cy="${gy}" r="9" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5" />`;
+        svg += `<text x="${midX}" y="${gy + 3.5}" text-anchor="middle" fill="#38bdf8" font-size="10" font-weight="bold" font-family="JetBrains Mono">G${i + 1}</text>`;
+      });
+
+      // Start Node (Baku)
+      svg += `<rect x="12" y="${startY - 18}" width="72" height="36" rx="10" fill="#0284c7" />`;
+      svg += `<text x="48" y="${startY + 4}" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">BAKI</text>`;
+
+      // Summary Pill
+      svg += `<text x="${w / 2}" y="16" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="bold" font-family="JetBrains Mono">Cəmi Marşrut: ${m} × ${n} = ${total} müxtəlif yol</text>`;
+      svg += `</svg>`;
+
+      document.getElementById('route-svg-container').innerHTML = svg;
+    }
+
+    /* =========================================================================
+       4. SLIDE 4: FACTORIAL UNROLLER (0..8)
+       ========================================================================= */
+    function initFactorialButtons() {
+      const wrap = document.getElementById('fact-selector-btns');
+      wrap.innerHTML = '';
+      for (let i = 0; i <= 8; i++) {
+        const b = document.createElement('button');
+        b.id = `f-btn-${i}`;
+        b.className = 'btn mono';
+        b.textContent = `${i}!`;
+        b.onclick = () => showFactorialStep(i);
+        wrap.appendChild(b);
+      }
+      showFactorialStep(5);
+    }
+
+    function showFactorialStep(n) {
+      for (let i = 0; i <= 8; i++) {
+        document.getElementById(`f-btn-${i}`).classList.toggle('btn-cyan-active', i === n);
+      }
+      const box = document.getElementById('fact-unroll-display');
+      const note = document.getElementById('fact-growth-note');
+      const val = factNum(n);
+
+      if (n === 0) {
+        box.innerHTML = `<span class="mono" style="font-size:1.65rem; font-weight:800; color:var(--emerald);">0! = 1</span>`;
+        note.innerHTML = `<strong>Tərifə görə:</strong> 0 faktorial boş ardıcıllığın yeganə düzülüş üsulunu ifadə edir və <strong>1</strong>-ə bərabərdir.`;
+        return;
+      }
+
+      const parts = [];
+      for (let i = n; i >= 1; i--) parts.push(i);
+      box.innerHTML = `
+        <span class="mono" style="font-size:1.45rem; font-weight:800; color:var(--cyan);">${n}!</span>
+        <span style="color:var(--text-muted); font-weight:800;">=</span>
+        ${parts.map(p => `<span class="mono" style="padding:0.35rem 0.65rem; border-radius:0.65rem; background:rgba(56,189,248,0.16); border:1px solid rgba(56,189,248,0.35); font-weight:800; font-size:1.1rem;">${p}</span>`).join('<span style="color:var(--text-muted);">×</span>')}
+        <span style="color:var(--text-muted); font-weight:800;">=</span>
+        <span class="mono" style="padding:0.4rem 0.85rem; border-radius:0.75rem; background:rgba(52,211,153,0.2); border:1px solid rgba(52,211,153,0.45); color:var(--emerald); font-weight:800; font-size:1.3rem;">${val.toLocaleString()}</span>
+      `;
+      note.innerHTML = `<strong>Rekurrent əlaqə:</strong> <span class="mono">${n}! = ${n} × ${n - 1}! = ${n} × ${factNum(n - 1).toLocaleString()} = ${val.toLocaleString()}</span>`;
+    }
+
+    /* =========================================================================
+       5. SLIDE 5: SIMPLE PERMUTATION SIMULATOR
+       ========================================================================= */
+    const cardStyles = {
+      A: 'background: linear-gradient(135deg, #38bdf8, #2563eb); color: #050a14;',
+      B: 'background: linear-gradient(135deg, #fbbf24, #ea580c); color: #050a14;',
+      C: 'background: linear-gradient(135deg, #34d399, #059669); color: #050a14;',
+      D: 'background: linear-gradient(135deg, #a78bfa, #7c3aed); color: #ffffff;'
+    };
+
+    let permList = [];
+    let permIndex = 0;
+    let permInterval = null;
+
+    function generatePerms(arr) {
+      if (arr.length <= 1) return [arr];
+      const out = [];
+      for (let i = 0; i < arr.length; i++) {
+        const rem = arr.slice(0, i).concat(arr.slice(i + 1));
+        for (const sub of generatePerms(rem)) out.push([arr[i], ...sub]);
+      }
+      return out;
+    }
+
+    function initPermSim(n) {
+      stopPermPlay();
+      document.getElementById('perm-mode-3').classList.toggle('btn-cyan-active', n === 3);
+      document.getElementById('perm-mode-4').classList.toggle('btn-cyan-active', n === 4);
+
+      const letters = ['A', 'B', 'C', 'D'].slice(0, n);
+      permList = generatePerms(letters);
+      permIndex = 0;
+      renderPermSimUI();
+    }
+
+    function renderPermSimUI() {
+      const current = permList[permIndex];
+      const stage = document.getElementById('perm-stage-cards');
+      stage.innerHTML = current.map((ch, i) => `
+        <div style="display:flex; flex-direction:column; align-items:center; gap:0.3rem;">
+          <div class="mono" style="width:62px; height:62px; border-radius:1rem; ${cardStyles[ch]} font-size:1.75rem; font-weight:800; display:flex; align-items:center; justify-content:center; box-shadow: 0 10px 25px rgba(0,0,0,0.4);">
+            ${ch}
+          </div>
+          <span class="mono" style="font-size:0.7rem; color:var(--text-muted);">Yer ${i + 1}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('perm-count-badge').textContent = `${permIndex + 1} / ${permList.length}`;
+
+      const chips = document.getElementById('perm-grid-chips');
+      chips.innerHTML = permList.map((p, idx) => `
+        <button onclick="selectPermIndex(${idx})" class="btn mono ${idx === permIndex ? 'btn-cyan-active' : ''}" style="padding:0.35rem 0.4rem; font-size:0.75rem;">
+          ${idx + 1}. ${p.join('')}
+        </button>
+      `).join('');
+    }
+
+    function selectPermIndex(idx) {
+      permIndex = idx;
+      renderPermSimUI();
+    }
+
+    function stepPermSim(delta) {
+      permIndex = (permIndex + delta + permList.length) % permList.length;
+      renderPermSimUI();
+    }
+
+    function togglePermPlay() {
+      const btn = document.getElementById('perm-autoplay-btn');
+      if (permInterval) {
+        stopPermPlay();
+      } else {
+        btn.textContent = '⏸ Dayandır';
+        permInterval = setInterval(() => stepPermSim(1), 850);
+      }
+    }
+
+    function stopPermPlay() {
+      if (permInterval) {
+        clearInterval(permInterval);
+        permInterval = null;
+      }
+      const btn = document.getElementById('perm-autoplay-btn');
+      if (btn) btn.textContent = '▶ Avtomatik Oynat';
+    }
+
+    /* =========================================================================
+       6. SLIDE 6: WORD ANAGRAM ANALYZER
+       ========================================================================= */
+    function analyzeWord(raw) {
+      const cleaned = (raw || '').toUpperCase().replace(/[^A-ZƏÖÜĞÇŞİ]/g, '');
+      document.getElementById('anagram-input').value = cleaned;
+
+      const freqWrap = document.getElementById('anagram-freq-badges');
+      const resBox = document.getElementById('anagram-result-box');
+
+      if (!cleaned.length) {
+        freqWrap.innerHTML = `<span style="font-size:0.8rem; color:var(--text-muted);">Zəhmət olmasa ən azı 1 hərf daxil edin.</span>`;
+        resBox.innerHTML = '';
+        return;
+      }
+
+      const counts = {};
+      for (const ch of cleaned) counts[ch] = (counts[ch] || 0) + 1;
+
+      const entries = Object.entries(counts);
+      freqWrap.innerHTML = entries.map(([ch, cnt]) => `
+        <span class="mono" style="padding:0.35rem 0.7rem; border-radius:0.65rem; background:${cnt > 1 ? 'rgba(251,191,36,0.18)' : 'rgba(30,41,59,0.85)'}; border:1px solid ${cnt > 1 ? 'rgba(251,191,36,0.45)' : 'var(--border-subtle)'}; font-size:0.8rem; font-weight:800; color:${cnt > 1 ? 'var(--amber)' : '#e2e8f0'};">
+          "${ch}": ${cnt} dəfə
+        </span>
+      `).join('');
+
+      const n = cleaned.length;
+      const repeated = entries.filter(([, c]) => c > 1);
+      const denomTerms = repeated.length ? repeated.map(([, c]) => `${c}!`).join(' · ') : '1';
+
+      let denomBig = 1n;
+      repeated.forEach(([, c]) => { denomBig *= factBig(c); });
+      const totalUnique = factBig(n) / denomBig;
+
+      resBox.innerHTML = `
+        <div style="font-size:0.82rem; color:var(--text-muted);">
+          Ümumi hərf sayı: <strong style="color:#fff;">n = ${n}</strong> | Təkrarlanan hərflər: <strong style="color:var(--amber);">${repeated.length ? repeated.map(([ch, c]) => `${ch}(${c})`).join(', ') : 'Yoxdur'}</strong>
+        </div>
+        <div class="mono" style="font-size:1.15rem; font-weight:800; color:var(--cyan); display:flex; align-items:center; flex-wrap:wrap; gap:0.4rem;">
+          <span>P = </span>
+          <span class="frac">
+            <span>${n}!</span>
+            <span>${denomTerms}</span>
+          </span>
+          <span> = </span>
+          <span class="frac">
+            <span>${formatBig(factBig(n))}</span>
+            <span>${formatBig(denomBig)}</span>
+          </span>
+          <span> = </span>
+          <span style="color:var(--emerald); font-size:1.3rem;">${formatBig(totalUnique)} unikal söz</span>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       7. SLIDE 7: ROUND TABLE SIMULATOR
+       ========================================================================= */
+    let circleSeats = ['Əli', 'Lalə', 'Murad', 'Aysel'];
+    let rotationSteps = 0;
+
+    function setCircleN(n) {
+      [4, 5, 6].forEach(num => {
+        document.getElementById(`circ-n-${num}`).classList.toggle('btn-cyan-active', num === n);
+      });
+      const names = ['Əli', 'Lalə', 'Murad', 'Aysel', 'Kənan', 'Nigar'];
+      circleSeats = names.slice(0, n);
+      rotationSteps = 0;
+      renderCircleTable();
+    }
+
+    function rotateCircleTable() {
+      const last = circleSeats.pop();
+      circleSeats.unshift(last);
+      rotationSteps++;
+      renderCircleTable();
+    }
+
+    function shuffleCircleSeats() {
+      const anchor = circleSeats[0];
+      const others = circleSeats.slice(1).sort(() => Math.random() - 0.5);
+      circleSeats = [anchor, ...others];
+      rotationSteps = 0;
+      renderCircleTable();
+    }
+
+    function renderCircleTable() {
+      const n = circleSeats.length;
+      const cx = 180, cy = 125, r = 82;
+      const seatColors = ['#38bdf8', '#fbbf24', '#34d399', '#a78bfa', '#fb7185', '#22d3ee'];
+
+      let svg = `
+        <circle cx="${cx}" cy="${cy}" r="54" fill="rgba(30, 41, 59, 0.9)" stroke="#818cf8" stroke-width="2.5" />
+        <text x="${cx}" y="${cy - 4}" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="bold">Dəyirmi Masa</text>
+        <text x="${cx}" y="${cy + 14}" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="bold" font-family="JetBrains Mono">(${n}−1)! = ${factNum(n - 1)}</text>
+      `;
+
+      circleSeats.forEach((name, idx) => {
+        const angle = (idx / n) * Math.PI * 2 - Math.PI / 2;
+        const sx = cx + r * Math.cos(angle);
+        const sy = cy + r * Math.sin(angle);
+        const col = seatColors[idx % seatColors.length];
+
+        svg += `<circle cx="${sx}" cy="${sy}" r="22" fill="#090d16" stroke="${col}" stroke-width="2.5" />`;
+        svg += `<text x="${sx}" y="${sy + 4}" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="bold">${name}</text>`;
+      });
+
+      document.getElementById('circle-table-svg').innerHTML = svg;
+      document.getElementById('circle-status-note').innerHTML = rotationSteps > 0
+        ? `↻ Masa <strong>${rotationSteps} dəfə</strong> fırlandı, lakin hər kəsin sağ və sol qonşusu <strong>eyni qaldı</strong>! Buna görə <span class="mono">${n}! / ${n} = (${n}−1)! = ${factNum(n - 1)}</span> fərqli düzülüş var.`
+        : `<strong>1 nəfəri sabit dayaq nöqtəsi</strong> götürüb qalan <strong>${n - 1}</strong> nəfəri düzürük: <span class="mono" style="color:var(--cyan); font-weight:800;">(${n} − 1)! = ${n - 1}! = ${factNum(n - 1)} üsul</span>.`;
+    }
+
+    /* =========================================================================
+       8. SLIDE 8: PODIUM 5 ATHLETES
+       ========================================================================= */
+    const athletes5 = ['Əli', 'Lalə', 'Murad', 'Aysel', 'Kənan'];
+    let pod5 = ['Əli', 'Lalə', 'Murad'];
+
+    function renderPod5() {
+      document.getElementById('pod5-1').textContent = pod5[0];
+      document.getElementById('pod5-2').textContent = pod5[1];
+      document.getElementById('pod5-3').textContent = pod5[2];
+      document.getElementById('pod5-explain').innerHTML = `1-ci və 2-ci yerləri dəyişdikdə qızıl və gümüş medal sahibləri dəyişir: <strong>(${pod5[0]}, ${pod5[1]}, ${pod5[2]}) ≠ (${pod5[1]}, ${pod5[0]}, ${pod5[2]})</strong>.`;
+    }
+
+    function randomizePodium5() {
+      pod5 = [...athletes5].sort(() => Math.random() - 0.5).slice(0, 3);
+      renderPod5();
+    }
+
+    function swapPodium12() {
+      [pod5[0], pod5[1]] = [pod5[1], pod5[0]];
+      renderPod5();
+    }
+
+    /* =========================================================================
+       9. SLIDE 9: PASSWORD ENTROPY EXPLORER
+       ========================================================================= */
+    let passN = 10;
+
+    function setPassAlpha(n) {
+      passN = n;
+      [10, 26, 62].forEach(val => {
+        document.getElementById(`alpha-btn-${val}`).classList.toggle('btn-amber-active', val === n);
+      });
+      updatePasswordLab();
+    }
+
+    function updatePasswordLab() {
+      const k = parseInt(document.getElementById('pass-k-slider').value, 10);
+      document.getElementById('pass-k-label').textContent = `${k} simvol`;
+
+      const charset = passN === 10
+        ? '0123456789'
+        : passN === 26
+          ? 'abcdefghijklmnopqrstuvwxyz'
+          : '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+      let sample = '';
+      for (let i = 0; i < k; i++) sample += charset[Math.floor(Math.random() * charset.length)];
+      document.getElementById('pass-sample-code').textContent = sample;
+
+      const combos = BigInt(passN) ** BigInt(k);
+      document.getElementById('pass-total-combos').textContent = `${passN}^${k} = ${formatBig(combos)}`;
+
+      // Estimate crack time at 10^9 guesses/sec
+      const sec = Number(combos) / 1e9;
+      let timeText = '';
+      let pct = 15;
+      if (sec < 0.01) { timeText = '0.0001 saniyə (Ani qırılır!)'; pct = 12; }
+      else if (sec < 60) { timeText = `${sec.toFixed(2)} saniyə`; pct = 30; }
+      else if (sec < 3600) { timeText = `${(sec / 60).toFixed(1)} dəqiqə`; pct = 50; }
+      else if (sec < 86400) { timeText = `${(sec / 3600).toFixed(1)} saat`; pct = 70; }
+      else if (sec < 31536000) { timeText = `${(sec / 86400).toFixed(1)} gün`; pct = 85; }
+      else { timeText = `${(sec / 31536000).toFixed(1)} il (Çox güclü!)`; pct = 100; }
+
+      document.getElementById('pass-crack-time').textContent = timeText;
+      document.getElementById('pass-strength-bar').style.width = `${pct}%`;
+    }
+
+    /* =========================================================================
+       10. SLIDE 10: KOMBINEZON TEAM MERGER
+       ========================================================================= */
+    const teamPairs = [['A', 'B'], ['A', 'C'], ['A', 'D'], ['B', 'C'], ['B', 'D'], ['C', 'D']];
+
+    function setCombVisualizer(mode) {
+      document.getElementById('comb-btn-aranj').classList.toggle('btn-amber-active', mode === 'aranj');
+      document.getElementById('comb-btn-komb').classList.toggle('btn-emerald-active', mode === 'komb');
+
+      const grid = document.getElementById('comb-cards-grid');
+      const status = document.getElementById('comb-status-text');
+
+      if (mode === 'aranj') {
+        grid.innerHTML = teamPairs.map((pair, idx) => `
+          <div style="padding:0.75rem; border-radius:0.95rem; background:rgba(15,23,42,0.9); border:1px solid rgba(251,191,36,0.4); text-align:center;">
+            <div style="font-size:0.7rem; color:var(--text-muted); margin-bottom:0.35rem;">Cütlük #${idx + 1} (2 sıra)</div>
+            <div class="mono" style="display:flex; justify-content:center; gap:0.4rem; font-size:0.82rem; font-weight:800; color:var(--amber);">
+              <span style="padding:0.25rem 0.5rem; border-radius:0.5rem; background:rgba(251,191,36,0.16);">(${pair[0]},${pair[1]})</span>
+              <span style="padding:0.25rem 0.5rem; border-radius:0.5rem; background:rgba(251,191,36,0.16);">(${pair[1]},${pair[0]})</span>
+            </div>
+          </div>
+        `).join('');
+        status.innerHTML = `<strong>1. Sıralı Seçim (Aranjiman A₄² = 12):</strong> Hər cütlük 2 müxtəlif ardıcıllıq yaradır. İndi <strong>"2. Birləşdir (C₄² = 6)"</strong> düyməsinə klikləyin.`;
+      } else {
+        grid.innerHTML = teamPairs.map((pair, idx) => `
+          <div style="padding:0.75rem; border-radius:0.95rem; background:rgba(6,78,59,0.35); border:1px solid rgba(52,211,153,0.5); text-align:center;">
+            <div style="font-size:0.7rem; color:var(--emerald); font-weight:700; margin-bottom:0.25rem;">Komanda #${idx + 1}</div>
+            <div class="mono" style="font-size:0.95rem; font-weight:800; color:#fff; padding:0.2rem; border-radius:0.5rem; background:rgba(52,211,153,0.2);">{${pair[0]}, ${pair[1]}}</div>
+            <div style="font-size:0.68rem; color:var(--text-muted); margin-top:0.2rem;">${pair[0]}${pair[1]} = ${pair[1]}${pair[0]} birləşdi</div>
+          </div>
+        `).join('');
+        status.innerHTML = `<strong>2. Sırasız Qrup (Kombinezon C₄² = 12 / 2! = 6):</strong> Komandada sıra önəmsiz olduğu üçün hər 2 təkrar 1 qrupa birləşdi və <strong>6 unikal komanda</strong> qaldı.`;
+      }
+    }
+
+    /* =========================================================================
+       11. SLIDE 11: INTERACTIVE PASCAL'S TRIANGLE (ROWS 0..7)
+       ========================================================================= */
+    const pascalData = [];
+    for (let r = 0; r <= 7; r++) {
+      pascalData[r] = [];
+      for (let c = 0; c <= r; c++) {
+        pascalData[r][c] = (c === 0 || c === r) ? 1 : pascalData[r - 1][c - 1] + pascalData[r - 1][c];
+      }
+    }
+
+    function renderPascalTriangle(selR = 5, selC = 2) {
+      const container = document.getElementById('pascal-triangle-container');
+      container.innerHTML = pascalData.map((row, r) => `
+        <div style="display:flex; align-items:center; gap:0.35rem;">
+          <span class="mono" style="font-size:0.7rem; color:var(--text-muted); width:34px;">n=${r}</span>
+          ${row.map((val, c) => {
+            let cls = 'pascal-cell';
+            if (r === selR && c === selC) cls += ' selected';
+            else if (r === selR - 1 && (c === selC - 1 || c === selC)) cls += ' parent-highlight';
+            else if (r === selR && c === r - selC && selC !== r - selC) cls += ' twin-highlight';
+            return `<button class="${cls}" onclick="renderPascalTriangle(${r}, ${c})">${val}</button>`;
+          }).join('')}
+        </div>
+      `).join('');
+
+      const val = pascalData[selR][selC];
+      const twinC = selR - selC;
+      const parentText = (selR > 0 && selC > 0 && selC < selR)
+        ? `Paskal cəmi: <span class="mono" style="color:var(--cyan);">C<sub>${selR - 1}</sub><sup>${selC - 1}</sup> (${pascalData[selR - 1][selC - 1]}) + C<sub>${selR - 1}</sub><sup>${selC}</sup> (${pascalData[selR - 1][selC]}) = ${val}</span>`
+        : `Kənar hədd: <span class="mono" style="color:var(--cyan);">C<sub>${selR}</sub><sup>${selC}</sup> = 1</span>`;
+
+      document.getElementById('pascal-info-bar').innerHTML = `
+        Seçilən xana: <span class="mono" style="color:var(--emerald); font-weight:800;">C<sub>${selR}</sub><sup>${selC}</sup> = ${val}</span> | Simmetrik ekizi: <span class="mono" style="color:var(--amber); font-weight:800;">C<sub>${selR}</sub><sup>${twinC}</sup> = ${val}</span> | ${parentText}
+      `;
+    }
+
+    /* =========================================================================
+       12. SLIDE 12: NEWTON'S BINOMIAL EXPANDER
+       ========================================================================= */
+    function renderBinomial() {
+      const n = parseInt(document.getElementById('binom-n-slider').value, 10);
+      document.getElementById('binom-n-val').textContent = n;
+
+      const terms = [];
+      for (let k = 0; k <= n; k++) {
+        const coeff = pascalData[n][k];
+        const aPow = n - k;
+        const bPow = k;
+        const aStr = aPow === 0 ? '' : (aPow === 1 ? 'a' : `a<sup>${aPow}</sup>`);
+        const bStr = bPow === 0 ? '' : (bPow === 1 ? 'b' : `b<sup>${bPow}</sup>`);
+        const cStr = coeff === 1 ? '' : `<span style="color:var(--cyan); font-weight:800;">${coeff}</span>`;
+        terms.push(`${cStr}${aStr}${bStr}`);
+      }
+
+      const coeffsList = pascalData[n].map((c, k) => `<span style="color:var(--emerald);">C<sub>${n}</sub><sup>${k}</sup>=${c}</span>`).join(', ');
+
+      document.getElementById('binom-expansion-box').innerHTML = `
+        <div style="color:var(--amber); font-weight:800; margin-bottom:0.4rem;">(a + b)<sup>${n}</sup> = ${terms.join(' + ')}</div>
+        <div style="font-size:0.75rem; color:var(--text-muted); border-top:1px solid var(--border-subtle); padding-top:0.45rem;">
+          Binom əmsalları: ${coeffsList}
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       13. SLIDE 13: URN PROBABILITY CALCULATOR
+       ========================================================================= */
+    function gcd(a, b) {
+      return b === 0 ? a : gcd(b, a % b);
+    }
+
+    function calcUrnProb(redChosen) {
+      [3, 2, 1].forEach(val => {
+        document.getElementById(`urn-btn-${val}`).classList.toggle('btn-cyan-active', val === redChosen);
+      });
+
+      const blueChosen = 3 - redChosen;
+      const totalWays = 84; // C(9, 3) = 84
+      const redWays = pascalData[5][redChosen];
+      const blueWays = pascalData[4][blueChosen];
+      const favWays = redWays * blueWays;
+
+      const d = gcd(favWays, totalWays);
+      const simpNum = favWays / d;
+      const simpDen = totalWays / d;
+      const pct = ((favWays / totalWays) * 100).toFixed(1);
+
+      document.getElementById('urn-prob-steps').innerHTML = `
+        <div style="padding:0.7rem 0.95rem; border-radius:0.85rem; background:rgba(15,23,42,0.88); border:1px solid var(--border-subtle); font-size:0.82rem;">
+          <strong style="color:var(--cyan);">1. Bütün mümkün hallar (n):</strong> 9 kürədən 3 kürənin sırasız seçimi → <span class="mono" style="font-weight:800;">C₉³ = (9×8×7)/6 = 84</span>
+        </div>
+        <div style="padding:0.7rem 0.95rem; border-radius:0.85rem; background:rgba(15,23,42,0.88); border:1px solid var(--border-subtle); font-size:0.82rem;">
+          <strong style="color:var(--amber);">2. Əlverişli hallar (m):</strong> ${redChosen} qırmızı və ${blueChosen} göy kürə → <span class="mono" style="font-weight:800;">C₅<sup>${redChosen}</sup> × C₄<sup>${blueChosen}</sup> = ${redWays} × ${blueWays} = ${favWays}</span>
+        </div>
+        <div style="padding:0.8rem 0.95rem; border-radius:0.85rem; background:rgba(52,211,153,0.16); border:1px solid rgba(52,211,153,0.45); font-size:0.88rem; display:flex; justify-content:space-between; align-items:center;">
+          <strong style="color:var(--emerald);">3. Ehtimal P(A) = m / n:</strong>
+          <span class="mono" style="font-weight:800; color:#fff; font-size:1.05rem;">${favWays} / 84 = ${simpNum} / ${simpDen} (${pct}%)</span>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       14. SLIDE 14: 6 WORKED CLASSICAL PROBLEMS
+       ========================================================================= */
+    const sixProblems = [
+      {
+        tag: '1. Sıfır Şərti ilə Ədəd',
+        color: 'var(--amber)',
+        q: '0, 1, 2, 3, 4 rəqəmlərindən rəqəmləri təkrarlanmayan neçə müxtəlif üçrəqəmli ədəd düzəltmək olar?',
+        s1: 'Yüzlüklər mərtəbəsinə 0 yazıla bilməz (4 seçim). Onluğa qalan 4, təkliyə 3 rəqəm qalır.',
+        s2: '4 × A₄² = 4 × (4 × 3)',
+        s3: '4 × 12 = 48 üçrəqəmli ədəd'
+      },
+      {
+        tag: '2. Yan-Yana Düzülüş',
+        color: 'var(--cyan)',
+        q: '3 oğlan və 2 qız bir sırada elə dayanmalıdır ki, 2 qız həmişə yan-yana olsun. Neçə üsul var?',
+        s1: '2 qızı 1 nəfər (blok) kimi bağlayırıq: 3 oğlan + 1 blok = 4 obyekt (4!). Qızlar öz aralarında 2! yer dəyişir.',
+        s2: 'P₄ × P₂ = 4! × 2!',
+        s3: '24 × 2 = 48 müxtəlif düzülüş'
+      },
+      {
+        tag: '3. Şahmat Turniri',
+        color: 'var(--emerald)',
+        q: 'Şahmat turnirində 8 iştirakçı hər biri digəri ilə yalnız 1 dəfə oynayırsa, cəmi neçə oyun keçirilər?',
+        s1: 'Hər oyun 2 nəfər arasında keçirilir və (Əli–Vəli) ilə (Vəli–Əli) eyni oyundur. Sıra önəmsizdir.',
+        s2: 'C₈² = 8! / (2! · 6!)',
+        s3: '(8 × 7) / 2 = 28 şahmat oyunu'
+      },
+      {
+        tag: '4. Çoxbucaqlının Diaqonalları',
+        color: 'var(--indigo)',
+        q: 'Qabarıq 10-bucaqlının neçə diaqonalı var?',
+        s1: '10 təpədən seçilən hər 2 nöqtə ya tərəf, ya da diaqonal yaradır. Bütün parçalardan 10 tərəfi çıxırıq.',
+        s2: 'C₁₀² − 10 = (10 × 9)/2 − 10',
+        s3: '45 − 10 = 35 diaqonal'
+      },
+      {
+        tag: '5. Komitə ("Ən Azı 1")',
+        color: 'var(--rose)',
+        q: '5 kişi və 4 qadından ibarət qrupdan tərkibində ən azı 1 qadın olan 3 nəfərlik komitə neçə üsulla seçilər?',
+        s1: 'Bütün 3 nəfərlik komitələrdən (C₉³) heç qadın olmayan (yalnız kişilərdən ibarət C₅³) komitələri çıxırıq.',
+        s2: 'C₉³ − C₅³ = 84 − 10',
+        s3: '74 müxtəlif komitə'
+      },
+      {
+        tag: '6. Təkrarlı Söz Düzülüşü',
+        color: 'var(--cyan)',
+        q: '"QARABAĞ" sözünün hərflərinin yerini dəyişməklə neçə müxtəlif 7-hərfli söz almaq olar?',
+        s1: 'Cəmi 7 hərf var, lakin "A" hərfi 3 dəfə təkrarlanır (Q-1, A-3, R-1, B-1, Ğ-1).',
+        s2: 'P₇(3) = 7! / 3!',
+        s3: '5040 / 6 = 840 müxtəlif söz'
+      }
+    ];
+
+    const probRevealCount = [1, 1, 1, 1, 1, 1];
+
+    function buildSixProblems() {
+      const grid = document.getElementById('six-problems-grid');
+      grid.innerHTML = sixProblems.map((p, idx) => `
+        <div class="glass-panel" style="padding:1rem 1.1rem; border-radius:1.15rem; border-top:3px solid ${p.color}; display:flex; flex-direction:column; justify-content:space-between; gap:0.65rem;">
+          <div>
+            <span class="mono" style="font-size:0.7rem; font-weight:800; color:${p.color}; text-transform:uppercase;">${p.tag}</span>
+            <p style="font-size:0.82rem; font-weight:700; color:#f8fafc; margin-top:0.3rem; line-height:1.45;">${p.q}</p>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:0.35rem; font-size:0.75rem;">
+            <div style="padding:0.45rem 0.65rem; border-radius:0.6rem; background:rgba(15,23,42,0.85); color:#cbd5e1;">
+              <strong style="color:${p.color};">1. Məntiq:</strong> ${p.s1}
+            </div>
+            <div id="p6-${idx}-2" style="display:none; padding:0.45rem 0.65rem; border-radius:0.6rem; background:rgba(15,23,42,0.85);" class="mono">
+              <strong style="color:${p.color};">2. Düstur:</strong> ${p.s2}
+            </div>
+            <div id="p6-${idx}-3" style="display:none; padding:0.45rem 0.65rem; border-radius:0.6rem; background:rgba(52,211,153,0.16); border:1px solid rgba(52,211,153,0.4); color:var(--emerald); font-weight:800;" class="mono">
+              ✓ ${p.s3}
+            </div>
+          </div>
+          <button id="p6-btn-${idx}" onclick="advanceProblem6(${idx})" class="btn" style="width:100%; padding:0.42rem; font-size:0.75rem;">
+            Addım 2: Düsturu Göstər ↓
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function advanceProblem6(idx) {
+      const btn = document.getElementById(`p6-btn-${idx}`);
+      if (probRevealCount[idx] === 1) {
+        document.getElementById(`p6-${idx}-2`).style.display = 'block';
+        probRevealCount[idx] = 2;
+        btn.textContent = 'Addım 3: Cavabı Göstər ↓';
+      } else if (probRevealCount[idx] === 2) {
+        document.getElementById(`p6-${idx}-3`).style.display = 'block';
+        probRevealCount[idx] = 3;
+        btn.textContent = '↺ Sıfırla';
+      } else {
+        document.getElementById(`p6-${idx}-2`).style.display = 'none';
+        document.getElementById(`p6-${idx}-3`).style.display = 'none';
+        probRevealCount[idx] = 1;
+        btn.textContent = 'Addım 2: Düsturu Göstər ↓';
+      }
+    }
+
+    /* =========================================================================
+       15. SLIDE 15: DECISION TREE & FINAL 5-FORMULA LAB
+       ========================================================================= */
+    const dtState = { all: true, order: true };
+
+    function updateDecisionTree(useAll, orderMatters) {
+      dtState.all = useAll;
+      dtState.order = orderMatters;
+
+      document.getElementById('dt-q1-yes').classList.toggle('btn-cyan-active', useAll);
+      document.getElementById('dt-q1-no').classList.toggle('btn-cyan-active', !useAll);
+
+      const q2Row = document.getElementById('dt-q2-row');
+      const card = document.getElementById('dt-output-card');
+      const title = document.getElementById('dt-out-title');
+      const desc = document.getElementById('dt-out-desc');
+      const form = document.getElementById('dt-out-formula');
+
+      if (useAll) {
+        q2Row.style.opacity = '0.4';
+        q2Row.style.pointerEvents = 'none';
+        card.style.background = 'rgba(56, 189, 248, 0.14)';
+        card.style.borderColor = 'rgba(56, 189, 248, 0.45)';
+        title.style.color = 'var(--cyan)';
+        title.textContent = 'Sadə Permutasiya';
+        desc.textContent = 'Bütün n elementin tam yerdəyişməsi';
+        form.textContent = 'Pₙ = n!';
+      } else {
+        q2Row.style.opacity = '1';
+        q2Row.style.pointerEvents = 'auto';
+        document.getElementById('dt-q2-yes').classList.toggle('btn-amber-active', orderMatters);
+        document.getElementById('dt-q2-no').classList.toggle('btn-emerald-active', !orderMatters);
+
+        if (orderMatters) {
+          card.style.background = 'rgba(251, 191, 36, 0.14)';
+          card.style.borderColor = 'rgba(251, 191, 36, 0.45)';
+          title.style.color = 'var(--amber)';
+          title.textContent = 'Aranjiman';
+          desc.textContent = 'Sıranın vacib olduğu k element seçimi';
+          form.textContent = 'Aₙᵏ = n!/(n−k)!';
+        } else {
+          card.style.background = 'rgba(52, 211, 153, 0.14)';
+          card.style.borderColor = 'rgba(52, 211, 153, 0.45)';
+          title.style.color = 'var(--emerald)';
+          title.textContent = 'Kombinezon';
+          desc.textContent = 'Sıranın önəmsiz olduğu k element qrupu';
+          form.textContent = 'Cₙᵏ = n!/k!(n−k)!';
+        }
+      }
+    }
+
+    function updateFinalCalculator() {
+      const nSlider = document.getElementById('final-n-slider');
+      const kSlider = document.getElementById('final-k-slider');
+      const n = parseInt(nSlider.value, 10);
+      kSlider.max = n;
+      if (parseInt(kSlider.value, 10) > n) kSlider.value = n;
+      const k = parseInt(kSlider.value, 10);
+
+      document.getElementById('final-n-val').textContent = n;
+      document.getElementById('final-k-val').textContent = k;
+
+      const pVal = factNum(n);
+      const aVal = pVal / factNum(n - k);
+      const aRepVal = Math.pow(n, k);
+      const cVal = aVal / factNum(k);
+      const cRepVal = factNum(n + k - 1) / (factNum(k) * factNum(n - 1));
+
+      const maxVal = Math.max(pVal, aRepVal, cRepVal);
+
+      const items = [
+        { label: `Permutasiya P(${n})`, val: pVal, color: 'var(--cyan)', sub: `${n}!` },
+        { label: `Aranjiman A(${n},${k})`, val: aVal, color: 'var(--amber)', sub: `${n}!/${n - k}!` },
+        { label: `Təkrarlı Aranj. Ā(${n},${k})`, val: aRepVal, color: 'var(--rose)', sub: `${n}^${k}` },
+        { label: `Kombinezon C(${n},${k})`, val: cVal, color: 'var(--emerald)', sub: `A(${n},${k})/${k}!` },
+        { label: `Təkrarlı Komb. C̄(${n},${k})`, val: cRepVal, color: 'var(--indigo)', sub: `C(${n + k - 1},${k})` }
+      ];
+
+      document.getElementById('final-bars-container').innerHTML = items.map(it => {
+        const widthPct = Math.max(6, Math.round((Math.log10(it.val + 1) / Math.log10(maxVal + 1)) * 100));
+        return `
+          <div style="padding:0.75rem 0.9rem; border-radius:0.95rem; background:rgba(15,23,42,0.88); border:1px solid var(--border-subtle);">
+            <div class="flex-between" style="font-size:0.74rem; margin-bottom:0.25rem;">
+              <span style="font-weight:700; color:${it.color};">${it.label}</span>
+              <span class="mono" style="color:var(--text-muted);">${it.sub}</span>
+            </div>
+            <div class="mono" style="font-size:1.2rem; font-weight:800; color:#fff; margin-bottom:0.4rem;">${it.val.toLocaleString()}</div>
+            <div style="width:100%; height:6px; border-radius:99px; background:rgba(30,41,59,0.9); overflow:hidden;">
+              <div style="width:${widthPct}%; height:100%; background:${it.color}; transition:width 0.35s ease;"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================================
+       16. BACKGROUND MATHEMATICAL PARTICLE NETWORK
+       ========================================================================= */
+    const bgCanvas = document.getElementById('math-bg-canvas');
+    const bgCtx = bgCanvas.getContext('2d');
+    const bgNodes = [];
+
+    function resizeBgCanvas() {
+      bgCanvas.width = window.innerWidth;
+      bgCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeBgCanvas);
+    resizeBgCanvas();
+
+    for (let i = 0; i < 40; i++) {
+      bgNodes.push({
+        x: Math.random() * bgCanvas.width,
+        y: Math.random() * bgCanvas.height,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        r: Math.random() * 1.8 + 1
+      });
+    }
+
+    function renderBgLoop() {
+      bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+      bgCtx.fillStyle = 'rgba(148, 163, 184, 0.28)';
+      bgCtx.strokeStyle = 'rgba(56, 189, 248, 0.065)';
+
+      for (let i = 0; i < bgNodes.length; i++) {
+        const a = bgNodes[i];
+        a.x += a.vx;
+        a.y += a.vy;
+        if (a.x < 0 || a.x > bgCanvas.width) a.vx *= -1;
+        if (a.y < 0 || a.y > bgCanvas.height) a.vy *= -1;
+
+        bgCtx.beginPath();
+        bgCtx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+        bgCtx.fill();
+
+        for (let j = i + 1; j < bgNodes.length; j++) {
+          const b = bgNodes[j];
+          if (Math.hypot(a.x - b.x, a.y - b.y) < 135) {
+            bgCtx.beginPath();
+            bgCtx.moveTo(a.x, a.y);
+            bgCtx.lineTo(b.x, b.y);
+            bgCtx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(renderBgLoop);
+    }
+    renderBgLoop();
+
+    /* =========================================================================
+       17. INITIALIZE ALL INTERACTIVE MODULES ON LOAD
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      buildNavigationUI();
+      goToSlide(0);
+      selectDomainCard(0);
+      renderRouteTree();
+      initFactorialButtons();
+      initPermSim(3);
+      analyzeWord('ANANAS');
+      setCircleN(4);
+      renderPod5();
+      updatePasswordLab();
+      setCombVisualizer('aranj');
+      renderPascalTriangle(5, 2);
+      renderBinomial();
+      calcUrnProb(3);
+      buildSixProblems();
+      updateDecisionTree(true, true);
+      updateFinalCalculator();
+    });
+  </script>
+</body>
+</html>
