@@ -1,0 +1,2116 @@
+<!DOCTYPE html>
+<html lang="az" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riyaziyyat İmtahan və Tədris Portalı</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Modern Glassmorphism & Ambient Glow */
+        .bg-ambient {
+            background-image:
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.14) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(168, 85, 247, 0.12) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(6, 182, 212, 0.08) 0px, transparent 50%);
+        }
+        .dark .bg-ambient {
+            background-image:
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.18) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(168, 85, 247, 0.14) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(16, 185, 129, 0.08) 0px, transparent 50%);
+        }
+        .modern-card {
+            transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .modern-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 35px -15px rgba(99, 102, 241, 0.22);
+        }
+        /* Şəffaflıq Rejimi (Glass Mode) */
+        .glass-mode body {
+            background-image:
+                radial-gradient(at 10% 10%, rgba(99, 102, 241, 0.35) 0px, transparent 55%),
+                radial-gradient(at 90% 15%, rgba(168, 85, 247, 0.30) 0px, transparent 55%),
+                radial-gradient(at 50% 90%, rgba(6, 182, 212, 0.28) 0px, transparent 55%),
+                linear-gradient(135deg, #e0e7ff 0%, #f3e8ff 50%, #ecfeff 100%) !important;
+            background-attachment: fixed;
+        }
+        .dark.glass-mode body {
+            background-image:
+                radial-gradient(at 10% 10%, rgba(99, 102, 241, 0.38) 0px, transparent 55%),
+                radial-gradient(at 90% 15%, rgba(168, 85, 247, 0.32) 0px, transparent 55%),
+                radial-gradient(at 50% 90%, rgba(16, 185, 129, 0.22) 0px, transparent 55%),
+                linear-gradient(135deg, #090d16 0%, #131029 50%, #071923 100%) !important;
+            background-attachment: fixed;
+        }
+        .glass-mode header,
+        .glass-mode .bg-white,
+        .glass-mode .dark\:bg-slate-900,
+        .glass-mode .modern-card {
+            background-color: rgba(255, 255, 255, 0.42) !important;
+            backdrop-filter: blur(18px) saturate(150%) !important;
+            -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
+            border-color: rgba(255, 255, 255, 0.55) !important;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.12);
+        }
+        .dark.glass-mode header,
+        .dark.glass-mode .bg-white,
+        .dark.glass-mode .dark\:bg-slate-900,
+        .dark.glass-mode .modern-card {
+            background-color: rgba(15, 23, 42, 0.45) !important;
+            backdrop-filter: blur(18px) saturate(150%) !important;
+            -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
+            border-color: rgba(255, 255, 255, 0.12) !important;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.35);
+        }
+        /* 3D Flashcard Flip Styles */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        /* Smooth custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.1);
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.6);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.5);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(99, 102, 241, 0.8);
+        }
+        /* Subtle animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shake 0.35s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 bg-ambient text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-300 flex flex-col antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- Yuxarı Başlıq Paneli (Header) -->
+    <header class="sticky top-0 z-40 bg-white/75 dark:bg-slate-900/75 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                <!-- Logo və Başlıq -->
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('home')">
+                        <div class="w-10 h-10 rounded-xl bg-slate-900 overflow-hidden flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-indigo-500/30 border border-indigo-500/30 shrink-0">
+                            <img src="Gemini_Generated_Image (1).jpeg" alt="Web Nexus Bagirzade Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentElement.classList.add('bg-gradient-to-br','from-indigo-500','to-purple-600'); this.parentElement.innerHTML='∑';">
+                        </div>
+                        <div>
+                            <h1 class="text-lg font-extrabold tracking-tight bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400 bg-clip-text text-transparent">
+                                Riyaziyyat Portalı
+                            </h1>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">İmtahan & İnteraktiv Tədris</p>
+                        </div>
+                    </div>
+                    <!-- Mobil Tema Dəyişdirici -->
+                    <button onclick="toggleTheme()" class="md:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="Temanı dəyiş">
+                        <span class="theme-icon">☀️</span>
+                    </button>
+                </div>
+
+                <!-- Tələbə Ad/Soyad, Tarix/Saat və Tema -->
+                <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs sm:text-sm">
+                    <!-- Canlı Bakı Vaxtı -->
+                    <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700/80 font-mono text-slate-700 dark:text-slate-200">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span id="live-datetime">Yüklənir...</span>
+                    </div>
+
+                    <!-- Tələbə Məlumatı -->
+                    <button onclick="openStudentModal()" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800/80 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition font-medium">
+                        <span>👤</span>
+                        <span id="header-student-name">Tələbə: Qonaq</span>
+                        <span class="text-[10px] opacity-75 underline ml-1">Dəyiş</span>
+                    </button>
+
+                    <!-- Desktop Tema Dəyişdirici -->
+                    <button onclick="toggleTheme()" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="Temanı dəyiş">
+                        <span class="theme-icon">☀️</span>
+                        <span class="hidden lg:inline font-medium text-xs">Tema</span>
+                    </button>
+
+                    <!-- Şəffaflıq Rejimi Dəyişdirici -->
+                    <button onclick="toggleGlassMode()" id="glass-mode-btn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="Şəffaflıq rejimini dəyiş">
+                        <span id="glass-icon">✨</span>
+                        <span class="hidden lg:inline font-medium text-xs">Şəffaflıq</span>
+                    </button>
+
+                    <!-- İndir (Oflayn Yükləmə) Düyməsi -->
+                    <button onclick="downloadOfflineApp()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition font-bold text-xs" title="Telefon və ya kompüterə oflayn yüklə">
+                        <span>⬇️</span>
+                        <span>İndir</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Naviqasiya Menyusu -->
+    <nav class="sticky top-[65px] z-30 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 overflow-x-auto">
+            <div class="flex items-center gap-2 min-w-max">
+                <button data-tab="home" onclick="switchTab('home')" class="nav-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2 bg-indigo-600 text-white shadow-md shadow-indigo-500/20">🏠 Əsas</button>
+                <button data-tab="exam" onclick="switchTab('exam')" class="nav-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">📝 İmtahan (25)</button>
+                <button data-tab="practice" onclick="switchTab('practice')" class="nav-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">📚 Bütün Suallar</button>
+                <button data-tab="flashcards" onclick="switchTab('flashcards')" class="nav-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">🃏 Kart Oyunları</button>
+                <button data-tab="puzzle" onclick="switchTab('puzzle')" class="nav-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">🧩 Pazl Oyunu</button>
+                <button data-tab="speed" onclick="switchTab('speed')" class="nav-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">⚡ Sürətli Viktorina</button>
+                <button data-tab="tracker" onclick="switchTab('tracker')" class="nav-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">✅ Sual-Cavab Cədvəli</button>
+                <button data-tab="ai" onclick="switchTab('ai')" class="nav-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">🤖 AI Müəllim</button>
+                <button data-tab="profile" onclick="switchTab('profile')" class="nav-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">👤 Profil</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Əsas Məzmun -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- 1. ƏSAS SƏHİFƏ -->
+        <section id="tab-home" class="tab-content space-y-6 animate-fade-in">
+            <div class="rounded-3xl bg-gradient-to-br from-indigo-600 via-purple-600 to-indigo-800 text-white p-6 sm:p-10 shadow-xl relative overflow-hidden">
+                <div class="relative z-10 max-w-2xl">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-bold mb-3">🎓 İmtahana Hazırlıq Portalı</span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold mb-2">Xoş gəldin, <span id="welcome-student-name">Qonaq</span>!</h2>
+                    <p class="text-indigo-100 text-sm sm:text-base mb-6">Cəmi <strong class="total-q-count">0</strong> suallıq baza ilə 25 suallıq sınaq imtahanı ver, kart oyunları, pazl və sürətli viktorina ilə mövzuları möhkəmləndir.</p>
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="switchTab('exam')" class="px-6 py-3 rounded-xl bg-white text-indigo-700 font-bold text-sm hover:bg-indigo-50 transition shadow-lg">📝 İmtahana başla</button>
+                        <button onclick="switchTab('practice')" class="px-6 py-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm transition backdrop-blur-sm border border-white/20">📚 Bütün suallar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div onclick="switchTab('exam')" class="modern-card cursor-pointer p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                    <div class="text-3xl mb-2">📝</div>
+                    <h3 class="font-bold text-lg mb-1">25 Suallıq İmtahan</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">40 dəqiqə vaxt, 50 ballıq sistem və yekunda ətraflı səhv/düz analizi.</p>
+                </div>
+                <div onclick="switchTab('practice')" class="modern-card cursor-pointer p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                    <div class="text-3xl mb-2">📚</div>
+                    <h3 class="font-bold text-lg mb-1">Bütün Suallar (Məşq)</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Asan, Orta və Çətin bölmələr, axtarış, izah və cavabları qarışdırma.</p>
+                </div>
+                <div onclick="switchTab('flashcards')" class="modern-card cursor-pointer p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                    <div class="text-3xl mb-2">🃏</div>
+                    <h3 class="font-bold text-lg mb-1">Kart Oyunları (3D)</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Üzərinə klikləyərək çevrilən yaddaş kartları ilə sürətli təkrar.</p>
+                </div>
+                <div onclick="switchTab('puzzle')" class="modern-card cursor-pointer p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                    <div class="text-3xl mb-2">🧩</div>
+                    <h3 class="font-bold text-lg mb-1">Pazl Oyunu</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Sual və cavab cütlüklərini vaxta qarşı uyğunlaşdır.</p>
+                </div>
+                <div onclick="switchTab('speed')" class="modern-card cursor-pointer p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                    <div class="text-3xl mb-2">⚡</div>
+                    <h3 class="font-bold text-lg mb-1">Sürətli Viktorina</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">60 saniyə ərzində maksimum bal və kombo topla! Rekord: <strong id="speed-highscore">0</strong></p>
+                </div>
+                <div onclick="switchTab('profile')" class="modern-card cursor-pointer p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                    <div class="text-3xl mb-2">👤</div>
+                    <h3 class="font-bold text-lg mb-1">Şəxsi Profil</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Ümumi düz/səhv sayı, seriya, arxa fon və imtahandan keçmə ehtimalı.</p>
+                </div>
+            </div>
+
+            <!-- Əsas Səhifə İnteraktiv Avatar Paneli -->
+            <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg flex flex-col md:flex-row items-center gap-6">
+                <div class="relative shrink-0">
+                    <div id="avatar-emoji-box" class="w-24 h-24 rounded-3xl bg-gradient-to-br from-indigo-500 via-purple-500 to-cyan-500 flex items-center justify-center text-5xl shadow-xl cursor-pointer transition hover:scale-105" onclick="avatarQuickChat('salam')">
+                        🤖
+                    </div>
+                    <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-white dark:border-slate-900 animate-pulse"></span>
+                </div>
+                <div class="flex-1 space-y-3 text-center md:text-left w-full">
+                    <div>
+                        <h3 class="text-lg font-extrabold flex items-center justify-center md:justify-start gap-2">
+                            RiyaBot Avatar <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 font-bold">Onlayn</span>
+                        </h3>
+                        <p id="avatar-speech-bubble" class="text-sm text-slate-600 dark:text-slate-300 mt-1 p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/70">
+                            Salam! Mən sənin riyaziyyat köməkçinəm. Məndən necə olduğumu soruşa, bildiyin suallara baxa və ya sualdan kömək ala bilərsən!
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap justify-center md:justify-start gap-2">
+                        <button onclick="avatarQuickChat('salam')" class="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 text-xs font-bold transition">👋 Salam, necəsən?</button>
+                        <button onclick="avatarQuickChat('status')" class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 text-xs font-bold transition">📊 Nələr bilirəm?</button>
+                        <button onclick="avatarQuickChat('help')" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 hover:bg-amber-100 text-xs font-bold transition">💡 Nə edə bilərəm?</button>
+                        <button onclick="switchTab('ai')" class="px-3 py-1.5 rounded-xl bg-purple-600 text-white hover:bg-purple-700 text-xs font-bold transition">🤖 AI Müəllimlə danış</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. İMTAHAN BÖLMƏSİ -->
+        <section id="tab-exam" class="tab-content hidden space-y-6 animate-fade-in">
+            <!-- Başlanğıc -->
+            <div id="exam-intro" class="max-w-2xl mx-auto p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center shadow-lg">
+                <div class="text-5xl mb-3">📝</div>
+                <h2 class="text-2xl font-extrabold mb-2">25 Suallıq Sınaq İmtahanı</h2>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">Ümumi bazadan təsadüfi 25 sual seçilir. Hər düzgün cavab 2 baldır (cəmi 50 bal). Vaxt limiti 40 dəqiqədir.</p>
+                <div class="grid grid-cols-3 gap-3 mb-6 text-xs">
+                    <div class="p-3 rounded-2xl bg-slate-100 dark:bg-slate-800 font-bold">25 Sual</div>
+                    <div class="p-3 rounded-2xl bg-slate-100 dark:bg-slate-800 font-bold">40 Dəqiqə</div>
+                    <div class="p-3 rounded-2xl bg-slate-100 dark:bg-slate-800 font-bold">50 Bal</div>
+                </div>
+                <button onclick="startExam()" class="px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow-lg shadow-indigo-500/30 transition">İmtahanı Başlat →</button>
+            </div>
+
+            <!-- Aktiv İmtahan -->
+            <div id="exam-active" class="hidden grid grid-cols-1 lg:grid-cols-4 gap-6">
+                <div class="lg:col-span-3 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                        <div class="flex items-center gap-2 text-sm font-bold">
+                            <span class="px-2.5 py-1 rounded-lg bg-indigo-100 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300">Sual <span id="exam-current-num">1</span> / 25</span>
+                            <span id="exam-current-topic" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-semibold">Mövzu</span>
+                        </div>
+                        <div id="exam-timer-box" class="px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 font-mono font-bold text-sm">
+                            ⏱ <span id="exam-timer">40:00</span>
+                        </div>
+                    </div>
+
+                    <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+                        <h3 id="exam-question-text" class="text-lg font-bold leading-relaxed">Sual mətni</h3>
+                        <div id="exam-options-container" class="space-y-2.5"></div>
+                        <div class="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-800">
+                            <button id="exam-prev-btn" onclick="examPrev()" class="px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-semibold text-sm transition">← Əvvəlki</button>
+                            <button onclick="finishExamConfirm()" class="px-4 py-2.5 rounded-xl bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 hover:bg-rose-200 dark:hover:bg-rose-900/60 font-bold text-sm transition">Bitir</button>
+                            <button id="exam-next-btn" onclick="examNext()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition">Növbəti →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sağ Naviqasiya Paneli -->
+                <div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 h-fit lg:sticky lg:top-32 space-y-4">
+                    <div class="flex items-center justify-between text-sm font-bold">
+                        <span>Sual Naviqasiyası</span>
+                        <span class="text-xs text-slate-500"><span id="exam-answered-count">0</span>/25</span>
+                    </div>
+                    <div id="exam-nav-grid" class="grid grid-cols-5 gap-2"></div>
+                    <div class="flex flex-wrap gap-3 text-[11px] text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-200 dark:border-slate-800">
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-emerald-500"></span> Düz</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-rose-500"></span> Səhv</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-slate-300 dark:bg-slate-700"></span> Boş</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nəticə Ekranı -->
+            <div id="exam-result" class="hidden space-y-6">
+                <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center shadow-lg">
+                    <div id="res-emoji" class="text-5xl mb-2">🏆</div>
+                    <h2 class="text-2xl font-extrabold mb-1">İmtahan Nəticəsi</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-5"><span id="res-student-name">Qonaq</span> • <span id="res-date">--</span> • Vaxt: <span id="res-time">--</span></p>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto mb-6">
+                        <div class="p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800"><div class="text-2xl font-black text-indigo-600 dark:text-indigo-400"><span id="res-score">0</span>/50</div><div class="text-xs font-semibold">Bal</div></div>
+                        <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800"><div class="text-2xl font-black text-emerald-600 dark:text-emerald-400" id="res-correct">0</div><div class="text-xs font-semibold">Düz</div></div>
+                        <div class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800"><div class="text-2xl font-black text-rose-600 dark:text-rose-400" id="res-wrong">0</div><div class="text-xs font-semibold">Səhv</div></div>
+                        <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800"><div class="text-2xl font-black text-amber-600 dark:text-amber-400" id="res-empty">0</div><div class="text-xs font-semibold">Boş</div></div>
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <button onclick="copyAllWrongForGemini()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition">📋 Səhv sualları kopyala (Gemini üçün)</button>
+                        <button onclick="startExam()" class="px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-bold text-sm transition">🔄 Yeni İmtahan</button>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button data-filter="all" onclick="filterExamResults('all')" class="res-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white transition">Hamısı</button>
+                    <button data-filter="wrong" onclick="filterExamResults('wrong')" class="res-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">Yalnız Səhvlər</button>
+                    <button data-filter="correct" onclick="filterExamResults('correct')" class="res-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">Yalnız Düzlər</button>
+                    <button data-filter="empty" onclick="filterExamResults('empty')" class="res-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">Boş buraxılanlar</button>
+                </div>
+
+                <div id="res-analysis-list" class="space-y-3"></div>
+            </div>
+        </section>
+
+        <!-- 3. BÜTÜN SUALLAR (MƏŞQ REJİMİ) -->
+        <section id="tab-practice" class="tab-content hidden space-y-5 animate-fade-in">
+            <div class="flex flex-wrap items-center gap-2">
+                <button data-level="all" onclick="setPracticeLevel('all')" class="practice-level-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow-sm transition">Hamısı</button>
+                <button data-level="easy" onclick="setPracticeLevel('easy')" class="practice-level-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-emerald-600 dark:text-emerald-400 transition">🟢 Asan (1–105)</button>
+                <button data-level="medium" onclick="setPracticeLevel('medium')" class="practice-level-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-amber-600 dark:text-amber-400 transition">🟡 Orta (1–175)</button>
+                <button data-level="hard" onclick="setPracticeLevel('hard')" class="practice-level-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-rose-600 dark:text-rose-400 transition">🔴 Çətin (1–70)</button>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+                <input id="practice-search" oninput="renderPracticeList()" type="text" placeholder="Sual və ya cavab axtar..." class="flex-1 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
+                <select id="practice-topic-filter" onchange="renderPracticeList()" class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-medium">
+                    <option value="all">Bütün mövzular</option>
+                </select>
+                <button onclick="shufflePracticeOptions()" class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs sm:text-sm font-bold transition whitespace-nowrap">🔀 Cavabları qarışdır</button>
+                <button id="toggle-all-ans-btn" onclick="toggleAllPracticeAnswers()" class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs sm:text-sm font-bold transition whitespace-nowrap">Hamısının cavabını göstər</button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                <div id="practice-list" class="lg:col-span-3 space-y-4"></div>
+                <div class="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 h-fit lg:sticky lg:top-32 space-y-4">
+                    <div class="flex items-center justify-between text-sm font-bold">
+                        <span>Sual Naviqasiyası</span>
+                        <span id="practice-nav-stats" class="text-xs text-slate-500">0 / 0</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 text-center text-xs font-bold">
+                        <div class="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400">Düz: <span id="practice-correct-count">0</span></div>
+                        <div class="p-2 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400">Səhv: <span id="practice-wrong-count">0</span></div>
+                        <div class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Boş: <span id="practice-empty-count">0</span></div>
+                    </div>
+                    <div id="practice-nav-grid" class="grid grid-cols-6 gap-1.5 max-h-[420px] overflow-y-auto pr-1"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. KART OYUNLARI (3D FLASHCARDS) -->
+        <section id="tab-flashcards" class="tab-content hidden max-w-2xl mx-auto space-y-5 animate-fade-in">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="text-sm font-bold">Kart <span id="fc-current">1</span> / <span id="fc-total">0</span></div>
+                <div class="flex items-center gap-2 text-xs font-bold">
+                    <span class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">Bildim: <span id="fc-known">0</span></span>
+                    <span class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300">Təkrar: <span id="fc-review">0</span></span>
+                    <button onclick="shuffleFlashcards()" class="px-3 py-1 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition">🔀 Qarışdır</button>
+                </div>
+            </div>
+            <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                <div id="fc-progress" class="h-full bg-indigo-600 transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <div class="perspective-1000 h-72 cursor-pointer" onclick="flipFlashcard()">
+                <div id="fc-card-inner" class="relative w-full h-full transform-style-3d">
+                    <!-- Ön üz -->
+                    <div class="absolute inset-0 backface-hidden p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg flex flex-col items-center justify-center text-center">
+                        <span id="fc-topic" class="px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300 text-xs font-bold mb-4">Mövzu</span>
+                        <p id="fc-question" class="text-lg font-bold leading-relaxed">Sual</p>
+                        <span class="text-xs text-slate-400 mt-6">Cavabı görmək üçün kliklə</span>
+                    </div>
+                    <!-- Arxa üz -->
+                    <div class="absolute inset-0 backface-hidden rotate-y-180 p-8 rounded-3xl bg-gradient-to-br from-indigo-600 to-purple-700 text-white shadow-lg flex flex-col items-center justify-center text-center">
+                        <span class="text-xs font-bold uppercase tracking-wider opacity-80 mb-3">Düzgün Cavab</span>
+                        <p id="fc-answer" class="text-xl font-extrabold leading-relaxed">Cavab</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-center gap-3">
+                <button onclick="fcPrev()" class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 font-bold text-sm hover:bg-slate-300 dark:hover:bg-slate-700 transition">← Geri</button>
+                <button onclick="fcAction('review')" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm transition">🔁 Təkrar et</button>
+                <button onclick="fcAction('known')" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm transition">✅ Bildim</button>
+            </div>
+        </section>
+
+        <!-- 5. PAZL OYUNU -->
+        <section id="tab-puzzle" class="tab-content hidden space-y-5 animate-fade-in">
+            <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <div>
+                    <h2 class="text-lg font-extrabold">🧩 Uyğunlaşdırma Pazlı</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Sol tərəfdən sualı, sağ tərəfdən onun düzgün cavabını seç.</p>
+                </div>
+                <div class="flex items-center gap-3 text-sm font-bold">
+                    <span>⏱ <span id="puzzle-timer">00:00</span></span>
+                    <span class="text-rose-500">Səhv: <span id="puzzle-errors">0</span></span>
+                    <button onclick="initPuzzle()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">🔄 Yenilə</button>
+                </div>
+            </div>
+
+            <div id="puzzle-win-banner" class="hidden p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-400 text-center">
+                <div class="text-2xl font-extrabold text-emerald-700 dark:text-emerald-300">🎉 Təbriklər! Bütün cütlükləri tapdın!</div>
+                <p id="puzzle-win-stats" class="text-sm text-emerald-600 dark:text-emerald-400 mt-1"></p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div id="puzzle-left" class="space-y-3"></div>
+                <div id="puzzle-right" class="space-y-3"></div>
+            </div>
+        </section>
+
+        <!-- 6. SÜRƏTLİ VİKTORİNA -->
+        <section id="tab-speed" class="tab-content hidden max-w-2xl mx-auto animate-fade-in">
+            <div id="speed-intro" class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center shadow-lg">
+                <div class="text-5xl mb-3">⚡</div>
+                <h2 class="text-2xl font-extrabold mb-2">60 Saniyəlik Sürətli Viktorina</h2>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">Ardıcıl düz cavablarla kombo əmsalını (x5-ə qədər) artır və rekordunu yenilə!</p>
+                <button onclick="startSpeedGame()" class="px-8 py-3.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold shadow-lg transition">Oyuna Başla →</button>
+            </div>
+
+            <div id="speed-active" class="hidden space-y-5">
+                <div class="grid grid-cols-3 gap-3 text-center">
+                    <div class="p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-bold">⏱ <span id="speed-timer">60</span>s</div>
+                    <div class="p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-bold">⭐ <span id="speed-score">0</span></div>
+                    <div class="p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-bold text-amber-500">🔥 x<span id="speed-combo">1</span></div>
+                </div>
+                <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg space-y-4">
+                    <h3 id="speed-question" class="text-lg font-bold">Sual</h3>
+                    <div id="speed-options" class="grid grid-cols-1 gap-2.5"></div>
+                </div>
+            </div>
+
+            <div id="speed-result" class="hidden p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center shadow-lg">
+                <div class="text-5xl mb-3">🏁</div>
+                <h2 class="text-2xl font-extrabold mb-2">Vaxt Bitdi!</h2>
+                <p class="text-lg font-bold text-indigo-600 dark:text-indigo-400 mb-1">Bal: <span id="speed-final-score">0</span></p>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">Düzgün cavab sayı: <span id="speed-final-correct">0</span></p>
+                <button onclick="startSpeedGame()" class="px-6 py-3 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold transition">Yenidən oyna</button>
+            </div>
+        </section>
+
+        <!-- 7. ŞƏXSİ PROFİL -->
+        <section id="tab-profile" class="tab-content hidden max-w-3xl mx-auto space-y-5 animate-fade-in">
+            <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 rounded-2xl bg-slate-900 overflow-hidden flex items-center justify-center text-white text-3xl font-bold shadow-lg border-2 border-indigo-500/40 shrink-0">
+                            <img src="Gemini_Generated_Image (1).jpeg" alt="Site Profil Şəkli" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentElement.classList.add('bg-gradient-to-br','from-indigo-500','to-purple-600'); this.parentElement.innerHTML='👤';">
+                        </div>
+                        <div>
+                            <h2 id="prof-fullname" class="text-2xl font-extrabold">Qonaq</h2>
+                            <p class="text-xs text-slate-500 dark:text-slate-400"><span id="prof-username">@qonaq</span> • Qrup: <strong id="prof-group">--</strong></p>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="resetProfileStats()" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs font-bold transition">Statistikanı sıfırla</button>
+                        <button onclick="logoutUser()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">Çıxış et</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+                    <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-center">
+                        <div id="prof-correct" class="text-2xl font-black text-emerald-600 dark:text-emerald-400">0</div>
+                        <div class="text-xs font-semibold">Ümumi Düz</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-center">
+                        <div id="prof-wrong" class="text-2xl font-black text-rose-600 dark:text-rose-400">0</div>
+                        <div class="text-xs font-semibold">Ümumi Səhv</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-center">
+                        <div id="prof-streak" class="text-2xl font-black text-amber-600 dark:text-amber-400">0</div>
+                        <div class="text-xs font-semibold">Cari Seriya 🔥</div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 text-center">
+                        <div id="prof-max-streak" class="text-2xl font-black text-indigo-600 dark:text-indigo-400">0</div>
+                        <div class="text-xs font-semibold">Maks. Seriya 🏆</div>
+                    </div>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-slate-100 dark:bg-slate-800/70 space-y-2">
+                    <div class="flex items-center justify-between text-sm font-bold">
+                        <span>İmtahandan keçmə ehtimalı</span>
+                        <span id="prof-pass-prob" class="text-indigo-600 dark:text-indigo-400">0%</span>
+                    </div>
+                    <div class="w-full h-3 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                        <div id="prof-pass-bar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <p id="prof-pass-msg" class="text-xs text-slate-500 dark:text-slate-400 pt-1">Hələ kifayət qədər sual cavablamamısınız.</p>
+                </div>
+
+                <!-- Arxa Fon (Wallpaper) Seçimi -->
+                <div class="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800 space-y-3">
+                    <h3 class="text-sm font-bold">🎨 Arxa Fon (Tema) Seçimi</h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                        <button onclick="setWallpaper('default')" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:ring-2 ring-indigo-500 transition">Standart</button>
+                        <button onclick="setWallpaper('ocean')" class="p-2.5 rounded-xl border border-cyan-500/40 text-xs font-bold bg-gradient-to-br from-cyan-500 to-blue-700 text-white hover:ring-2 ring-cyan-400 transition">Okean</button>
+                        <button onclick="setWallpaper('cosmos')" class="p-2.5 rounded-xl border border-purple-500/40 text-xs font-bold bg-gradient-to-br from-indigo-900 via-purple-900 to-slate-950 text-white hover:ring-2 ring-purple-400 transition">Kosmos</button>
+                        <button onclick="setWallpaper('forest')" class="p-2.5 rounded-xl border border-emerald-500/40 text-xs font-bold bg-gradient-to-br from-emerald-600 to-teal-900 text-white hover:ring-2 ring-emerald-400 transition">Meşə</button>
+                        <button onclick="setWallpaper('sunset')" class="p-2.5 rounded-xl border border-rose-500/40 text-xs font-bold bg-gradient-to-br from-amber-500 via-orange-600 to-rose-700 text-white hover:ring-2 ring-rose-400 transition">Şəfəq</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. SUAL-CAVAB CƏDVƏLİ (Mavi Tik İzləyicisi) -->
+        <section id="tab-tracker" class="tab-content hidden space-y-5 animate-fade-in">
+            <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl font-extrabold">✅ Sual-Cavab Cədvəli</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Bildiyin sualların nömrəsinə kliklə — <strong>mavi tik (✓)</strong> olsun və irəliləyişini izlə.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-3 py-1.5 rounded-xl bg-sky-100 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 text-xs font-bold">
+                            Bildiyim: <span id="tracker-known-count">0</span> / <span id="tracker-total-count">0</span>
+                        </span>
+                        <button onclick="resetTracker()" class="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs font-bold transition">Sıfırla</button>
+                    </div>
+                </div>
+                <div class="w-full h-3 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                    <div id="tracker-progress-bar" class="h-full bg-gradient-to-r from-sky-500 to-blue-600 transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <div id="tracker-grid" class="grid grid-cols-5 sm:grid-cols-10 md:grid-cols-12 gap-2 pt-2"></div>
+            </div>
+        </section>
+
+        <!-- 9. AI MÜƏLLİM BÖLMƏSİ -->
+        <section id="tab-ai" class="tab-content hidden max-w-3xl mx-auto space-y-4 animate-fade-in">
+            <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg flex flex-col h-[560px]">
+                <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-600 to-indigo-600 flex items-center justify-center text-white text-xl">🤖</div>
+                        <div>
+                            <h2 class="font-extrabold text-base">AI Riyaziyyat Müəllimi</h2>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400">İstənilən sualı yaz, addım-addım ətraflı izah al</p>
+                        </div>
+                    </div>
+                    <button onclick="clearAiChat()" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition">Təmizlə</button>
+                </div>
+
+                <div id="ai-chat-messages" class="flex-1 overflow-y-auto py-4 space-y-3 pr-1">
+                    <div class="p-3.5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200/70 dark:border-indigo-800/60 text-sm max-w-[85%]">
+                        Salam! Mən AI Riyaziyyat Müəlliminəm. Mənə matris, determinant, vektor, ehtimal və ya istənilən sualı yaz — sənə addım-addım başa salım!
+                    </div>
+                </div>
+
+                <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex gap-2">
+                    <input id="ai-input" type="text" onkeydown="if(event.key==='Enter') sendAiMessage()" placeholder="Məs: İkitərtibli determinant necə hesablanır?" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
+                    <button id="ai-send-btn" onclick="sendAiMessage()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition">Göndər</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Məcburi Giriş (Login) Ekranı -->
+    <div id="login-overlay" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-2xl animate-fade-in">
+            <div class="text-center mb-6">
+                <div class="w-20 h-20 mx-auto rounded-2xl bg-slate-900 overflow-hidden flex items-center justify-center text-white font-black text-2xl shadow-lg mb-3 border-2 border-indigo-500/40">
+                    <img src="Gemini_Generated_Image (1).jpeg" alt="Web Nexus Bagirzade" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentElement.classList.add('bg-gradient-to-br','from-indigo-500','to-purple-600'); this.parentElement.innerHTML='∑';">
+                </div>
+                <h2 class="text-2xl font-extrabold">Təhlükəsiz Giriş</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Gmail hesabınızla portala daxil olun</p>
+            </div>
+            <div id="login-form-box" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">Ad və Soyad</label>
+                    <input type="text" id="login-fullname" placeholder="Məs: Salman Bağırzadə" class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">Gmail ünvanı *</label>
+                        <input type="email" id="login-username" placeholder="ad@gmail.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">Qrup *</label>
+                        <input type="text" id="login-group" placeholder="Məs: 682a" class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">Parol *</label>
+                    <input type="password" id="login-password" placeholder="••••••" class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
+                </div>
+                <div class="flex justify-end">
+                    <button type="button" onclick="openResetPasswordBox()" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Şifrəni unutdum?</button>
+                </div>
+                <p id="login-error" class="text-xs text-rose-500 font-semibold hidden"></p>
+                <button onclick="handleLogin()" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow-lg shadow-indigo-500/30 transition mt-1">
+                    Gmail ilə daxil ol →
+                </button>
+            </div>
+
+            <!-- Şifrə Sıfırlama Bölməsi -->
+            <div id="reset-form-box" class="hidden space-y-3">
+                <p class="text-xs text-slate-500 dark:text-slate-400">Gmail ünvanınızı daxil edin, sizə 6 rəqəmli təsdiq kodu göndəriləcək.</p>
+                <input type="email" id="reset-email" placeholder="ad@gmail.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                <button type="button" onclick="sendResetCode()" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm transition">Təsdiq kodu göndər</button>
+                <div id="reset-code-step" class="hidden space-y-3 pt-2 border-t border-slate-200 dark:border-slate-800">
+                    <input type="text" id="reset-code-input" placeholder="6 rəqəmli kod" class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-mono tracking-widest">
+                    <input type="password" id="reset-new-password" placeholder="Yeni parol" class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                    <button type="button" onclick="verifyResetCode()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition">Şifrəni yenilə</button>
+                </div>
+                <button type="button" onclick="closeResetPasswordBox()" class="w-full py-2 text-xs font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300">← Girişə qayıt</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tələbə Ad/Soyad Modalı -->
+    <div id="student-modal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl animate-fade-in">
+            <h3 class="text-xl font-extrabold mb-1">👤 Tələbə Məlumatı</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Ad və soyadınız imtahan nəticələrində və yuxarı paneldə görünəcək.</p>
+            <input type="text" id="student-name-input" placeholder="Məs: Salman Bağırzadə" class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 mb-4 font-medium">
+            <div class="flex justify-end gap-2">
+                <button onclick="closeStudentModal()" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-semibold text-sm transition">Ləğv et</button>
+                <button onclick="saveStudentName()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition">Yadda saxla</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Xüsusi Təsdiq Modalı (confirm() əvəzinə) -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-sm rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl animate-fade-in text-center">
+            <div class="text-4xl mb-3">⚠️</div>
+            <h3 class="text-lg font-bold mb-2">İmtahanı bitirmək istəyirsiniz?</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mb-5" id="confirm-modal-text">Cavablanmamış suallar ola bilər.</p>
+            <div class="flex justify-center gap-3">
+                <button onclick="closeConfirmModal()" class="px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-semibold text-sm transition">Davam et</button>
+                <button onclick="finishExam()" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition">Bəli, bitir</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alt Məlumat (Footer) -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 py-4 text-center text-xs text-slate-500 dark:text-slate-400">
+        Riyaziyyat İmtahan və Tədris Portalı • Riyaziyyat_Imtahan350 bazası əsasında
+    </footer>
+
+    <!-- Toast Bildiriş -->
+    <div id="toast-notification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-semibold text-sm shadow-2xl border border-slate-700 dark:border-slate-200 animate-fade-in">
+        Bildiriş
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. SUALLAR BAZASI (50+ Real Sual)
+        // ==========================================
+        const questionsDB = [
+            { topic: "Matrislər", q: "Matris nədir?", opts: ["Yalnız bir sətirdən ibarət olan ədədlərin siyahısı", "Yalnız kvadrat şəklində düzülmüş ədədlərin siyahısı", "Sətir və sütunlar üzrə düzbucaqlı şəklində düzülüş", "İki ədədin hasili, toplanması, çıxılması və nisbəti", "Yalnız bir sütundan ibarət ədədlərin siyahısı"], ans: 2 },
+            { topic: "Matrislər", q: "3 sətir və 4 sütunu olan matrisin ölçüsü necə yazılır?", opts: ["3×4", "4×3", "7", "12", "1×12"], ans: 0 },
+            { topic: "Matrislər", q: "A = [[1, 2, 3], [4, 5, 6]] matrisinin ölçüsü nədir?", opts: ["3×2", "2×2", "2×3", "6×1", "3×3"], ans: 2 },
+            { topic: "Matrislər", q: "a₂₃ elementi matrisin harasında yerləşir?", opts: ["3-cü sətir, 2-ci sütun", "2-ci sətir, 3-cü sütun", "2-ci sətir, 2-ci sütun", "3-cü sətir, 3-cü sütun", "23-cü sətir, 1-ci sütun"], ans: 1 },
+            { topic: "Matrislər", q: "Sıfır matris hansı matrisdir?", opts: ["Heç bir elementi olmayan matris", "Yalnız baş diaqonalı sıfır olan matris", "Bütün elementləri sıfır olan matris", "Bütün elementləri vahid olan matris", "Yalnız bir sətri sıfır olan matris"], ans: 2 },
+            { topic: "Matrislər", q: "Aşağıdakılardan hansı 2×2 ölçülü sıfır matrisdir?", opts: ["[[1, 0], [0, 1]]", "[[0, 0], [0, 0]]", "[[0, 1], [1, 0]]", "[[0, 0]]", "[[0, 0], [0, 1]]"], ans: 1 },
+            { topic: "Matrislər", q: "3×3 vahid matrisin baş diaqonal elementlərinin cəmi neçədir?", opts: ["0", "1", "9", "3", "6"], ans: 3 },
+            { topic: "Matrislər", q: "Matrisin transponə olunması nə deməkdir?", opts: ["Bütün elementlərin işarəsini dəyişmək", "Sətirlərlə sütunların yerini dəyişmək", "Bütün elementləri 2-yə vurmaq", "Matrisin elementlərini artan sıra ilə düzmək", "Matrisin sətirlərini sıfırlamaq"], ans: 1 },
+            { topic: "Determinant", q: "İkitərtibli determinant |a b; c d| hansı düsturla hesablanır?", opts: ["ac − bd", "ab − cd", "ad + bc", "ad − bc", "ab + cd"], ans: 3 },
+            { topic: "Vektorlar", q: "Vektor nəyə deyilir?", opts: ["Yalnız ədədi qiymətə malik kəmiyyət", "Uzunluğu və istiqaməti olan kəmiyyət", "Yalnız bir istiqaməti olan kəmiyyət", "İki nöqtə arasındakı məsafə", "Düz xəttin bucaq əmsalı"], ans: 1 },
+            { topic: "Vektorlar", q: "Sıfır vektorun uzunluğu neçəyə bərabərdir?", opts: ["0", "1", "2", "3", "4"], ans: 0 },
+            { topic: "Analitik Həndəsə", q: "Düz xəttin ümumi tənliyi hansıdır?", opts: ["y = kx + b", "ax + by + c = 0", "x/a + y/b = 1", "x·cosα + y·sinα − p = 0", "y − y₀ = k(x − x₀)"], ans: 1 },
+            { topic: "Analitik Həndəsə", q: "Mərkəzi O(0; 0) nöqtəsində, radiusu R olan çevrənin tənliyi hansıdır?", opts: ["x + y = R", "x² + y² = R", "x² + y² = R²", "x² − y² = R²", "(x − R)² + (y − R)² = 0"], ans: 2 },
+            { topic: "Analitik Həndəsə", q: "x² + y² = 49 çevrəsinin radiusu neçədir?", opts: ["49", "0", "7", "14", "2"], ans: 2 },
+            { topic: "Analitik Həndəsə", q: "Mərkəzi C(a; b), radiusu R olan çevrənin kanonik tənliyi hansıdır?", opts: ["(x + a)² + (y + b)² = R²", "(x − a)² + (y − b)² = R", "(x − a)² + (y − b)² = R²", "(x − a)² − (y − b)² = R²", "x² + y² = R²"], ans: 2 },
+            { topic: "Analitik Həndəsə", q: "x²/25 + y²/16 = 1 ellipsinin böyük yarımoxu nəyə bərabərdir?", opts: ["3", "4", "5", "16", "25"], ans: 2 },
+            { topic: "Analitik Həndəsə", q: "Parabolanın neçə simmetriya oxu var?", opts: ["0", "2", "1", "3", "4"], ans: 2 },
+            { topic: "Analitik Həndəsə", q: "Ellipsin ixtiyari nöqtəsindən fokuslara qədər məsafələrin cəmi nəyə bərabərdir?", opts: ["a", "2a", "b", "c", "2c"], ans: 1 },
+            { topic: "Analitik Həndəsə", q: "Ellipsin böyük və kiçik oxlarının uzunluqları hansılardır?", opts: ["a və c", "b və c", "2a və 2b", "a və b", "c və 2c"], ans: 2 },
+            { topic: "Matrislər", q: "m × n ölçülü matrisdə m və n nəyi göstərir?", opts: ["m sütun, n sətir sayını", "m sətir, n sütun sayını", "m və n diaqonalların sayını", "m elementlərin cəmini, n hasilini", "m determinantı, n rütbəni"], ans: 1 },
+            { topic: "Matrislər", q: "Hansı matris kvadrat matrisdir?", opts: ["Sətir sayı sütun sayından çox olan", "Sütun sayı sətir sayından çox olan", "Bütün elementləri sıfır olan", "Sətir sayı sütun sayına bərabər olan", "Yalnız bir sətri olan"], ans: 3 },
+            { topic: "Matrislər", q: "İki matrisin toplanması üçün hansı şərt ödənməlidir?", opts: ["Sütun sayı o birinin sətir sayına bərabər olmalıdır", "Hər ikisi yalnız kvadrat şəklində olmalıdır", "Hər ikisi eyni ölçülü matris olmalıdır", "Hər ikisinin determinantı sıfır olmalıdır", "Hər ikisi vahid matris olmalıdır"], ans: 2 },
+            { topic: "Matrislər", q: "A kvadrat matrisini eyni tərtibli vahid matrisə vursaq nə alınar?", opts: ["Sıfır matris", "A matrisinin özü", "Transponirə olunmuş matris", "Tərs matris", "E matrisi"], ans: 1 },
+            { topic: "Determinant", q: "Determinant hansı matrislər üçün təyin olunur?", opts: ["Yalnız kvadrat matrislər üçün", "Yalnız düzbucaqlı matrislər üçün", "Yalnız sıfır matris üçün", "Yalnız bir sətirli matrislər üçün", "İstənilən matris üçün"], ans: 0 },
+            { topic: "Matrislər", q: "Yalnız bir sətirdən ibarət olan matris necə adlanır?", opts: ["Sütun-matris", "Kvadrat matris", "Vahid matris", "Sətir-matris", "Sıfır matris"], ans: 3 },
+            { topic: "Matrislər", q: "Sütun-matris neçə sütundan ibarətdir?", opts: ["0", "1", "2", "3", "4"], ans: 1 },
+            { topic: "Say Sistemləri", q: "İkilik say sistemində hansı rəqəmlərdən istifadə olunur?", opts: ["0, 1, 2", "1, 2", "0, 1", "0, 2", "0–9"], ans: 2 },
+            { topic: "Say Sistemləri", q: "Səkkizlik say sisteminin əsası neçədir?", opts: ["2", "6", "8", "10", "16"], ans: 2 },
+            { topic: "Say Sistemləri", q: "On altılıq say sistemində A hərfi onluq sistemdə hansı ədədə uyğundur?", opts: ["9", "10", "11", "12", "15"], ans: 1 },
+            { topic: "Say Sistemləri", q: "On altılıq say sistemində neçə rəqəm (simvol) istifadə olunur?", opts: ["8", "10", "12", "15", "16"], ans: 4 },
+            { topic: "Say Sistemləri", q: "Aşağıdakılardan hansı mövqeli say sistemidir?", opts: ["Roma say sistemi", "Misir hieroglif say sistemi", "Onluq say sistemi", "Qədim yunan (Attika) say sistemi", "Slavyan əlifba say sistemi"], ans: 2 },
+            { topic: "Say Sistemləri", q: "Kompüterdə informasiyanın saxlanması və emalı üçün əsasən hansı say sistemindən istifadə olunur?", opts: ["İkilik", "Onluq", "Roma", "Üçlük", "Altmışlıq"], ans: 0 },
+            { topic: "Say Sistemləri", q: "Bit nədir?", opts: ["İkilik rəqəmdən ibarət qrup", "Yaddaşın ən böyük ölçü vahidi", "İnformasiyanın ən kiçik vahidi", "Prosessorun sürət ölçüsü", "Onluq rəqəmin adı"], ans: 2 },
+            { topic: "Say Sistemləri", q: "1 bayt neçə bitə bərabərdir?", opts: ["2", "4", "6", "8", "16"], ans: 3 },
+            { topic: "Say Sistemləri", q: "Roma say sistemi hansı tipə aiddir?", opts: ["Mövqeli", "İkilik", "Səkkizlik", "Mövqesiz", "On altılıq"], ans: 3 },
+            { topic: "Riyazi Məntiq", q: "A mülahizəsi doğrudursa, onun inkarı (¬A) necə olur?", opts: ["Doğru olur", "Yalan olur", "Həm doğru, həm yalan", "Qiyməti müəyyən deyil", "A-ya bərabər olur"], ans: 1 },
+            { topic: "Riyazi Məntiq", q: "Konyunksiya (A ∧ B) nə vaxt doğrudur?", opts: ["Yalnız A doğru olduqda", "Yalnız B doğru olduqda", "Ən azı biri doğru olduqda", "Yalnız A və B doğru olduqda", "Yalnız hər ikisi yalan olduqda"], ans: 3 },
+            { topic: "Riyazi Məntiq", q: "Konyunksiya əməlinin digər adı hansıdır?", opts: ["Məntiqi toplama", "Məntiqi inkar", "Məntiqi vurma", "Məntiqi bərabərlik", "Məntiqi nəticə"], ans: 2 },
+            { topic: "Riyazi Məntiq", q: "Dizyunksiya əməlinin digər adı hansıdır?", opts: ["Məntiqi toplama", "Məntiqi vurma", "Məntiqi inkar", "Məntiqi nəticə", "Məntiqi eynigüclülük"], ans: 0 },
+            { topic: "Riyazi Məntiq", q: "Hansı işarə məntiqi inkar əməlini göstərir?", opts: ["∧", "∨", "→", "¬", "↔"], ans: 3 },
+            { topic: "Kombinatorika", q: "5! neçəyə bərabərdir?", opts: ["60", "100", "120", "24", "720"], ans: 2 },
+            { topic: "Kombinatorika", q: "0! + 1! neçəyə bərabərdir?", opts: ["0", "1", "3", "2", "4"], ans: 3 },
+            { topic: "Kombinatorika", q: "Pₙ düsturu hansıdır?", opts: ["n²", "2n", "n + 1", "n!", "n · n"], ans: 3 },
+            { topic: "Kombinatorika", q: "0! neçəyə bərabərdir?", opts: ["0", "1", "2", "Müəyyən edilmir", "10"], ans: 1 },
+            { topic: "Kombinatorika", q: "Aranjemanda sıra nəzərə alınırmı?", opts: ["Xeyr", "Bəzən", "Yalnız n cüt olanda", "Bəli", "Yalnız k = 1 olanda"], ans: 3 },
+            { topic: "Ehtimal", q: "Qeyri-mümkün hadisənin ehtimalı neçəyə bərabərdir?", opts: ["1", "0,5", "−1", "0", "2"], ans: 3 },
+            { topic: "Ehtimal", q: "Mütləq hadisənin ehtimalı neçəyə bərabərdir?", opts: ["0", "1", "0,5", "100", "−1"], ans: 1 },
+            { topic: "Ehtimal", q: "Zər atılır. 6 xal düşmə ehtimalı neçədir?", opts: ["1/2", "1/3", "1/6", "1/4", "1/12"], ans: 2 },
+            { topic: "Ehtimal", q: "Zər atılır. Cüt xal düşmə ehtimalı neçədir?", opts: ["1/6", "1/3", "2/3", "1/2", "1/4"], ans: 3 },
+            { topic: "Ehtimal", q: "Qəpik atılır. Gerb düşmə ehtimalı neçədir?", opts: ["1/2", "1", "1/4", "0", "2"], ans: 0 },
+            { topic: "Statistika", q: "4, 6 və 8 ədədlərinin ədədi ortası neçədir?", opts: ["5", "6", "7", "8", "9"], ans: 1 },
+            { topic: "Statistika", q: "3, 5, 5, 7, 9 ədədlərinin modası neçədir?", opts: ["3", "7", "5", "9", "25"], ans: 2 },
+            { topic: "Statistika", q: "3, 7, 9 ədədlərinin medianı neçədir?", opts: ["7", "3", "9", "19", "6"], ans: 0 },
+            { topic: "Vektorlar", q: "İki vektorun skalyar hasilinin nəticəsi nə olur?", opts: ["Vektor", "Müstəvi", "Ədəd", "Nöqtə", "Düz xətt"], ans: 2 },
+            { topic: "Vektorlar", q: "İki vektorun vektorial hasilinin nəticəsi nə olur?", opts: ["Vektor", "Ədəd", "Bucaq", "Sahə vahidi", "Tənlik"], ans: 0 },
+            { topic: "Determinant", q: "Determinantı hesablayın: |3 2; 1 4|", opts: ["14", "12", "10", "8", "5"], ans: 2 },
+            { topic: "Determinant", q: "Determinantı hesablayın: |5 −2; 3 4|", opts: ["14", "26", "20", "6", "16"], ans: 1 },
+            { topic: "Vektorlar", q: "a = (3; 4) vektorunun uzunluğunu tapın.", opts: ["7", "5", "2", "1", "8"], ans: 1 },
+            { topic: "Vektorlar", q: "Perpendikulyar iki vektorun skalyar hasili neçəyə bərabərdir?", opts: ["|a|·|b|", "1", "−|a|·|b|", "0", "|a|/|b|"], ans: 3 },
+            { topic: "Say Sistemləri", q: "1010₂ ikilik ədədinin onluq sistemdə qiyməti neçədir?", opts: ["8", "9", "10", "12", "14"], ans: 2 },
+            // --- HİSSƏ 1: Qalan suallar (105-ə tamamlanma) ---
+            { topic: "Matrislər", q: "Matrisi bir ədədə vurduqda nə baş verir?", opts: ["Matrisin bütün elementləri həmin ədədə vurulur", "Yalnız birinci sətrin elementləri həmin ədədə vurulur", "Yalnız baş diaqonal elementləri həmin ədədə vurulur", "Həmin ədəd matrisin elementlərinə əlavə olunur", "Matrisin ölçüsü həmin ədəd qədər artır"], ans: 0 },
+            { topic: "Determinant", q: "Elementləri a, b (birinci sətir) və c, d (ikinci sətir) olan ikinci tərtib determinant üçün hesablama düsturu hansıdır?", opts: ["ac − bd", "ab − cd", "ad − bc", "ad + bc", "ab + cd"], ans: 2 },
+            { topic: "Matrislər", q: "Sıfır matris necə təyin olunur?", opts: ["Bütün elementləri 1 olan matris", "Bütün elementləri 0 olan matris", "Yalnız baş diaqonalı 0 olan matris", "Yalnız bir elementi 0 olan matris", "Heç bir elementi olmayan matris"], ans: 1 },
+            { topic: "Say Sistemləri", q: "On altılıq say sistemində hansı simvollardan istifadə olunur?", opts: ["Yalnız 0-dan 9-a qədər olan rəqəmlərdən", "Yalnız 0 və 1-dən ibarət olan rəqəmlərdən", "0-dan 7-yə qədər olan rəqəmlərdən", "0-9-a qədər rəqəm və A-F-ə qədər hərflərdən", "A-dan Z-ə qədər olan hərflərdən"], ans: 3 },
+            { topic: "Kombinatorika", q: "Faktorial hansı işarə ilə yazılır?", opts: ["?", "%", "#", "&", "!"], ans: 4 },
+            { topic: "Analitik Həndəsə", q: "Mərkəzi (0; 0) nöqtəsində, radiusu R olan çevrənin kanonik tənliyi hansıdır?", opts: ["x² + y² = R²", "x + y = R", "x² − y² = R²", "x² + y² = R", "2x + 2y = R²"], ans: 0 },
+            { topic: "Analitik Həndəsə", q: "x²/25 + y²/9 = 1 ellipsində böyük yarımoxu tapın.", opts: ["25", "9", "5", "3", "16"], ans: 2 },
+            { topic: "Analitik Həndəsə", q: "(x − 1)² + (y + 4)² = 49 çevrəsinin radiusunu tapın.", opts: ["49", "25", "7", "14", "1"], ans: 2 },
+            { topic: "Analitik Həndəsə", q: "4x − 3y + 5 = 0 düz xəttində a və b əmsallarını tapın.", opts: ["a = 4, b = −3", "a = 4, b = 3", "a = −3, b = 4", "a = 4, b = 5", "a = −3, b = 5"], ans: 0 },
+            { topic: "Vektorlar", q: "Uzunluqları bərabər və istiqamətləri eyni olan vektorlara nə deyilir?", opts: ["Kollinear vektorlar", "Əks vektorlar", "Bərabər vektorlar", "Sıfır vektorlar", "Orta vektorlar"], ans: 2 },
+            { topic: "Analitik Həndəsə", q: "y = 5 düz xətti hansı oxa paraleldir?", opts: ["Ox oxuna", "Oy oxuna", "Hər iki oxa", "Heç bir oxa", "Tənbölənə"], ans: 0 },
+            { topic: "Analitik Həndəsə", q: "Mərkəzi (0; 0) nöqtəsində yerləşən və radiusu R = 5 olan çevrənin tənliyini tapın.", opts: ["x² + y² = 5", "x² + y² = 10", "x² + y² = 25", "x + y = 25", "x² − y² = 25"], ans: 2 },
+            { topic: "Analitik Həndəsə", q: "Ellipsin kanonik tənliyi hansıdır?", opts: ["x²/a² + y²/b² = 1", "x²/a² − y²/b² = 1", "y² = 2px", "x² + y² = R²", "y = ax² + bx + c"], ans: 0 },
+            { topic: "Vektorlar", q: "Əks vektorlar haqqında verilmiş mülahizələrdən hansı doğrudur?", opts: ["Uzunluqları fərqli, istiqamətləri eyni olur", "Uzunluqları bərabər, istiqamətləri əks olur", "Uzunluqları bərabər, istiqamətləri perpendikulyar", "Başlanğıc və son nöqtələri eyni olan vektorlardır", "Skalyar hasili həmişə müsbət olan vektorlardır"], ans: 1 },
+            { topic: "Vektorlar", q: "Uzunluqları bərabər, lakin istiqamətləri əks olan iki vektora nə deyilir?", opts: ["Əks vektorlar", "Bərabər vektorlar", "Vahid vektorlar", "Kollinear vektorlar", "Sərbəst vektorlar"], ans: 0 },
+            { topic: "Analitik Həndəsə", q: "Düz xəttin ümumi tənliyi ax + by + c = 0 şəklindədir. Burada c parametri necə adlanır?", opts: ["Bucaqlı əmsalı", "Sərbəst hədd", "Normal vektor", "Koordinat başlanğıcı", "Kombinezon"], ans: 1 },
+            { topic: "Analitik Həndəsə", q: "x² + y² = 9 çevrəsinin mərkəzi harda yerləşir?", opts: ["(1; 1) nöqtəsində", "(0; 0) nöqtəsində", "(3; 3) nöqtəsində", "(0; 3) nöqtəsində", "(3; 0) nöqtəsində"], ans: 1 },
+            { topic: "Analitik Həndəsə", q: "x = 3 düz xətti hansı oxa paraleldir?", opts: ["Ox oxuna", "Oy oxuna", "Hər iki oxa", "Heç bir oxa", "Tənbölənə"], ans: 1 },
+            { topic: "Vektorlar", q: "Həm ədədi qiyməti, həm də istiqaməti olan kəmiyyətə nə deyilir?", opts: ["Skalyar", "Vektorial", "Modul", "Koordinat", "Tənlik"], ans: 1 },
+            { topic: "Vektorlar", q: "Başlanğıc və son nöqtəsi üst-üstə düşən vektora nə deyilir?", opts: ["Vahid vektor", "Sıfır vektor", "Kollinear vektor", "Perpendikulyar vektor", "Paralel vektor"], ans: 1 },
+            { topic: "Analitik Həndəsə", q: "Koordinat başlanğıcından keçən düz xəttin ümumi tənliyində sərbəst hədd neçəyə bərabər olur?", opts: ["1", "−1", "0", "2", "5"], ans: 2 },
+            { topic: "Analitik Həndəsə", q: "(x − 2)² + (y − 3)² = 16 çevrəsinin mərkəzinin koordinatlarını (a; b) tapın.", opts: ["(−2; −3)", "(2; 3)", "(2; −3)", "(−2; 3)", "(4; 4)"], ans: 1 },
+            { topic: "Analitik Həndəsə", q: "Hiperbolanın kanonik tənliyi hansıdır?", opts: ["x − y = 1", "x²/a² − y²/b² = 1", "y² = 2px", "x + y = 1", "x² + y² = 1"], ans: 1 },
+            { topic: "Analitik Həndəsə", q: "(x − 5)² + y² = 36 çevrəsinin radiusu neçəyə bərabərdir?", opts: ["36", "18", "6", "5", "1"], ans: 2 },
+            { topic: "Vektorlar", q: "Modulu (uzunluğu) 1-ə bərabər olan vektora nə deyilir?", opts: ["Sıfır vektor", "Vahid vektor", "Kollinear vektor", "Əks vektor", "Sərbəst vektor"], ans: 1 },
+            { topic: "Ehtimal", q: "Hadisənin ehtimalı hansı aralıqda ola bilər?", opts: ["[−1; 1]", "[0; 1]", "[0; 100]", "(1; ∞)", "[−∞; 0]"], ans: 1 },
+            { topic: "Ehtimal", q: "Zər atılır. 7 xal düşmə ehtimalı neçədir?", opts: ["7", "1", "0", "6", "2"], ans: 2 },
+            { topic: "Ehtimal", q: "Ehtimalın klassik tərifinə görə hadisənin ehtimalı nəyə bərabərdir?", opts: ["Bütün halların sayının əlverişli halların sayına nisbətinə", "Əlverişli halların sayı ilə bütün halların sayının hasilinə", "Əlverişli halların sayının bütün halların sayına nisbətinə", "Əlverişli halların sayı ilə bütün halların sayının cəminə", "Əlverişli halların sayı ilə bütün halların sayının fərqinə"], ans: 2 },
+            { topic: "Ehtimal", q: "Qarşılıqlı əks hadisələrin ehtimallarının cəmi neçəyə bərabərdir?", opts: ["0", "2", "3", "1", "−1"], ans: 3 },
+            { topic: "Ehtimal", q: "Aşağıdakılardan hansı təsadüfi hadisədir?", opts: ["Qəpik atılanda gerb düşməsi", "Suyun 0°C-də donması", "Günəşin şərqdən çıxması", "Zər atılanda 8 xal düşməsi", "2 + 2 = 4 olması"], ans: 0 },
+            { topic: "Statistika", q: "2, 4, 6, 8, 10 ədədlərinin ədədi ortası neçədir?", opts: ["4", "5", "8", "6", "10"], ans: 3 },
+            { topic: "Statistika", q: "2, 2, 3, 4, 4, 4, 5 ədədlərinin modası neçədir?", opts: ["2", "3", "5", "7", "4"], ans: 4 },
+            { topic: "Statistika", q: "1, 3, 5, 7, 9 ədədlərinin medianı neçədir?", opts: ["3", "4", "9", "5", "25"], ans: 3 },
+            { topic: "Statistika", q: "10, 10, 10, 10 ədədlərinin ədədi ortası neçədir?", opts: ["40", "4", "0", "10", "100"], ans: 3 },
+            { topic: "Statistika", q: "Ədədi orta nədir?", opts: ["Ən çox təkrarlanan ədəd", "Sıralanmış sırada ortadakı ədəd", "Ən böyük və ən kiçik ədədin fərqi", "Ədədlərin cəminin sayına nisbəti", "Ən böyük ədəd çoxluğu"], ans: 3 },
+            { topic: "Statistika", q: "12 və 18 ədədlərinin ədədi ortası neçədir?", opts: ["6", "30", "12", "18", "15"], ans: 4 },
+            { topic: "Statistika", q: "10, 20, 30, 40, 50 ədədlərinin medianı neçədir?", opts: ["10", "50", "30", "40", "20"], ans: 2 },
+            { topic: "Statistika", q: "4, 7, 9, 12, 8 ədədlərinin ədədi ortası neçədir?", opts: ["6", "7", "8", "9", "10"], ans: 2 },
+            { topic: "Statistika", q: "3, 5, 5, 7, 8, 5, 9 ədədlər sırasının modası hansıdır?", opts: ["3", "5", "7", "8", "9"], ans: 1 },
+            { topic: "Ehtimal", q: "Təsadüfi hadisə nəyə deyilir?", opts: ["Hər hansı təcrübədə mütləq baş verən hadisəyə", "Heç vaxt baş verə bilməyən hadisəyə", "Eyni şəraitdə baş verə bilən və ya verməyən hadisəyə", "Yalnız bir nəticəsi olan hadisəyə", "Ehtimalı həmişə çox olan hadisəyə"], ans: 2 },
+            { topic: "Ehtimal", q: "İstənilən A hadisəsinin ehtimalı hansı şərti ödəyir?", opts: ["P(A) > 1", "0 ≤ P(A) ≤ 1", "P(A) < 0", "P(A) ≥ 1", "−1 ≤ P(A) ≤ 1"], ans: 1 },
+            { topic: "Ehtimal", q: "Ehtimalın klassik tərifinə görə P(A) necə hesablanır?", opts: ["P(A) = m · n", "P(A) = n / m", "P(A) = m + n", "P(A) = m / n", "P(A) = m − n"], ans: 3 },
+            { topic: "Ehtimal", q: "A hadisəsinin əks hadisəsinin ehtimalı hansı düsturla tapılır?", opts: ["P(Ā) = P(A)", "P(Ā) = 1 − P(A)", "P(Ā) = 1 + P(A)", "P(Ā) = P(A) − 1", "P(Ā) = 2P(A)"], ans: 1 },
+            { topic: "Kombinatorika", q: "n! (n faktorial) ifadəsi nəyə bərabərdir?", opts: ["n + (n − 1)", "n · (n + 1)", "1 · 2 · 3 · … · n", "n^(n−1)", "n² − 1"], ans: 2 },
+            { topic: "Kombinatorika", q: "n elementdən permutasiyaların sayı hansı düsturla hesablanır?", opts: ["Pₙ = n!", "Pₙ = n²", "Pₙ = n/2", "Pₙ = 2n", "Pₙ = n + 1"], ans: 0 },
+            // --- HİSSƏ 2: Orta səviyyəli suallar (1–175) ---
+            { topic: "Matrislər", q: "Vahid matris üçün hansı doğrudur?", opts: ["Bütün elementləri 1-dir", "Bütün elementləri 0-dır", "Baş diaqonal elementləri 1, qalanları 0-dır", "Yalnız bir sətri 1-lərdən ibarətdir", "Bütün elementləri eyni ədədə bərabərdir"], ans: 2 },
+            { topic: "Matrislər", q: "A istənilən kvadrat matris, E eyni ölçülü vahid matrisdir. A · E nəyə bərabərdir?", opts: ["2E", "E", "A", "2A", "A + E"], ans: 2 },
+            { topic: "Matrislər", q: "4×4 ölçülü vahid matrisdə neçə element sıfıra bərabərdir?", opts: ["4", "8", "12", "16", "6"], ans: 2 },
+            { topic: "Matrislər", q: "A = [[1,2],[3,4]] və B = [[5,0],[1,2]] olarsa, A + B nəyə bərabərdir?", opts: ["[[5,2],[3,8]]", "[[6,2],[3,6]]", "[[6,2],[4,6]]", "[[4,2],[2,2]]", "[[6,0],[4,6]]"], ans: 2 },
+            { topic: "Matrislər", q: "A = [[7,5],[3,9]] və B = [[2,1],[4,6]] olarsa, A − B nəyə bərabərdir?", opts: ["[[5,4],[1,3]]", "[[5,4],[−1,3]]", "[[9,6],[7,15]]", "[[5,6],[−1,3]]", "[[−5,−4],[1,−3]]"], ans: 1 },
+            { topic: "Matrislər", q: "3 · [[1,−2],[0,4]] nəyə bərabərdir?", opts: ["[[3,−2],[0,4]]", "[[3,−6],[0,4]]", "[[3,−2],[0,12]]", "[[3,−6],[0,12]]", "[[1,−6],[0,12]]"], ans: 3 },
+            { topic: "Matrislər", q: "A matrisi 2×3, B matrisi 3×4 ölçülüdür. A · B hasilinin ölçüsü nədir?", opts: ["3×3", "2×4", "2×3", "3×4", "4×4"], ans: 1 },
+            { topic: "Matrislər", q: "A matrisi 3×2, B matrisi 4×3 ölçülüdür. Aşağıdakılardan hansı təyin olunub?", opts: ["A·B, ölçüsü 3×3", "A·B, ölçüsü 4×2", "B·A, ölçüsü 3×3", "B·A, ölçüsü 4×2", "A·B, ölçüsü 3×4"], ans: 3 },
+            { topic: "Matrislər", q: "A = [1, 2, 3], B = [4; 5; 6] olarsa, A · B nəyə bərabərdir?", opts: ["52", "40", "16", "28", "32"], ans: 4 },
+            { topic: "Matrislər", q: "A = [[1,3],[2,0]] və B = [[1,1],[1,1]] olarsa, 2A − B nəyə bərabərdir?", opts: ["[[1,5],[3,1]]", "[[1,5],[3,−1]]", "[[2,6],[4,0]]", "[[1,2],[1,−1]]", "[[3,7],[5,1]]"], ans: 1 },
+            { topic: "Matrislər", q: "Matrislərin hasili haqqında hansı fikir doğrudur?", opts: ["Həmişə A·B = B·A olur", "A·B təyin olunubsa, B·A da mütləq təyin olunur", "Sıfır olmayan iki matrisin hasili sıfır matris olmaz", "Ümumi halda A·B ≠ B·A xassəsi doğrudur", "Hasil tək kvadrat matrislər üçün təyin olunur"], ans: 3 },
+            { topic: "Matrislər", q: "A = [[1,2],[3,4]], B = [[5,5],[5,5]] və A + X = B olarsa, X matrisi hansıdır?", opts: ["[[6,7],[8,9]]", "[[5,5],[5,5]]", "[[4,3],[2,1]]", "[[−4,−3],[−2,−1]]", "[[4,3],[1,2]]"], ans: 2 },
+            { topic: "Determinant", q: "Determinant neçəyə bərabərdir: |2 0; 7 −3|?", opts: ["6", "−6", "44", "−1", "14"], ans: 1 },
+            { topic: "Determinant", q: "Determinantı hesablayın: |7 −1; 2 3|?", opts: ["19", "21", "23", "13", "25"], ans: 2 },
+            { topic: "Determinant", q: "Determinantı tapın: |1 2 3; 0 1 4; 0 0 5|?", opts: ["5", "10", "15", "25", "20"], ans: 0 },
+            { topic: "Determinant", q: "Determinant neçəyə bərabərdir: |1 2 3; 4 5 6; 7 8 9|?", opts: ["0", "4", "5", "9", "1"], ans: 0 },
+            { topic: "Determinant", q: "Determinantın iki sətrinin yeri dəyişdikdə determinant necə dəyişir?", opts: ["Sabit qalır dəyişmir", "Sıfıra bərabər olur", "İşarəsi əksinə olur", "Vahidə bərabər olur", "Kvadrata bərabər olur"], ans: 2 },
+            { topic: "Determinant", q: "Aşağıdakı determinantı hesablayın: |3 5; 0 5|?", opts: ["20", "15", "18", "25", "30"], ans: 1 },
+            { topic: "Determinant", q: "Aşağıdakı determinantı hesablayın: |4 4; 7 7|?", opts: ["2", "1", "3", "4", "0"], ans: 4 },
+            { topic: "Determinant", q: "|1 2; 3 4| matrisinin sətirlərinin yerini dəyişsək, determinant neçə olar?", opts: ["0", "−2", "10", "2", "−10"], ans: 3 },
+            { topic: "Determinant", q: "Determinantı hesablayın: |5 4; 3 6|?", opts: ["24", "12", "18", "6", "142"], ans: 2 },
+            { topic: "Determinant", q: "Üçbucaq şəkilli determinantı hesablayın: |1 2 3; 0 4 5; 0 0 6|?", opts: ["24", "15", "10", "0", "12"], ans: 0 },
+            { topic: "Determinant", q: "Determinantı hesablayın: |2 4 6; 1 2 3; 5 7 9|?", opts: ["4", "−2", "6", "0", "−6"], ans: 3 },
+            { topic: "Tənliklər Sistemi", q: "Kramer üsulu ilə həll zamanı x = Δx / Δ düsturunu hansı halda tətbiq etmək olar?", opts: ["Δ = 0", "Δ ≠ 0", "Δx = 0", "Δ = Δx", "Δy = 0"], ans: 1 },
+            { topic: "Tənliklər Sistemi", q: "2x + y = 7, x − y = 2 sisteminin baş determinantı Δ neçəyə bərabərdir?", opts: ["3", "1", "−1", "−3", "0"], ans: 3 },
+            { topic: "Tənliklər Sistemi", q: "Qauss üsulunun mahiyyəti nədən ibarətdir?", opts: ["Sistemi sadə çevirmələrlə pilləli şəklə gətirmək", "Bütün tənlikləri bir-birinə vurub toplamaq", "Yalnız determinantları hesablamaqdan", "Bütün məchulları sıfra bərabər götürməkdən", "Tənlikləri bir-birindən çıxarıb dayandırmaqdan"], ans: 0 },
+            { topic: "Tənliklər Sistemi", q: "Pilləli şəkildəki sistemi həll edin: x + y + z = 6; y + z = 5; z = 3", opts: ["(3; 2; 1)", "(2; 1; 3)", "(6; 5; 3)", "(1; 2; 3)", "(1; 1; 4)"], ans: 3 },
+            { topic: "Vektorlar", q: "a = (2; 3) və b = (1; 4) vektorlarının cəmi a + b neçədir?", opts: ["(1; −1)", "(2; 12)", "(3; 7)", "(3; 12)", "(1; 7)"], ans: 2 },
+            { topic: "Vektorlar", q: "a = (5; 2) və b = (3; 1) vektorlarının fərqi a − b neçədir?", opts: ["(8; 3)", "(3; 1)", "(2; 3)", "(2; 1)", "(−2; −1)"], ans: 3 },
+            { topic: "Vektorlar", q: "a = (2; −1) vektoru üçün 3a vektorunu tapın.", opts: ["(5; 2)", "(6; −1)", "(2; −3)", "(−6; 3)", "(6; −3)"], ans: 4 },
+            { topic: "Vektorlar", q: "a = (1; 2) və b = (3; 4) vektorlarının skalyar hasilini tapın.", opts: ["24", "10", "11", "14", "20"], ans: 2 },
+            { topic: "Vektorlar", q: "|a| = 2, |b| = 3 və aralarındakı bucaq 60° olarsa, a · b neçəyə bərabərdir?", opts: ["3", "6", "5", "1", "7"], ans: 0 },
+            { topic: "Vektorlar", q: "a × b vektoru a və b vektorlarına nəzərən necə yerləşir?", opts: ["Onların hər ikisinə paraleldir", "Yalnız a vektoruna perpendikulyar", "Onlarla eyni müstəvidə yerləşir", "Yalnız b vektoruna paraleldir", "Onların hər ikisinə perpendikulyar"], ans: 4 },
+            { topic: "Vektorlar", q: "a = (1; −2; 3) və b = (2; 0; −1) olarsa, 2a − b vektorunu tapın.", opts: ["(0; −4; 7)", "(0; −4; 5)", "(4; −4; 5)", "(1; −2; 4)", "(0; 4; 7)"], ans: 0 },
+            { topic: "Vektorlar", q: "a = (1; 2; 2) vektorunun uzunluğunu tapın.", opts: ["5", "9", "3", "4", "2"], ans: 2 },
+            { topic: "Vektorlar", q: "a = (2; −1; 3) və b = (1; 4; 2) vektorlarının skalyar hasilini tapın.", opts: ["3", "4", "6", "8", "2"], ans: 1 },
+            { topic: "Analitik Həndəsə", q: "2x − 3y + 6 = 0 düz xəttinin normal vektoru hansıdır?", opts: ["(3; 2)", "(2; 3)", "(2; −3)", "(−2; −3)", "(6; −3)"], ans: 2 },
+            { topic: "Analitik Həndəsə", q: "4x − 2y + 8 = 0 düz xəttinin bucaq əmsalı (k) neçədir?", opts: ["4", "−2", "2", "−4", "1"], ans: 2 },
+            { topic: "Analitik Həndəsə", q: "ax + by + c = 0 tənliyində a = 0 (b ≠ 0) olarsa, düz xətt necə yerləşir?", opts: ["Oy oxuna paraleldir", "Koordinat başlanğıcında", "Ox oxuna paraleldir", "Oy oxu ilə üst-üstə düşür", "Ox oxu ilə üst-üstə düşür"], ans: 2 },
+            { topic: "Analitik Həndəsə", q: "Mərkəzi C(2; −3), radiusu 4 olan çevrənin tənliyi hansıdır?", opts: ["(x + 2)² + (y − 3)² = 16", "(x − 2)² + (y + 3)² = 16", "(x − 2)² + (y + 3)² = 4", "(x + 2)² + (y + 3)² = 16", "(x − 2)² + (y − 3)² = 16"], ans: 1 },
+            { topic: "Analitik Həndəsə", q: "(x − 1)² + (y + 2)² = 25 çevrəsinin mərkəzi və radiusu hansıdır?", opts: ["C(−1; 2), R = 25", "C(1; 2), R = 5", "C(1; −2), R = 5", "C(−1; −2), R = 5", "C(1; −2), R = 25"], ans: 2 },
+            { topic: "Analitik Həndəsə", q: "ax + by + c = 0 tənliyində c = 0 olarsa, düz xətt necə yerləşir?", opts: ["Ox oxuna paraleldir", "Oy oxuna paraleldir", "Ox oxu ilə üst-üstə düşür", "Koordinat başlanğıcından keçir", "Oy oxu ilə üst-üstə düşür"], ans: 3 },
+            { topic: "Analitik Həndəsə", q: "ax + by + c = 0 tənliyində b = 0 (a ≠ 0) olarsa, düz xətt necə yerləşir?", opts: ["Ox oxuna paraleldir", "Koordinat başlanğıcında", "Oy oxuna paraleldir", "Oy oxu ilə üst-üstə düşür", "Ox oxu ilə üst-üstə düşür"], ans: 2 },
+            { topic: "Analitik Həndəsə", q: "ax + by + C = 0 düz xəttinin normal vektoru hansıdır?", opts: ["(b; −a)", "(a; b)", "(a; c)", "(b; c)", "(c; a)"], ans: 1 },
+            { topic: "Analitik Həndəsə", q: "Çevrənin tərifi hansıdır?", opts: ["Verilmiş iki nöqtədən məsafələrinin cəmi sabit olan nöqtələrin həndəsi yeri", "Verilmiş nöqtədən eyni məsafədə yerləşən nöqtələrin həndəsi yeri", "Verilmiş iki nöqtədən məsafələrinin fərqi sabit olan nöqtələrin həndəsi yeri", "Verilmiş nöqtədən və düz xəttdən eyni məsafədə olan nöqtələrin həndəsi yeri", "Verilmiş düz xəttdən eyni məsafədə olan nöqtələrin həndəsi yeri"], ans: 1 },
+            { topic: "Analitik Həndəsə", q: "Çevrənin mərkəzindən düz xəttə qədər məsafə d, çevrənin radiusu R-dir. d = R olarsa, düz xətt və çevrə necə yerləşir?", opts: ["Düz xətt çevrəni iki nöqtədə kəsir", "Düz xətt və çevrə kəsişmir", "Düz xətt çevrənin mərkəzindən keçir", "Düz xətt çevrəyə toxunur", "Düz xətt çevrənin diametri ilə üst-üstə düşür"], ans: 3 },
+            { topic: "Analitik Həndəsə", q: "Çevrənin x² + y² + Dx + Ey + F = 0 ümumi tənliyini kanonik şəklə gətirmək üçün hansı üsuldan istifadə olunur?", opts: ["Qruplaşdırma üsulu", "Əvəzetmə üsulu", "Tam kvadrat ayırma üsulu", "Vuruqlara ayırma üsulu", "Qrafik üsul"], ans: 2 },
+            { topic: "Analitik Həndəsə", q: "x²/49 + y²/25 = 1 ellipsinin ixtiyari nöqtəsindən fokuslara qədər məsafələrin cəmi neçədir?", opts: ["7", "14", "10", "5", "24"], ans: 1 },
+            { topic: "Analitik Həndəsə", q: "y² = 8x parabolasının fokusunun koordinatları hansıdır?", opts: ["(4; 0)", "(8; 0)", "(2; 0)", "(0; 2)", "(−2; 0)"], ans: 2 },
+            { topic: "Analitik Həndəsə", q: "y² = 12x parabolasının direktrisasının tənliyi hansıdır?", opts: ["x = −3", "x = −2", "x = −6", "x = −5", "y = −1"], ans: 0 },
+            { topic: "Analitik Həndəsə", q: "x² = 4y parabolasının fokusu hansıdır?", opts: ["(1; 0)", "(4; 0)", "(0; 4)", "(0; 1)", "(0; 2)"], ans: 3 },
+            { topic: "Analitik Həndəsə", q: "x²/16 − y²/9 = 1 hiperbolasının həqiqi yarımoxu nəyə bərabərdir?", opts: ["4", "3", "5", "16", "9"], ans: 0 },
+            { topic: "Analitik Həndəsə", q: "Ellipsdə a, b və c arasındakı əlaqə hansıdır?", opts: ["c² = a² + b²", "c² = a² − b²", "c = a + b", "c² = b² − a²", "c = a · b"], ans: 1 },
+            { topic: "Analitik Həndəsə", q: "Hiperbolada a, b və c arasındakı əlaqə hansıdır?", opts: ["c² = a² − b²", "c² = a · b", "c = a − b", "c² = a² + b²", "c = a + b"], ans: 3 },
+            { topic: "Analitik Həndəsə", q: "Ellipsin (a ≠ b) neçə simmetriya oxu var?", opts: ["5", "1", "3", "4", "2"], ans: 4 },
+            { topic: "Matrislər", q: "A matrisi m × n, B matrisi n × p ölçülüdürsə, A · B hasilinin ölçüsü nə olar?", opts: ["m × p", "n × n", "m × n", "n × p", "p × m"], ans: 0 },
+            { topic: "Determinant", q: "İki sətri eyni olan determinantın qiyməti nəyə bərabərdir?", opts: ["4", "1", "2", "3", "0"], ans: 4 },
+            { topic: "Determinant", q: "Determinantın bir sətrinin bütün elementləri k ədədinə vurulsa, determinant necə dəyişər?", opts: ["Dəyişməz", "k dəfə dəyişər", "k² dəfə dəyişər", "k vahid artar", "Sıfır olar"], ans: 1 },
+            { topic: "Determinant", q: "Matrisin transponirə olunması determinantın qiymətinə necə təsir edir?", opts: ["Təsir etmir", "İşarəsini dəyişir", "Sıfır edir", "Kvadratını alır", "2 dəfə artırır"], ans: 0 },
+            { topic: "Matrislər", q: "Baş diaqonal elementləri hansılardır?", opts: ["Matrisin birinci sətrinin elementləri", "Matrisin birinci sütununun elementləri", "Matrisin sonuncu sətrinin elementləri", "Sol yuxarı küncdən sağ aşağı küncə düzülmüş elementlər", "Sağ yuxarı küncdən sol aşağı küncə düzülmüş elementlər"], ans: 3 },
+            { topic: "Determinant", q: "Vahid matrisin determinantı nəyə bərabərdir?", opts: ["4", "5", "3", "1", "2"], ans: 3 },
+            { topic: "Determinant", q: "Bir sütununun bütün elementləri sıfır olan determinantın qiyməti nəyə bərabərdir?", opts: ["1", "0", "−1", "2", "−2"], ans: 1 },
+            { topic: "Matrislər", q: "Kvadrat matrisi öz tərs matrisinə vurduqda nə alınır?", opts: ["Sıfır matris", "Həmin matrisin özü", "Vahid matris", "Transponirə matris", "Həmin matrisin əksi"], ans: 2 },
+            { topic: "Determinant", q: "İki sütunu mütənasib olan determinantın qiyməti nəyə bərabərdir?", opts: ["1", "−1", "−2", "3", "0"], ans: 4 },
+            { topic: "Say Sistemləri", q: "111₂ ədədinin onluq sistemdə qiyməti neçədir?", opts: ["5", "6", "7", "8", "9"], ans: 2 },
+            { topic: "Say Sistemləri", q: "10₁₀ ədədinin ikilik sistemdə yazılışı hansıdır?", opts: ["1001", "1010", "1100", "1110", "0101"], ans: 1 },
+            { topic: "Say Sistemləri", q: "Aşağıdakı ədədlərdən hansı ikilik say sistemində yazıla bilməz?", opts: ["101", "1101", "1021", "1000", "11111"], ans: 2 },
+            { topic: "Say Sistemləri", q: "8₁₀ ədədinin ikilik sistemdə yazılışı hansıdır?", opts: ["100", "1000", "1001", "1100", "111"], ans: 1 },
+            { topic: "Riyazi Məntiq", q: "Dizyunksiya (A ∨ B) nə vaxt yalandır?", opts: ["A və B yalan olduqda", "Ən azı biri yalan olduqda", "Yalnız A yalan olduqda", "Yalnız B yalan olduqda", "Hər ikisi doğru olduqda"], ans: 0 },
+            { topic: "Riyazi Məntiq", q: "¬(¬A) ifadəsi nəyə bərabərdir?", opts: ["¬A", "A", "0", "1", "A ∨ ¬A"], ans: 1 },
+            { topic: "Kombinatorika", q: "P₄ neçəyə bərabərdir?", opts: ["12", "24", "16", "10", "8"], ans: 1 },
+            { topic: "Kombinatorika", q: "A₆² neçəyə bərabərdir?", opts: ["12", "15", "36", "30", "60"], ans: 3 },
+            { topic: "Kombinatorika", q: "A₅³ neçəyə bərabərdir?", opts: ["10", "15", "30", "120", "60"], ans: 4 },
+            { topic: "Kombinatorika", q: "7!/5! ifadəsinin qiymətini tapın.", opts: ["42", "2", "14", "21", "35"], ans: 0 },
+            { topic: "Kombinatorika", q: "Rəfdə 4 müxtəlif kitabı neçə üsulla düzmək olar?", opts: ["12", "16", "8", "24", "48"], ans: 3 },
+            { topic: "Kombinatorika", q: "6 nəfər neçə üsulla bir sırada düzülə bilər?", opts: ["120", "360", "36", "504", "720"], ans: 4 },
+            { topic: "Kombinatorika", q: "“KİTAB” sözündəki hərflərin yerini dəyişməklə neçə müxtəlif söz almaq olar?", opts: ["24", "60", "120", "720", "25"], ans: 2 },
+            { topic: "Kombinatorika", q: "A₇⁷ neçəyə bərabərdir?", opts: ["4906", "7200", "4032", "5040", "1050"], ans: 3 },
+            { topic: "Kombinatorika", q: "A(n, k) düsturu hansıdır?", opts: ["n! / k!", "n! / (n − k)!", "k! / n!", "(n − k)! / n!", "n · k"], ans: 1 },
+            { topic: "Kombinatorika", q: "C(n, k) düsturu hansıdır?", opts: ["n! / (n − k)!", "n! / k!", "k! / n!", "n! / (k! · (n − k)!)", "n · k!"], ans: 3 },
+            { topic: "Kombinatorika", q: "C(n, k) = C(n, n − k) hansı xassədir?", opts: ["Permutasiya", "Aranjeman", "Kombinezonun simmetriya xassəsi", "Faktorial", "Ehtimal"], ans: 2 },
+            { topic: "Vektorlar", q: "a = (4; −1) və b = (−2; 5) vektorlarının cəmi a + b neçədir?", opts: ["(6; −6)", "(2; 4)", "(2; 6)", "(−8; −5)", "(−2; 4)"], ans: 1 },
+            { topic: "Vektorlar", q: "a = (6; 3) vektoru üçün 3a vektorunu tapın.", opts: ["(3; 1)", "(2; 3)", "(2; 1)", "(18; 9)", "(6; 1)"], ans: 3 },
+            { topic: "Vektorlar", q: "a = (3; −2) və b = (4; 6) vektorlarının skalyar hasilini tapın.", opts: ["12", "24", "0", "6", "−12"], ans: 2 },
+            { topic: "Vektorlar", q: "a = (1; 2; 3) və b = (4; 5; 6) vektorlarının skalyar hasilini tapın.", opts: ["15", "21", "28", "32", "36"], ans: 3 },
+            { topic: "Vektorlar", q: "a = (2; 3; 6) vektorunun uzunluğunu tapın.", opts: ["5", "6", "7", "11", "49"], ans: 2 },
+            // --- HİSSƏ 3: Çətin səviyyəli suallar (1–70) ---
+            { topic: "Matrislər", q: "A = [[1,2],[3,4]] və B = [[2,0],[1,3]] olarsa, A · B nəyə bərabərdir?", opts: ["[[2,0],[3,12]]", "[[4,6],[10,12]]", "[[4,6],[6,12]]", "[[2,6],[10,12]]", "[[4,0],[10,12]]"], ans: 1 },
+            { topic: "Matrislər", q: "A = [[1,2],[0,1]] olarsa, A² = A · A nəyə bərabərdir?", opts: ["[[1,2],[0,1]]", "[[1,4],[0,2]]", "[[1,4],[0,1]]", "[[2,4],[0,2]]", "[[1,0],[0,1]]"], ans: 2 },
+            { topic: "Determinant", q: "|x 2; 8 x| = 0 tənliyinin köklərini tapın.", opts: ["x = 4", "x = ±2", "x = ±8", "x = 16", "x = ±4"], ans: 4 },
+            { topic: "Determinant", q: "Determinantı hesablayın: |2 1 0; 1 3 2; 0 1 1|?", opts: ["3", "0", "2", "−1", "1"], ans: 4 },
+            { topic: "Determinant", q: "Determinantı tapın: |2 −1 3; 0 4 1; 1 2 −2|?", opts: ["33", "−20", "−33", "−12", "20"], ans: 2 },
+            { topic: "Determinant", q: "|2 5; 3 7| matrisinin transponirə olunmuş determinantını tapın.", opts: ["−1", "1", "29", "0", "6"], ans: 0 },
+            { topic: "Determinant", q: "|4 8; 3 5| determinantını hesablayın.", opts: ["4", "12", "−12", "8", "−4"], ans: 4 },
+            { topic: "Determinant", q: "|a b; c d| = 7 olarsa, |2a 2b; c d| neçədir?", opts: ["7", "14", "28", "49", "9"], ans: 1 },
+            { topic: "Tənliklər Sistemi", q: "x + y = 5, x − y = 1 sistemini həll edin.", opts: ["(2; 3)", "(4; 1)", "(3; 2)", "(1; 4)", "(5; 0)"], ans: 2 },
+            { topic: "Tənliklər Sistemi", q: "2x − y = 3, x + y = 6 sistemində Δx determinantı neçəyə bərabərdir?", opts: ["3", "6", "−9", "12", "9"], ans: 4 },
+            { topic: "Tənliklər Sistemi", q: "x + y = 7, x − y = 1 sistemini həll edin.", opts: ["(3; 4)", "(4; 3)", "(5; 2)", "(2; 5)", "(6; 1)"], ans: 1 },
+            { topic: "Vektorlar", q: "a = (1; k) və b = (4; −2) vektorları perpendikulyar olarsa, k neçəyə bərabərdir?", opts: ["1", "−2", "4", "2", "8"], ans: 3 },
+            { topic: "Vektorlar", q: "a = (1; 0) və b = (1; 1) vektorları arasındakı bucağı tapın.", opts: ["30°", "60°", "90°", "0°", "45°"], ans: 4 },
+            { topic: "Vektorlar", q: "a = (2; 4; 6) və b = (1; m; 3) vektorları kollineardırsa, m neçəyə bərabərdir?", opts: ["1", "2", "3", "4", "6"], ans: 1 },
+            { topic: "Vektorlar", q: "a = (1; 0; 0) və b = (0; 1; 0) vektorlarının vektorial hasili a × b neçədir?", opts: ["(1; 1; 1)", "(0; 0; 0)", "(0; 0; 1)", "(0; 1; 0)", "(1; 0; 0)"], ans: 2 },
+            { topic: "Vektorlar", q: "|a| = 3, |b| = 4 və aralarındakı bucaq 30° olarsa, |a × b| neçəyə bərabərdir?", opts: ["6", "9", "7", "3", "8"], ans: 0 },
+            { topic: "Vektorlar", q: "a = (1; 2; 0) və b = (3; 1; 0) vektorları üzərində qurulmuş paraleloqramın sahəsini tapın.", opts: ["7", "1", "10", "3", "5"], ans: 4 },
+            { topic: "Vektorlar", q: "a × b = (2; −1; 3) verilmişdir. b × a vektorunu tapın.", opts: ["(2; −1; 3)", "(−2; −1; 3)", "(2; 1; −3)", "(−2; 1; −3)", "(0; 0; 0)"], ans: 3 },
+            { topic: "Analitik Həndəsə", q: "3x + 4y − 12 = 0 düz xəttinin Oy oxu ilə kəsişmə nöqtəsi hansıdır?", opts: ["(4; 0)", "(0; 4)", "(3; 0)", "(0; 3)", "(0; −3)"], ans: 3 },
+            { topic: "Analitik Həndəsə", q: "x² + y² − 6x + 4y − 3 = 0 çevrəsinin mərkəzi və radiusu hansıdır?", opts: ["C(−3; 2), R = 4", "C(3; −2), R = 16", "C(3; 2), R = 4", "C(3; −2), R = 4", "C(−3; −2), R = 3"], ans: 3 },
+            { topic: "Analitik Həndəsə", q: "4x² + 9y² = 36 ellipsinin yarımoxları hansıdır?", opts: ["9 və 4", "6 və 4", "36 və 4", "4 və 9", "3 və 2"], ans: 4 },
+            { topic: "Analitik Həndəsə", q: "y² = 16x parabolasında absisi x = 4 olan nöqtənin ordinatı nədir?", opts: ["4", "8", "±8", "16", "±4"], ans: 2 },
+            { topic: "Analitik Həndəsə", q: "x²/16 − y²/9 = 1 hiperbolasının fokuslarının koordinatları hansıdır?", opts: ["(±3; 0)", "(±4; 0)", "(±7; 0)", "(±5; 0)", "(0; ±5)"], ans: 3 },
+            { topic: "Say Sistemləri", q: "25₁₀ ədədinin ikilik sistemdə yazılışı hansıdır?", opts: ["10101", "11001", "11010", "10011", "11100"], ans: 1 },
+            { topic: "Riyazi Məntiq", q: "İmplikasiya (A → B) nə vaxt yalandır?", opts: ["A yalan, B doğru olduqda", "A və B hər ikisi yalan olduqda", "A və B hər ikisi doğru olduqda", "A doğru, B isə yalan olduqda", "A və B yalan və ya doğru olduqda"], ans: 3 },
+            { topic: "Riyazi Məntiq", q: "Ekvivalensiya (A ↔ B) nə vaxt doğrudur?", opts: ["Yalnız A və B hər ikisi doğru olduqda", "Yalnız A və B hər ikisi yalan olduqda", "A və B müxtəlif məntiqi qiymət aldıqda", "Yalnız A doğru olduqda", "A və B eyni məntiqi qiymət aldıqda"], ans: 4 },
+            { topic: "Kombinatorika", q: "1, 2, 3, 4 rəqəmlərindən təkrarsız neçə üçrəqəmli ədəd düzəltmək olar?", opts: ["12", "64", "24", "36", "18"], ans: 2 },
+            { topic: "Kombinatorika", q: "Aₙ² = 20 tənliyini həll edin.", opts: ["4", "5", "6", "7", "10"], ans: 1 },
+            { topic: "Kombinatorika", q: "10 şagirddən sinif nümayəndəsi və onun müavini neçə üsulla seçilə bilər?", opts: ["45", "90", "20", "100", "180"], ans: 1 },
+            { topic: "Kombinatorika", q: "8 idmançı arasında I, II və III yerlər neçə üsulla bölüşdürülə bilər?", opts: ["56", "512", "24", "168", "336"], ans: 4 },
+            { topic: "Kombinatorika", q: "Pₙ = 120 olarsa, n neçədir?", opts: ["4", "3", "5", "6", "7"], ans: 2 },
+            { topic: "Kombinatorika", q: "A₆³ / A₆² ifadəsinin qiymətini tapın.", opts: ["2", "3", "4", "5", "6"], ans: 2 },
+            { topic: "Analitik Həndəsə", q: "O(0; 0) mərkəzli x² + y² = 100 çevrəsi A(6; y) nöqtəsindən keçirsə, y-in müsbət qiymətini tapın.", opts: ["6", "8", "10", "64", "36"], ans: 1 },
+            { topic: "Tənliklər Sistemi", q: "x + y = 5 və 2x − y = 1 xətti tənliklər sisteminin əsas determinantı neçədir?", opts: ["−3", "3", "1", "−1", "0"], ans: 0 },
+            { topic: "Tənliklər Sistemi", q: "Əsas determinantı D = 5, Dx = 15 və Dy = −10 olan sistemin həlli (x; y) hansıdır?", opts: ["(3; −2)", "(−3; 2)", "(15; −10)", "(5; −2)", "(3; 2)"], ans: 0 },
+            { topic: "Ehtimal", q: "Sinifdə 30 şagird var, onlardan 12-si oğlandır. Təsadüfi seçilən şagirdin qız olma ehtimalı neçədir?", opts: ["2/5", "3/5", "12/30 + 1", "1/30", "1/2"], ans: 1 },
+            { topic: "Ehtimal", q: "Zər atılır. Ən azı 5 xal düşmə ehtimalı neçədir?", opts: ["1/6", "1/2", "2/3", "1/3", "5/6"], ans: 3 },
+            { topic: "Ehtimal", q: "İki zər atılır. Düşən xalların cəminin 7 olma ehtimalı neçədir?", opts: ["1/12", "7/36", "1/6", "1/9", "7/12"], ans: 2 },
+            { topic: "Ehtimal", q: "36 kartlıq dəstdən təsadüfi bir kart çəkilir. Kartın tuz olma ehtimalı neçədir?", opts: ["1/4", "1/9", "1/36", "4/9", "1/6"], ans: 1 },
+            { topic: "Ehtimal", q: "İki qəpik atılır. Ən azı birində gerb düşmə ehtimalı neçədir?", opts: ["1/4", "1/2", "2/3", "1", "3/4"], ans: 4 },
+            { topic: "Statistika", q: "5 ədədin ədədi ortası 6-dır. Bu ədədlərin cəmi neçədir?", opts: ["6", "11", "30", "5", "36"], ans: 2 },
+            { topic: "Statistika", q: "4 ədədin ədədi ortası 8-dir. Onlara 13 ədədi əlavə edildi. Yeni ədədi orta neçədir?", opts: ["10", "8", "13", "9", "11"], ans: 3 },
+            { topic: "Statistika", q: "5 ədədin ədədi ortası 12-dir. Onlardan biri (20) atıldı. Qalan 4 ədədin ədədi ortası neçədir?", opts: ["10", "12", "8", "15", "9"], ans: 0 },
+            { topic: "Statistika", q: "3, 5, 5, 7 və x ədədlərinin ədədi ortası 6-dır. x neçədir?", opts: ["8", "9", "10", "11", "12"], ans: 2 },
+            { topic: "Statistika", q: "2, 3, 3, 5, 7, 7, 7, 9 ədədlərinin medianı neçədir?", opts: ["5", "6", "7", "3", "9"], ans: 1 },
+            { topic: "Statistika", q: "Aşağıdakı sıralardan hansında iki moda var?", opts: ["1, 2, 3, 4, 5", "1, 1, 2, 2, 3", "2, 2, 3, 4, 5", "1, 2, 2, 2, 3", "4, 4, 4, 4, 4"], ans: 1 },
+            { topic: "Vektorlar", q: "A(1; 5) və B(4; 9) nöqtələri verilmişdir. AB vektorunun uzunluğunu tapın.", opts: ["3", "4", "7", "5", "25"], ans: 3 },
+            { topic: "Vektorlar", q: "a = (2; m) və b = (3; 6) vektorları kollineardırsa, m neçəyə bərabərdir?", opts: ["2", "4", "6", "9", "1"], ans: 1 },
+            { topic: "Vektorlar", q: "a = (k; 3) və b = (2; −4) vektorları perpendikulyar olarsa, k neçəyə bərabərdir?", opts: ["−6", "3", "2", "4", "6"], ans: 4 },
+            { topic: "Vektorlar", q: "a = (0; 1; 0) və b = (0; 0; 1) vektorlarının vektorial hasili a × b neçədir?", opts: ["(0; 0; 1)", "(0; 1; 0)", "(−1; 0; 0)", "(1; 0; 0)", "(0; 0; 0)"], ans: 3 }
+        ];
+
+        // ==========================================
+        // 2. ÜMUMİ FUNKSİYALAR (Tarix, Tələbə, Tema, Tablar)
+        // ==========================================
+        function updateClock() {
+            const now = new Date();
+            const options = {
+                timeZone: 'Asia/Baku',
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            };
+            const formatted = new Intl.DateTimeFormat('az-AZ', options).format(now);
+            document.getElementById('live-datetime').textContent = formatted + ' (Bakı)';
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const isDark = html.classList.toggle('dark');
+            localStorage.setItem('math_portal_theme', isDark ? 'dark' : 'light');
+            document.querySelectorAll('.theme-icon').forEach(el => el.textContent = isDark ? '☀️' : '🌙');
+        }
+
+        function initTheme() {
+            const saved = localStorage.getItem('math_portal_theme');
+            if (saved === 'light') {
+                document.documentElement.classList.remove('dark');
+                document.querySelectorAll('.theme-icon').forEach(el => el.textContent = '🌙');
+            } else {
+                document.documentElement.classList.add('dark');
+                document.querySelectorAll('.theme-icon').forEach(el => el.textContent = '☀️');
+            }
+        }
+
+        function toggleGlassMode() {
+            const isGlass = document.documentElement.classList.toggle('glass-mode');
+            localStorage.setItem('math_portal_glass', isGlass ? 'on' : 'off');
+            updateGlassBtnUI(isGlass);
+            showToast(isGlass ? '✨ Şəffaflıq (Glass) rejimi aktiv edildi!' : 'Standart görünüşə qayıdıldı.');
+        }
+
+        function initGlassMode() {
+            const saved = localStorage.getItem('math_portal_glass');
+            const isGlass = saved === 'on';
+            document.documentElement.classList.toggle('glass-mode', isGlass);
+            updateGlassBtnUI(isGlass);
+        }
+
+        function updateGlassBtnUI(isGlass) {
+            const btn = document.getElementById('glass-mode-btn');
+            if (!btn) return;
+            if (isGlass) {
+                btn.classList.add('ring-2', 'ring-indigo-500', 'bg-indigo-50', 'dark:bg-indigo-950/70', 'text-indigo-700', 'dark:text-indigo-300');
+            } else {
+                btn.classList.remove('ring-2', 'ring-indigo-500', 'bg-indigo-50', 'dark:bg-indigo-950/70', 'text-indigo-700', 'dark:text-indigo-300');
+            }
+        }
+
+        function loadStudentName() {
+            const name = localStorage.getItem('math_portal_student') || 'Qonaq';
+            const headerNameEl = document.getElementById('header-student-name');
+            if (headerNameEl) headerNameEl.textContent = name;
+            const welcomeNameEl = document.getElementById('welcome-student-name');
+            if (welcomeNameEl) welcomeNameEl.textContent = name;
+            return name;
+        }
+
+        function openStudentModal() {
+            document.getElementById('student-name-input').value = localStorage.getItem('math_portal_student') || '';
+            document.getElementById('student-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('student-name-input').focus(), 100);
+        }
+
+        function closeStudentModal() {
+            document.getElementById('student-modal').classList.add('hidden');
+        }
+
+        function saveStudentName() {
+            const val = document.getElementById('student-name-input').value.trim();
+            localStorage.setItem('math_portal_student', val || 'Qonaq');
+            loadStudentName();
+            closeStudentModal();
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById('tab-' + tabId);
+            if (!target) return;
+            target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.className = 'nav-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2 bg-indigo-600 text-white shadow-md shadow-indigo-500/20';
+                } else {
+                    btn.className = 'nav-btn whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';
+                }
+            });
+
+            if (tabId === 'practice') renderPracticeList();
+            if (tabId === 'flashcards') renderFlashcard();
+            if (tabId === 'puzzle' && !puzzleInitialized) initPuzzle();
+            if (tabId === 'tracker') renderTrackerGrid();
+            if (tabId === 'profile') renderProfile();
+        }
+
+        // ==========================================
+        // 2.5 GİRİŞ, PROFİL, SERİYA VƏ İZAH SİSTEMİ
+        // ==========================================
+        const praiseMsgs = [
+            "Əla! Belə davam et! 🔥",
+            "Super nəticə! Dahi kimi gedirsən! ⭐",
+            "Tam düzgündür! Möhtəşəmsən! 💪",
+            "Halaldır! Biliyini əla göstərirsən! 🏆",
+            "Sürətli və dəqiq! Bravo! 🎯"
+        ];
+        const motivateMsgs = [
+            "Həvəsdən düşmə, növbəti sual sənin olacaq! 💪",
+            "Səhvlər öyrənməyin ən gözəl hissəsidir! 📖",
+            "Azca diqqətli ol, izaha bax və davam et! ✨",
+            "Narahat olma, əsas odur imtahanda düz yazasan! 🚀",
+            "Hər səhv bir dərsdir, irəli! 🌟"
+        ];
+
+        function getUserStats() {
+            const def = { totalCorrect: 0, totalWrong: 0, streak: 0, maxStreak: 0 };
+            const key = getActiveUserKey('stats');
+            try { return JSON.parse(localStorage.getItem(key)) || def; }
+            catch { return def; }
+        }
+
+        function saveUserStats(stats) {
+            const key = getActiveUserKey('stats');
+            localStorage.setItem(key, JSON.stringify(stats));
+        }
+
+        function getActiveUserKey(suffix) {
+            try {
+                const user = JSON.parse(localStorage.getItem('math_portal_user'));
+                if (user && user.username) {
+                    return `math_portal_${user.username.toLowerCase()}_${suffix}`;
+                }
+            } catch {}
+            return `math_portal_guest_${suffix}`;
+        }
+
+        function recordAnswerStats(isCorrect) {
+            const stats = getUserStats();
+            if (isCorrect) {
+                stats.totalCorrect++;
+                stats.streak++;
+                if (stats.streak > stats.maxStreak) stats.maxStreak = stats.streak;
+                const msg = praiseMsgs[Math.floor(Math.random() * praiseMsgs.length)];
+                showToast(`${msg} (Seriya: 🔥 ${stats.streak})`);
+            } else {
+                stats.totalWrong++;
+                stats.streak = 0;
+                const msg = motivateMsgs[Math.floor(Math.random() * motivateMsgs.length)];
+                showToast(msg);
+            }
+            saveUserStats(stats);
+        }
+
+        function getQuestionExplanation(item) {
+            if (item.exp) return item.exp;
+            const correctText = item.opts[item.ans];
+            const hints = {
+                "Matrislər": "Matrisin ölçüsü (sətir sayı × sütun sayı) şəklində yazılır. Vahid matrisdə baş diaqonal elementləri 1, qalanları 0 olur. Transponə edərkən sətirlərlə sütunlar yerini dəyişir.",
+                "Determinant": "İkitərtibli determinant |a b; c d| = ad − bc düsturu ilə hesablanır. İki sətri/sütunu eyni və ya mütənasib olan determinant 0-a bərabərdir.",
+                "Tənliklər Sistemi": "Kramer üsulunda əvvəlcə baş determinant Δ tapılır. Δ ≠ 0 olduqda x = Δx/Δ, y = Δy/Δ düsturu tətbiq edilir.",
+                "Vektorlar": "Vektorun uzunluğu |a| = √(x² + y² + z²). Skalyar hasil a·b = x₁x₂ + y₁y₂. Perpendikulyar vektorların skalyar hasili 0-dır.",
+                "Analitik Həndəsə": "Çevrənin tənliyi (x − a)² + (y − b)² = R². Düz xəttin ümumi tənliyi ax + by + c = 0 (normal vektor n = (a; b)).",
+                "Say Sistemləri": "İkilik say sistemində yalnız 0 və 1 rəqəmləri işlənir. 1 bayt = 8 bit. Onluq ədədi ikiliyə çevirmək üçün ardıcıl 2-yə bölüb qalıqlar tərsinə yazılır.",
+                "Riyazi Məntiq": "Konyunksiya (∧) yalnız hər ikisi doğru olduqda doğrudur. Dizyunksiya (∨) yalnız hər ikisi yalan olduqda yalandır. İmplikasiya (→) yalnız 1→0 halında yalandır.",
+                "Kombinatorika": "Pₙ = n!, 0! = 1. Aranjemanda sıra nəzərə alınır: A(n,k) = n!/(n−k)!. Kombinezonda sıra nəzərə alınmır: C(n,k) = n!/(k!(n−k)!).",
+                "Ehtimal": "Klassik ehtimal P(A) = m / n (əlverişli hallar / bütün hallar). Mütləq hadisənin ehtimalı 1, qeyri-mümkün hadisəninki 0-dır.",
+                "Statistika": "Ədədi orta = cəm / say. Moda = ən çox təkrarlanan ədəd. Median = artan sırada düzülən ortadakı ədəd."
+            };
+            const topicHint = hints[item.topic] || "Mövzunun əsas tərif və düsturlarını tətbiq edin.";
+            return `${topicHint} Bu sualda düzgün cavab: "${correctText}".`;
+        }
+
+        function checkLogin() {
+            const user = localStorage.getItem('math_portal_user');
+            const overlay = document.getElementById('login-overlay');
+            if (user) {
+                overlay.classList.add('hidden');
+                const data = JSON.parse(user);
+                localStorage.setItem('math_portal_student', data.fullName || data.username);
+                loadStudentName();
+            } else {
+                overlay.classList.remove('hidden');
+            }
+        }
+
+        function handleLogin() {
+            const fullName = document.getElementById('login-fullname').value.trim();
+            const username = document.getElementById('login-username').value.trim().toLowerCase();
+            const group = document.getElementById('login-group').value.trim();
+            const password = document.getElementById('login-password').value.trim();
+            const err = document.getElementById('login-error');
+
+            if (!username || !group || !password) {
+                err.textContent = 'Zəhmət olmasa Gmail ünvanı, qrup və parolu daxil edin!';
+                err.classList.remove('hidden');
+                return;
+            }
+            if (!username.includes('@') || !username.endsWith('gmail.com')) {
+                err.textContent = 'Zəhmət olmasa düzgün Gmail ünvanı daxil edin (məs: ad@gmail.com)!';
+                err.classList.remove('hidden');
+                return;
+            }
+
+            // Təhlükəsizlik: Mövcud hesab varsa, parolu yoxla!
+            const savedPassKey = 'math_portal_pass_' + username;
+            const existingPass = localStorage.getItem(savedPassKey);
+            const accountsMap = JSON.parse(localStorage.getItem('math_portal_accounts') || '{}');
+
+            if (existingPass !== null) {
+                if (existingPass !== password) {
+                    err.textContent = '❌ Parol yanlışdır! Başqasının hesabına daxil olmaq mümkün deyil.';
+                    err.classList.remove('hidden');
+                    return;
+                }
+            } else {
+                // Yeni hesab qeydiyyatı
+                localStorage.setItem(savedPassKey, password);
+                accountsMap[username] = { fullName: fullName || username.split('@')[0], username, group };
+                localStorage.setItem('math_portal_accounts', JSON.stringify(accountsMap));
+            }
+
+            err.classList.add('hidden');
+            const userData = accountsMap[username] || { fullName: fullName || username.split('@')[0], username, group };
+            if (fullName) userData.fullName = fullName;
+            if (group) userData.group = group;
+            accountsMap[username] = userData;
+            localStorage.setItem('math_portal_accounts', JSON.stringify(accountsMap));
+
+            localStorage.setItem('math_portal_user', JSON.stringify(userData));
+            localStorage.setItem('math_portal_student', userData.fullName);
+            document.getElementById('login-overlay').classList.add('hidden');
+            loadStudentName();
+            renderTrackerGrid();
+            renderProfile();
+            showToast(`Xoş gəldin, ${userData.fullName}! Bütün məlumatların qorunub saxlanılıb. 🎓`);
+        }
+
+        function openResetPasswordBox() {
+            document.getElementById('login-form-box').classList.add('hidden');
+            document.getElementById('reset-form-box').classList.remove('hidden');
+        }
+        function closeResetPasswordBox() {
+            document.getElementById('reset-form-box').classList.add('hidden');
+            document.getElementById('login-form-box').classList.remove('hidden');
+        }
+        function sendResetCode() {
+            const email = document.getElementById('reset-email').value.trim().toLowerCase();
+            if (!email || !email.endsWith('@gmail.com')) {
+                showToast('Zəhmət olmasa düzgün Gmail ünvanı yazın!');
+                return;
+            }
+            if (!localStorage.getItem('math_portal_pass_' + email)) {
+                showToast('Bu Gmail ünvanı ilə qeydiyyat tapılmadı.');
+                return;
+            }
+            // Təhlükəsizlik üçün təsdiq kodu heç vaxt əsas ekranda göstərilmir!
+            showToast('🔒 Təhlükəsizlik üçün kod ekranda göstərilmir. Real Gmail göndərmək üçün backend (EmailJS/Firebase) qoşulmalıdır.');
+        }
+        function verifyResetCode() {
+            showToast('Təhlükəsizlik səbəbindən oflayn rejimdə kodla sıfırlama deaktiv edilib.');
+        }
+
+        function logoutUser() {
+            // Çıxış edəndə heç bir statistika və ya mavi tik silinmir!
+            localStorage.removeItem('math_portal_user');
+            document.getElementById('login-password').value = '';
+            document.getElementById('login-overlay').classList.remove('hidden');
+            showToast('Çıxış edildi. Məlumatların təhlükəsiz saxlanıldı!');
+        }
+
+        function renderProfile() {
+            const user = JSON.parse(localStorage.getItem('math_portal_user') || '{"fullName":"Qonaq","username":"qonaq","group":"--"}');
+            const stats = getUserStats();
+            document.getElementById('prof-fullname').textContent = user.fullName;
+            document.getElementById('prof-username').textContent = '@' + user.username;
+            document.getElementById('prof-group').textContent = user.group;
+            document.getElementById('prof-correct').textContent = stats.totalCorrect;
+            document.getElementById('prof-wrong').textContent = stats.totalWrong;
+            document.getElementById('prof-streak').textContent = stats.streak;
+            document.getElementById('prof-max-streak').textContent = stats.maxStreak;
+
+            const total = stats.totalCorrect + stats.totalWrong;
+            const prob = total === 0 ? 0 : Math.round((stats.totalCorrect / total) * 100);
+            document.getElementById('prof-pass-prob').textContent = prob + '%';
+            document.getElementById('prof-pass-bar').style.width = prob + '%';
+            const msgEl = document.getElementById('prof-pass-msg');
+            if (total === 0) msgEl.textContent = 'Hələ kifayət qədər sual cavablamamısınız. Məşq etməyə başlayın!';
+            else if (prob >= 80) msgEl.textContent = 'Əla göstərici! İmtahandan rahatlıqla yüksək balla keçə bilərsən! 🏆';
+            else if (prob >= 50) msgEl.textContent = 'Yaxşı yoldasan! Səhv etdiyin sualların izahına baxaraq daha da güclən! 👍';
+            else msgEl.textContent = 'Daha çox məşq etmək lazımdır. Asan bölmədən başlayıb seriyanı artır! 📖';
+        }
+
+        function resetProfileStats() {
+            saveUserStats({ totalCorrect: 0, totalWrong: 0, streak: 0, maxStreak: 0 });
+            renderProfile();
+            showToast('Statistika sıfırlandı.');
+        }
+
+        function shuffleArray(arr) {
+            const a = [...arr];
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        // ==========================================
+        // 3. 25 SUALLIQ İMTAHAN REJİMİ
+        // ==========================================
+        let examQuestions = [];
+        let examAnswers = [];
+        let examCurrentIdx = 0;
+        let examTimerInterval = null;
+        let examTimeLeft = 40 * 60; // 40 dəqiqə
+
+        function startExam() {
+            clearInterval(examTimerInterval);
+            // 25 təsadüfi sual seç və variantları qarışdır
+            const picked = shuffleArray(questionsDB).slice(0, 25);
+            examQuestions = picked.map(item => {
+                const correctText = item.opts[item.ans];
+                const shuffledOpts = shuffleArray(item.opts);
+                return {
+                    topic: item.topic,
+                    q: item.q,
+                    opts: shuffledOpts,
+                    ans: shuffledOpts.indexOf(correctText)
+                };
+            });
+            examAnswers = new Array(25).fill(null);
+            examCurrentIdx = 0;
+            examTimeLeft = 40 * 60;
+
+            document.getElementById('exam-intro').classList.add('hidden');
+            document.getElementById('exam-result').classList.add('hidden');
+            document.getElementById('exam-active').classList.remove('hidden');
+
+            updateExamTimerUI();
+            examTimerInterval = setInterval(() => {
+                examTimeLeft--;
+                updateExamTimerUI();
+                if (examTimeLeft <= 0) {
+                    clearInterval(examTimerInterval);
+                    finishExam();
+                }
+            }, 1000);
+
+            renderExamQuestion();
+        }
+
+        function updateExamTimerUI() {
+            const m = Math.floor(examTimeLeft / 60);
+            const s = examTimeLeft % 60;
+            document.getElementById('exam-timer').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            const box = document.getElementById('exam-timer-box');
+            if (examTimeLeft < 300) {
+                box.classList.add('text-rose-600', 'dark:text-rose-400', 'border-rose-400');
+            } else {
+                box.classList.remove('text-rose-600', 'dark:text-rose-400', 'border-rose-400');
+            }
+        }
+
+        function renderExamQuestion() {
+            const q = examQuestions[examCurrentIdx];
+            document.getElementById('exam-current-num').textContent = examCurrentIdx + 1;
+            document.getElementById('exam-current-topic').textContent = q.topic;
+            document.getElementById('exam-question-text').textContent = `${examCurrentIdx + 1}. ${q.q}`;
+
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+            const container = document.getElementById('exam-options-container');
+            container.innerHTML = '';
+
+            q.opts.forEach((opt, i) => {
+                const selected = examAnswers[examCurrentIdx] === i;
+                const btn = document.createElement('button');
+                btn.className = `w-full text-left p-4 rounded-xl border-2 transition flex items-start gap-3 ${
+                    selected
+                        ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-900 dark:text-indigo-200 font-semibold'
+                        : 'border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-600 bg-slate-50/50 dark:bg-slate-800/40'
+                }`;
+                btn.innerHTML = `<span class="w-7 h-7 shrink-0 rounded-lg flex items-center justify-center text-xs font-bold ${selected ? 'bg-indigo-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200'}">${letters[i]}</span><span class="pt-0.5">${opt}</span>`;
+                btn.onclick = () => {
+                    examAnswers[examCurrentIdx] = i;
+                    renderExamQuestion();
+                };
+                container.appendChild(btn);
+            });
+
+            document.getElementById('exam-prev-btn').disabled = examCurrentIdx === 0;
+            document.getElementById('exam-prev-btn').classList.toggle('opacity-40', examCurrentIdx === 0);
+            document.getElementById('exam-next-btn').textContent = examCurrentIdx === 24 ? 'Bitir →' : 'Növbəti →';
+
+            renderExamNavGrid();
+        }
+
+        function renderExamNavGrid() {
+            const grid = document.getElementById('exam-nav-grid');
+            grid.innerHTML = '';
+            let answered = 0;
+            for (let i = 0; i < 25; i++) {
+                const userAns = examAnswers[i];
+                if (userAns !== null) answered++;
+                const b = document.createElement('button');
+                b.textContent = i + 1;
+                let cls = 'h-9 rounded-lg text-xs font-bold transition ';
+                if (userAns === null) {
+                    cls += 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700';
+                } else if (userAns === examQuestions[i].ans) {
+                    cls += 'bg-emerald-500 text-white hover:bg-emerald-600';
+                } else {
+                    cls += 'bg-rose-500 text-white hover:bg-rose-600';
+                }
+                if (i === examCurrentIdx) {
+                    cls += ' ring-2 ring-indigo-500 ring-offset-2 ring-offset-white dark:ring-offset-slate-900';
+                }
+                b.className = cls;
+                b.onclick = () => { examCurrentIdx = i; renderExamQuestion(); };
+                grid.appendChild(b);
+            }
+            document.getElementById('exam-answered-count').textContent = answered;
+        }
+
+        function examPrev() {
+            if (examCurrentIdx > 0) { examCurrentIdx--; renderExamQuestion(); }
+        }
+
+        function examNext() {
+            if (examCurrentIdx < 24) { examCurrentIdx++; renderExamQuestion(); }
+            else finishExamConfirm();
+        }
+
+        function finishExamConfirm() {
+            const empty = examAnswers.filter(a => a === null).length;
+            document.getElementById('confirm-modal-text').textContent = empty > 0
+                ? `${empty} sual hələ cavablanmayıb. İmtahanı bitirmək istədiyinizə əminsiniz?`
+                : 'Bütün sualları cavablamısınız! Nəticəni görmək istəyirsiniz?';
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirm-modal').classList.add('hidden');
+        }
+
+        function finishExam() {
+            closeConfirmModal();
+            clearInterval(examTimerInterval);
+            document.getElementById('exam-active').classList.add('hidden');
+            document.getElementById('exam-result').classList.remove('hidden');
+
+            let correct = 0, wrong = 0, empty = 0;
+            examQuestions.forEach((q, i) => {
+                const userAns = examAnswers[i];
+                if (userAns === null) empty++;
+                else if (userAns === q.ans) correct++;
+                else wrong++;
+            });
+
+            const score = correct * 2;
+            const spent = (40 * 60) - examTimeLeft;
+            const sm = Math.floor(spent / 60), ss = spent % 60;
+
+            document.getElementById('res-student-name').textContent = loadStudentName();
+            document.getElementById('res-date').textContent = new Date().toLocaleDateString('az-AZ');
+            document.getElementById('res-time').textContent = `${sm} dəq ${ss} san`;
+            document.getElementById('res-score').textContent = score;
+            document.getElementById('res-correct').textContent = correct;
+            document.getElementById('res-wrong').textContent = wrong;
+            document.getElementById('res-empty').textContent = empty;
+            document.getElementById('res-emoji').textContent = score >= 40 ? '🏆' : score >= 26 ? '👍' : '📖';
+
+            filterExamResults('all');
+        }
+
+        function filterExamResults(type) {
+            document.querySelectorAll('.res-filter-btn').forEach(btn => {
+                if (btn.dataset.filter === type) {
+                    btn.className = 'res-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white transition';
+                } else {
+                    btn.className = 'res-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition';
+                }
+            });
+
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+            const list = document.getElementById('res-analysis-list');
+            list.innerHTML = '';
+            let shownCount = 0;
+
+            examQuestions.forEach((q, i) => {
+                const userAns = examAnswers[i];
+                const status = userAns === null ? 'empty' : (userAns === q.ans ? 'correct' : 'wrong');
+                if (type !== 'all' && status !== type) return;
+                shownCount++;
+
+                let statusCls = '', badge = '', userTextCls = '';
+                if (status === 'empty') {
+                    statusCls = 'border-amber-300 dark:border-amber-800/80 bg-amber-50/30 dark:bg-amber-950/15';
+                    badge = '<span class="px-2.5 py-0.5 rounded-lg bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300 text-xs font-bold">Boş</span>';
+                    userTextCls = 'text-amber-600 dark:text-amber-400';
+                } else if (status === 'correct') {
+                    statusCls = 'border-emerald-400 dark:border-emerald-700 bg-emerald-50/40 dark:bg-emerald-950/20';
+                    badge = '<span class="px-2.5 py-0.5 rounded-lg bg-emerald-500 text-white text-xs font-bold">Düzgün (+2)</span>';
+                    userTextCls = 'text-emerald-600 dark:text-emerald-400';
+                } else {
+                    statusCls = 'border-rose-400 dark:border-rose-700 bg-rose-50/40 dark:bg-rose-950/20';
+                    badge = '<span class="px-2.5 py-0.5 rounded-lg bg-rose-500 text-white text-xs font-bold">Səhv</span>';
+                    userTextCls = 'text-rose-600 dark:text-rose-400';
+                }
+
+                const copyBtnHtml = status !== 'correct'
+                    ? `<button onclick="copySingleQuestion(${i})" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-slate-700 dark:text-slate-300 hover:text-indigo-700 dark:hover:text-indigo-300 text-[11px] font-semibold transition border border-slate-200 dark:border-slate-700">📋 Bu sualı kopyala</button>`
+                    : '';
+
+                const card = document.createElement('div');
+                card.className = `p-4 rounded-2xl bg-white dark:bg-slate-900 border ${statusCls} text-sm`;
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-start justify-between gap-2 mb-2.5">
+                        <span class="font-bold flex-1">${i + 1}. ${q.q}</span>
+                        <div class="flex items-center gap-2 shrink-0">
+                            ${copyBtnHtml}
+                            ${badge}
+                        </div>
+                    </div>
+                    <div class="text-xs space-y-1.5 text-slate-600 dark:text-slate-300">
+                        <div>Sizin cavab: <strong class="${userTextCls}">${userAns !== null ? letters[userAns] + ') ' + q.opts[userAns] : 'Cavab verilməyib'}</strong></div>
+                        <div class="text-emerald-600 dark:text-emerald-400">Düzgün cavab: <strong>${letters[q.ans]}) ${q.opts[q.ans]}</strong></div>
+                    </div>
+                    <div class="mt-3 p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200/70 dark:border-indigo-800/60 text-xs text-indigo-900 dark:text-indigo-200">
+                        <strong>💡 İzah:</strong> ${getQuestionExplanation(q)}
+                    </div>
+                `;
+                list.appendChild(card);
+            });
+
+            if (shownCount === 0) {
+                list.innerHTML = '<div class="p-6 text-center text-sm text-slate-500 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">Bu filtr üzrə sual yoxdur.</div>';
+            }
+        }
+
+        function copyTextToClipboard(text, message) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(message);
+            } catch (e) {
+                showToast('Kopyalamaq mümkün olmadı.');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+        }
+
+        function copySingleQuestion(idx) {
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+            const q = examQuestions[idx];
+            const userAns = examAnswers[idx];
+            const optsText = q.opts.map((o, oi) => `${letters[oi]}) ${o}`).join('\n');
+            const text = `Salam, Riyaziyyat imtahanında bu sualda səhv etdim (və ya boş buraxdım). Zəhmət olmasa addım-addım, sadə dildə izah et:\n\nSual: ${q.q}\n${optsText}\nSizin cavab: ${userAns !== null ? letters[userAns] + ') ' + q.opts[userAns] : 'Cavab verilməyib'}\nDüzgün cavab: ${letters[q.ans]}) ${q.opts[q.ans]}`;
+            copyTextToClipboard(text, 'Sual kopyalandı! İndi Gemini-yə yapışdırıb göndərə bilərsən.');
+        }
+
+        function copyAllWrongForGemini() {
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+            const wrongItems = [];
+            examQuestions.forEach((q, i) => {
+                const userAns = examAnswers[i];
+                if (userAns === null || userAns !== q.ans) {
+                    const optsText = q.opts.map((o, oi) => `   ${letters[oi]}) ${o}`).join('\n');
+                    wrongItems.push(
+                        `${wrongItems.length + 1}. ${q.q}\n${optsText}\n   • Sizin cavab: ${userAns !== null ? letters[userAns] + ') ' + q.opts[userAns] : 'Cavab verilməyib'}\n   • Düzgün cavab: ${letters[q.ans]}) ${q.opts[q.ans]}`
+                    );
+                }
+            });
+
+            if (wrongItems.length === 0) {
+                showToast('Təbriklər! Heç bir səhv və ya boş sualınız yoxdur 🎉');
+                return;
+            }
+
+            const promptText = `Salam, Riyaziyyat imtahanında aşağıdakı suallarda səhv etdim (və ya boş buraxdım). Zəhmət olmasa hər birini addım-addım, sadə dildə izah et:\n\n${wrongItems.join('\n\n')}`;
+            copyTextToClipboard(promptText, 'Səhv suallar kopyalandı! İndi Gemini-yə yapışdırıb göndərə bilərsən.');
+        }
+
+        // ==========================================
+        // 4. BÜTÜN SUALLAR (MƏŞQ REJİMİ)
+        // ==========================================
+        let showAllPractice = false;
+        let practiceLevel = 'all'; // 'all' | 'easy' | 'medium' | 'hard'
+        let practiceStatus = {}; // { dbIndex: 'correct' | 'wrong' }
+        let currentFilteredPractice = [];
+
+        function getQuestionLevel(dbIdx) {
+            const item = questionsDB[dbIdx];
+            if (item && item.level) return item.level;
+            // Sənin sənədindəki ardıcıllığa əsasən avtomatik bölgü
+            if (dbIdx < 105) return 'easy';
+            if (dbIdx < 191) return 'medium';
+            return 'hard';
+        }
+
+        function setPracticeLevel(level) {
+            practiceLevel = level;
+            document.querySelectorAll('.practice-level-btn').forEach(btn => {
+                const isActive = btn.dataset.level === level;
+                const base = 'practice-level-btn px-4 py-2 rounded-xl text-xs sm:text-sm transition ';
+                if (isActive) {
+                    if (level === 'easy') btn.className = base + 'font-bold bg-emerald-600 text-white shadow-sm';
+                    else if (level === 'medium') btn.className = base + 'font-bold bg-amber-500 text-white shadow-sm';
+                    else if (level === 'hard') btn.className = base + 'font-bold bg-rose-600 text-white shadow-sm';
+                    else btn.className = base + 'font-bold bg-indigo-600 text-white shadow-sm';
+                } else {
+                    if (btn.dataset.level === 'easy') btn.className = base + 'font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40';
+                    else if (btn.dataset.level === 'medium') btn.className = base + 'font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-amber-600 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/40';
+                    else if (btn.dataset.level === 'hard') btn.className = base + 'font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40';
+                    else btn.className = base + 'font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';
+                }
+            });
+            renderPracticeList();
+        }
+
+        function populateTopicFilter() {
+            const topics = [...new Set(questionsDB.map(q => q.topic))];
+            const sel = document.getElementById('practice-topic-filter');
+            topics.forEach(t => {
+                const opt = document.createElement('option');
+                opt.value = t;
+                opt.textContent = t;
+                sel.appendChild(opt);
+            });
+        }
+
+        function toggleAllPracticeAnswers() {
+            showAllPractice = !showAllPractice;
+            document.getElementById('toggle-all-ans-btn').textContent = showAllPractice ? 'Cavabları gizlət' : 'Hamısının cavabını göstər';
+            renderPracticeList();
+        }
+
+        function shufflePracticeOptions() {
+            questionsDB.forEach(item => {
+                const correctText = item.opts[item.ans];
+                item.opts = shuffleArray(item.opts);
+                item.ans = item.opts.indexOf(correctText);
+            });
+            practiceStatus = {};
+            renderPracticeList();
+            showToast('Bütün sualların cavab variantları qarışdırıldı! 🔀');
+        }
+
+        function renderPracticeList() {
+            const query = document.getElementById('practice-search').value.toLowerCase().trim();
+            const topic = document.getElementById('practice-topic-filter').value;
+            const list = document.getElementById('practice-list');
+            list.innerHTML = '';
+
+            currentFilteredPractice = questionsDB
+                .map((item, dbIdx) => ({ item, dbIdx, level: getQuestionLevel(dbIdx) }))
+                .filter(({ item, level }) => {
+                    const matchLevel = practiceLevel === 'all' || level === practiceLevel;
+                    const matchTopic = topic === 'all' || item.topic === topic;
+                    const matchQuery = !query || item.q.toLowerCase().includes(query) || item.opts.some(o => o.toLowerCase().includes(query));
+                    return matchLevel && matchTopic && matchQuery;
+                });
+
+            if (currentFilteredPractice.length === 0) {
+                list.innerHTML = '<div class="p-8 text-center text-slate-500 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">Axtarışa uyğun sual tapılmadı.</div>';
+                renderPracticeNavGrid();
+                return;
+            }
+
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+            const levelBadges = {
+                easy: '<span class="text-[11px] px-2 py-0.5 rounded-lg bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 font-semibold">Asan</span>',
+                medium: '<span class="text-[11px] px-2 py-0.5 rounded-lg bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 font-semibold">Orta</span>',
+                hard: '<span class="text-[11px] px-2 py-0.5 rounded-lg bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 font-semibold">Çətin</span>'
+            };
+
+            currentFilteredPractice.forEach(({ item, dbIdx, level }, idx) => {
+                const card = document.createElement('div');
+                card.id = `practice-q-${dbIdx}`;
+                card.className = 'p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm scroll-mt-32';
+                
+                const optsHtml = item.opts.map((opt, oi) => {
+                    const isCorrect = showAllPractice && oi === item.ans;
+                    return `<div class="p-2.5 rounded-xl border text-sm ${isCorrect ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 font-semibold' : 'border-slate-200 dark:border-slate-800'} cursor-pointer hover:border-indigo-400 transition" onclick="checkPracticeOpt(this, ${dbIdx}, ${oi === item.ans})">
+                        <strong>${letters[oi]})</strong> ${opt}
+                    </div>`;
+                }).join('');
+
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2 mb-3">
+                        <h4 class="font-bold text-base">${idx + 1}. ${item.q}</h4>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button onclick="togglePracticeHelp(${dbIdx})" class="text-[11px] px-2.5 py-0.5 rounded-lg bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 hover:bg-amber-200 dark:hover:bg-amber-900 font-bold transition">💡 Kömək</button>
+                            ${levelBadges[level] || ''}
+                            <span class="text-[11px] px-2.5 py-0.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300 font-semibold">${item.topic}</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${optsHtml}</div>
+                    <div id="practice-help-${dbIdx}" class="hidden mt-3 p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 text-xs text-amber-900 dark:text-amber-200 leading-relaxed">
+                        <strong>💡 İzah və Həlli:</strong> ${getQuestionExplanation(item)}
+                    </div>
+                `;
+                list.appendChild(card);
+            });
+
+            renderPracticeNavGrid();
+        }
+
+        function togglePracticeHelp(dbIdx) {
+            const box = document.getElementById(`practice-help-${dbIdx}`);
+            if (box) box.classList.toggle('hidden');
+        }
+
+        function checkPracticeOpt(el, dbIdx, isCorrect) {
+            if (isCorrect) {
+                el.className = 'p-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-bold text-sm';
+                practiceStatus[dbIdx] = 'correct';
+            } else {
+                el.className = 'p-2.5 rounded-xl border-2 border-rose-500 bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-bold text-sm animate-shake';
+                practiceStatus[dbIdx] = 'wrong';
+                const helpBox = document.getElementById(`practice-help-${dbIdx}`);
+                if (helpBox) helpBox.classList.remove('hidden');
+            }
+            recordAnswerStats(isCorrect);
+            renderPracticeNavGrid();
+        }
+
+        function renderPracticeNavGrid() {
+            const grid = document.getElementById('practice-nav-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            let correct = 0, wrong = 0, empty = 0;
+            currentFilteredPractice.forEach(({ dbIdx }, idx) => {
+                const status = practiceStatus[dbIdx];
+                if (status === 'correct') correct++;
+                else if (status === 'wrong') wrong++;
+                else empty++;
+
+                const btn = document.createElement('button');
+                btn.textContent = idx + 1;
+                let cls = 'h-8 rounded-lg text-xs font-bold transition ';
+                if (status === 'correct') cls += 'bg-emerald-500 text-white hover:bg-emerald-600';
+                else if (status === 'wrong') cls += 'bg-rose-500 text-white hover:bg-rose-600';
+                else cls += 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700';
+
+                btn.className = cls;
+                btn.onclick = () => {
+                    const target = document.getElementById(`practice-q-${dbIdx}`);
+                    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                };
+                grid.appendChild(btn);
+            });
+
+            document.getElementById('practice-nav-stats').textContent = `${correct + wrong} / ${currentFilteredPractice.length}`;
+            document.getElementById('practice-correct-count').textContent = correct;
+            document.getElementById('practice-wrong-count').textContent = wrong;
+            document.getElementById('practice-empty-count').textContent = empty;
+        }
+
+        // ==========================================
+        // 5. KART OYUNLARI (3D FLASHCARDS)
+        // ==========================================
+        let fcDeck = [...questionsDB];
+        let fcIdx = 0;
+        let fcKnown = 0;
+        let fcReview = 0;
+        let fcFlipped = false;
+
+        function renderFlashcard() {
+            const card = fcDeck[fcIdx];
+            document.getElementById('fc-current').textContent = fcIdx + 1;
+            document.getElementById('fc-total').textContent = fcDeck.length;
+            document.getElementById('fc-known').textContent = fcKnown;
+            document.getElementById('fc-review').textContent = fcReview;
+            document.getElementById('fc-progress').style.width = `${((fcIdx + 1) / fcDeck.length) * 100}%`;
+
+            document.getElementById('fc-topic').textContent = card.topic;
+            document.getElementById('fc-question').textContent = card.q;
+            document.getElementById('fc-answer').textContent = card.opts[card.ans];
+
+            fcFlipped = false;
+            document.getElementById('fc-card-inner').classList.remove('rotate-y-180');
+        }
+
+        function flipFlashcard() {
+            fcFlipped = !fcFlipped;
+            document.getElementById('fc-card-inner').classList.toggle('rotate-y-180', fcFlipped);
+        }
+
+        function fcAction(type) {
+            if (type === 'known') fcKnown++;
+            else fcReview++;
+            if (fcIdx < fcDeck.length - 1) fcIdx++;
+            else fcIdx = 0;
+            renderFlashcard();
+        }
+
+        function fcPrev() {
+            if (fcIdx > 0) fcIdx--;
+            else fcIdx = fcDeck.length - 1;
+            renderFlashcard();
+        }
+
+        function shuffleFlashcards() {
+            fcDeck = shuffleArray(questionsDB);
+            fcIdx = 0;
+            fcKnown = 0;
+            fcReview = 0;
+            renderFlashcard();
+        }
+
+        // ==========================================
+        // 6. PAZL OYUNU (UYĞUNLAŞDIRMA)
+        // ==========================================
+        let puzzleInitialized = false;
+        let puzzleSelectedLeft = null;
+        let puzzleMatchedCount = 0;
+        let puzzleErrors = 0;
+        let puzzleSeconds = 0;
+        let puzzleInterval = null;
+
+        function initPuzzle() {
+            puzzleInitialized = true;
+            clearInterval(puzzleInterval);
+            puzzleSelectedLeft = null;
+            puzzleMatchedCount = 0;
+            puzzleErrors = 0;
+            puzzleSeconds = 0;
+
+            document.getElementById('puzzle-errors').textContent = '0';
+            document.getElementById('puzzle-timer').textContent = '00:00';
+            document.getElementById('puzzle-win-banner').classList.add('hidden');
+
+            puzzleInterval = setInterval(() => {
+                puzzleSeconds++;
+                const m = Math.floor(puzzleSeconds / 60), s = puzzleSeconds % 60;
+                document.getElementById('puzzle-timer').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            }, 1000);
+
+            const pairs = shuffleArray(questionsDB).slice(0, 6).map((item, idx) => ({
+                id: idx,
+                q: item.q,
+                a: item.opts[item.ans]
+            }));
+
+            const leftEl = document.getElementById('puzzle-left');
+            const rightEl = document.getElementById('puzzle-right');
+            leftEl.innerHTML = '';
+            rightEl.innerHTML = '';
+
+            shuffleArray(pairs).forEach(p => {
+                const btn = document.createElement('button');
+                btn.dataset.id = p.id;
+                btn.className = 'w-full text-left p-4 rounded-xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 hover:border-indigo-400 text-sm font-semibold transition shadow-sm';
+                btn.textContent = p.q;
+                btn.onclick = () => selectPuzzleLeft(btn);
+                leftEl.appendChild(btn);
+            });
+
+            shuffleArray(pairs).forEach(p => {
+                const btn = document.createElement('button');
+                btn.dataset.id = p.id;
+                btn.className = 'w-full text-left p-4 rounded-xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 hover:border-pink-400 text-sm font-semibold transition shadow-sm';
+                btn.textContent = p.a;
+                btn.onclick = () => selectPuzzleRight(btn);
+                rightEl.appendChild(btn);
+            });
+        }
+
+        function selectPuzzleLeft(btn) {
+            if (btn.disabled) return;
+            document.querySelectorAll('#puzzle-left button').forEach(b => b.classList.remove('border-indigo-600', 'bg-indigo-50', 'dark:bg-indigo-950/60'));
+            btn.classList.add('border-indigo-600', 'bg-indigo-50', 'dark:bg-indigo-950/60');
+            puzzleSelectedLeft = btn;
+        }
+
+        function selectPuzzleRight(btn) {
+            if (btn.disabled || !puzzleSelectedLeft) return;
+            if (puzzleSelectedLeft.dataset.id === btn.dataset.id) {
+                // Düzgün cütlük
+                puzzleSelectedLeft.disabled = true;
+                btn.disabled = true;
+                puzzleSelectedLeft.className = 'w-full text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 text-sm font-semibold opacity-75';
+                btn.className = 'w-full text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 text-sm font-semibold opacity-75';
+                puzzleSelectedLeft = null;
+                puzzleMatchedCount++;
+
+                if (puzzleMatchedCount === 6) {
+                    clearInterval(puzzleInterval);
+                    document.getElementById('puzzle-win-banner').classList.remove('hidden');
+                    document.getElementById('puzzle-win-stats').textContent = `Vaxt: ${document.getElementById('puzzle-timer').textContent} • Səhv cəhd: ${puzzleErrors}`;
+                }
+            } else {
+                puzzleErrors++;
+                document.getElementById('puzzle-errors').textContent = puzzleErrors;
+                btn.classList.add('border-rose-500', 'animate-shake');
+                setTimeout(() => btn.classList.remove('border-rose-500', 'animate-shake'), 400);
+            }
+        }
+
+        // ==========================================
+        // 7. SÜRƏTLİ VİKTORİNA (60 SANİYƏ)
+        // ==========================================
+        let speedTimer = 60, speedScore = 0, speedCombo = 1, speedCorrect = 0, speedInterval = null;
+
+        function startSpeedGame() {
+            clearInterval(speedInterval);
+            speedTimer = 60;
+            speedScore = 0;
+            speedCombo = 1;
+            speedCorrect = 0;
+
+            document.getElementById('speed-intro').classList.add('hidden');
+            document.getElementById('speed-result').classList.add('hidden');
+            document.getElementById('speed-active').classList.remove('hidden');
+            updateSpeedUI();
+
+            speedInterval = setInterval(() => {
+                speedTimer--;
+                updateSpeedUI();
+                if (speedTimer <= 0) {
+                    clearInterval(speedInterval);
+                    endSpeedGame();
+                }
+            }, 1000);
+
+            nextSpeedQuestion();
+        }
+
+        function updateSpeedUI() {
+            document.getElementById('speed-timer').textContent = speedTimer;
+            document.getElementById('speed-score').textContent = speedScore;
+            document.getElementById('speed-combo').textContent = speedCombo;
+        }
+
+        function nextSpeedQuestion() {
+            const item = questionsDB[Math.floor(Math.random() * questionsDB.length)];
+            const correctText = item.opts[item.ans];
+            const shuffled = shuffleArray(item.opts);
+
+            document.getElementById('speed-question').textContent = item.q;
+            const box = document.getElementById('speed-options');
+            box.innerHTML = '';
+
+            shuffled.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'p-4 rounded-xl border-2 border-slate-200 dark:border-slate-800 hover:border-cyan-500 bg-slate-50 dark:bg-slate-800/50 text-sm font-semibold text-left transition';
+                btn.textContent = opt;
+                btn.onclick = () => {
+                    if (opt === correctText) {
+                        speedCorrect++;
+                        speedScore += 10 * speedCombo;
+                        speedCombo = Math.min(speedCombo + 1, 5);
+                    } else {
+                        speedCombo = 1;
+                    }
+                    updateSpeedUI();
+                    nextSpeedQuestion();
+                };
+                box.appendChild(btn);
+            });
+        }
+
+        function endSpeedGame() {
+            document.getElementById('speed-active').classList.add('hidden');
+            document.getElementById('speed-result').classList.remove('hidden');
+            document.getElementById('speed-final-score').textContent = speedScore;
+            document.getElementById('speed-final-correct').textContent = speedCorrect;
+
+            const best = parseInt(localStorage.getItem('math_speed_highscore') || '0', 10);
+            if (speedScore > best) {
+                localStorage.setItem('math_speed_highscore', speedScore);
+                document.getElementById('speed-highscore').textContent = speedScore;
+            }
+        }
+
+        // ==========================================
+        // 8. OFLAYN YÜKLƏMƏ (İNDİR), ARXA FON, CƏDVƏL, AVATAR VƏ AI
+        // ==========================================
+        function downloadOfflineApp() {
+            const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Riyaziyyat_Portali_Oflayn.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('⬇️ Fayl endirildi! İnternet olmadan da aça bilərsən.');
+        }
+
+        function setWallpaper(theme) {
+            const map = {
+                default: '',
+                ocean: 'linear-gradient(135deg, #0ea5e9 0%, #1d4ed8 100%)',
+                cosmos: 'linear-gradient(135deg, #0f172a 0%, #312e81 50%, #4c1d95 100%)',
+                forest: 'linear-gradient(135deg, #065f46 0%, #0f766e 100%)',
+                sunset: 'linear-gradient(135deg, #f59e0b 0%, #ea580c 50%, #be123c 100%)'
+            };
+            document.body.style.backgroundImage = map[theme] || '';
+            document.body.style.backgroundAttachment = theme === 'default' ? '' : 'fixed';
+            localStorage.setItem('math_portal_wallpaper', theme);
+            showToast('🎨 Arxa fon yeniləndi!');
+        }
+
+        function initWallpaper() {
+            const saved = localStorage.getItem('math_portal_wallpaper');
+            if (saved && saved !== 'default') setWallpaper(saved);
+        }
+
+        function getTrackerData() {
+            const key = getActiveUserKey('tracker');
+            try { return JSON.parse(localStorage.getItem(key)) || {}; }
+            catch { return {}; }
+        }
+        function renderTrackerGrid() {
+            const grid = document.getElementById('tracker-grid');
+            if (!grid) return;
+            const data = getTrackerData();
+            grid.innerHTML = '';
+            let knownCount = 0;
+            questionsDB.forEach((_, idx) => {
+                const isKnown = !!data[idx];
+                if (isKnown) knownCount++;
+                const btn = document.createElement('button');
+                btn.className = `h-10 rounded-xl font-bold text-xs transition flex items-center justify-center gap-0.5 ${
+                    isKnown
+                        ? 'bg-sky-500 text-white shadow-md shadow-sky-500/30 hover:bg-sky-600'
+                        : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-sky-100 dark:hover:bg-sky-950/50'
+                }`;
+                btn.innerHTML = isKnown ? `${idx + 1} ✓` : `${idx + 1}`;
+                btn.onclick = () => {
+                    data[idx] = !data[idx];
+                    localStorage.setItem(getActiveUserKey('tracker'), JSON.stringify(data));
+                    renderTrackerGrid();
+                };
+                grid.appendChild(btn);
+            });
+            document.getElementById('tracker-known-count').textContent = knownCount;
+            document.getElementById('tracker-total-count').textContent = questionsDB.length;
+            const pct = questionsDB.length ? Math.round((knownCount / questionsDB.length) * 100) : 0;
+            document.getElementById('tracker-progress-bar').style.width = pct + '%';
+        }
+        function resetTracker() {
+            localStorage.removeItem(getActiveUserKey('tracker'));
+            renderTrackerGrid();
+            showToast('Sual-cavab cədvəli sıfırlandı.');
+        }
+
+        function avatarQuickChat(type) {
+            const bubble = document.getElementById('avatar-speech-bubble');
+            const stats = getUserStats();
+            const tracker = Object.values(getTrackerData()).filter(Boolean).length;
+            const name = loadStudentName();
+            if (type === 'salam') {
+                bubble.textContent = `Salam, ${name}! Çox yaxşıyam, təşəkkür edirəm! 😊 Bu gün riyaziyyatdan hansı mövzunu təkrar edək?`;
+            } else if (type === 'status') {
+                bubble.textContent = `Sən indiyə qədər ${stats.totalCorrect} düz, ${stats.totalWrong} səhv etmisən. Sual-Cavab cədvəlində ${tracker}/${questionsDB.length} suala mavi tik (✓) qoymusan. Maksimum seriyan: ${stats.maxStreak}!`;
+            } else if (type === 'help') {
+                bubble.textContent = `Mən səninlə 25 suallıq imtahana hazırlaşa, kart oyunları və pazlla məşq edə, ya da AI Müəllim bölməsində istənilən çətin sualı addım-addım izah edə bilərəm!`;
+            }
+        }
+
+        function clearAiChat() {
+            const box = document.getElementById('ai-chat-messages');
+            box.innerHTML = '<div class="p-3.5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200/70 dark:border-indigo-800/60 text-sm max-w-[85%]">Söhbət təmizləndi. Yeni sualını yaza bilərsən!</div>';
+        }
+
+        async function sendAiMessage() {
+            const input = document.getElementById('ai-input');
+            const q = input.value.trim();
+            if (!q) return;
+            input.value = '';
+
+            const box = document.getElementById('ai-chat-messages');
+            const userDiv = document.createElement('div');
+            userDiv.className = 'p-3.5 rounded-2xl bg-indigo-600 text-white text-sm max-w-[85%] ml-auto';
+            userDiv.textContent = q;
+            box.appendChild(userDiv);
+
+            const botDiv = document.createElement('div');
+            botDiv.className = 'p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-sm max-w-[85%] whitespace-pre-wrap';
+            botDiv.textContent = 'Düşünürəm... ⏳';
+            box.appendChild(botDiv);
+            box.scrollTop = box.scrollHeight;
+
+            try {
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+                const payload = {
+                    contents: [{ parts: [{ text: q }] }],
+                    systemInstruction: { parts: [{ text: "Sən Azərbaycan dilində danışan peşəkar, səbirli riyaziyyat müəllimisən. Suallara sadə, aydın və addım-addım izahla cavab ver." }] }
+                };
+                const res = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+                const data = await res.json();
+                const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (text) {
+                    botDiv.textContent = text;
+                } else {
+                    throw new Error('Boş cavab');
+                }
+            } catch (e) {
+                botDiv.textContent = 'Hazırda internet/AI bağlantısı yoxdur, amma oflayn köməkçin işləyir! Mövzuya uyğun sualın varsa "Bütün Suallar" bölməsindəki 💡 Kömək düyməsinə basaraq izahını oxuya bilərsən.';
+            }
+            box.scrollTop = box.scrollHeight;
+        }
+
+        // Başlanğıc Yükləmə
+        window.onload = function () {
+            initTheme();
+            initGlassMode();
+            initWallpaper();
+            checkLogin();
+            loadStudentName();
+            if (document.getElementById('practice-topic-filter')) {
+                populateTopicFilter();
+            }
+            document.querySelectorAll('.total-q-count').forEach(el => el.textContent = questionsDB.length);
+            const highScoreEl = document.getElementById('speed-highscore');
+            if (highScoreEl) highScoreEl.textContent = localStorage.getItem('math_speed_highscore') || '0';
+            switchTab('home');
+        };
+    </script>
+</body>
+</html>
